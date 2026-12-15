@@ -1008,7 +1008,7 @@ function openTourDetailModal(tourId, initialTab = 1) {{
                   "Đội ngũ Leader giàu kinh nghiệm + Porter bản địa gùi đồ",
                   "Chỗ ngủ lán gỗ / lều cách nhiệt ấm cúng và đầy đủ chăn đệm",
                   "Tất cả các bữa ăn chính tiêu chuẩn vùng cao ấm cúng",
-                  "Bảo hiểm du lịch trọn gói mức bồi thường tới 100.000.000đ",
+                  "Bảo hiểm du lịch 20.000.000đ/vụ/người",
                   "Gậy trekking trợ lực, áo mưa, túi y tế chuyên dụng",
                   "Huy chương gỗ độc quyền khắc kỷ niệm chinh phục đỉnh núi"
                 ]).map(inc => `

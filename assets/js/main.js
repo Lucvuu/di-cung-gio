@@ -201,7 +201,7 @@ const TOURS_DATA = [
       "Các bữa ăn tiêu chuẩn vùng cao (lẩu gà đen, thịt nướng)",
       "Leader & Porter bản địa chu đáo (tỉ lệ 8-10 khách/leader)",
       "Huy chương leo núi bằng gỗ độc quyền Đi Cùng Gió",
-      "Bảo hiểm du lịch trọn gói 100.000.000đ/người"
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "excluded": [
       "Xe ôm từ chân núi đến điểm bắt đầu leo",
@@ -375,7 +375,7 @@ const TOURS_DATA = [
       "Đội ngũ Porter bản địa nhiệt tình gùi hành lý và nấu ăn",
       "Tắm lá thuốc người Dao đỏ thư giãn hồi phục cơ thể",
       "Huy chương gỗ Kỳ Quan San khắc tên kỷ niệm",
-      "Bảo hiểm du lịch mức 100.000.000đ/người"
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "excluded": [
       "Đồ uống ngoài bữa ăn và chi phí cá nhân"
@@ -456,7 +456,7 @@ const TOURS_DATA = [
       "Lán nghỉ trên núi, túi ngủ và chăn ấm",
       "Porter bản địa & Leader nhiều kinh nghiệm",
       "Huy chương gỗ Tà Chì Nhù độc quyền",
-      "Bảo hiểm du lịch trọn gói 100.000.000đ"
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "preparation": [
       "Giày trekking bám tốt",
@@ -534,7 +534,7 @@ const TOURS_DATA = [
       "Lán gỗ ngủ trên núi đầy đủ chăn ấm",
       "Leader Đi Cùng Gió & Porter bản địa tận tâm",
       "Huy chương gỗ lưu niệm độc quyền",
-      "Bảo hiểm du lịch 100.000.000đ/người"
+      "Bảo hiểm du lịch theo quy định"
     ],
     "excluded": [
       "Chi phí cá nhân, đồ uống ngoài chương trình",
@@ -615,7 +615,7 @@ const TOURS_DATA = [
       "Lán nghỉ trên núi, túi ngủ ấm",
       "Porter bản địa & Leader theo sát chăm sóc",
       "Huy chương gỗ Lùng Cúng độc quyền",
-      "Bảo hiểm du lịch 100.000.000đ/người"
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "preparation": [
       "Giày leo núi có gai",
@@ -693,7 +693,7 @@ const TOURS_DATA = [
       "Porter bản địa & Leader chu đáo",
       "Tắm lá thuốc người Dao đỏ",
       "Huy chương gỗ Nhìu Cồ San kỷ niệm",
-      "Bảo hiểm du lịch 100.000.000đ/người"
+      "Bảo hiểm du lịch theo quy định"
     ],
     "excluded": [
       "Chi phí cá nhân, đồ uống ngoài chương trình",
@@ -2659,7 +2659,7 @@ function openTourDetailModal(tourId, initialTab = 1) {
                   "Đội ngũ Leader giàu kinh nghiệm + Porter bản địa gùi đồ",
                   "Chỗ ngủ lán gỗ / lều cách nhiệt ấm cúng và đầy đủ chăn đệm",
                   "Tất cả các bữa ăn chính tiêu chuẩn vùng cao ấm cúng",
-                  "Bảo hiểm du lịch trọn gói mức bồi thường tới 100.000.000đ",
+                  "Bảo hiểm du lịch 20.000.000đ/vụ/người",
                   "Gậy trekking trợ lực, áo mưa, túi y tế chuyên dụng",
                   "Huy chương gỗ độc quyền khắc kỷ niệm chinh phục đỉnh núi"
                 ]).map(inc => `
