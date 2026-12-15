@@ -271,7 +271,7 @@ def build_page(tour, tours):
     else:
         route_body, replay = '', ''
     steps = ''.join(
-        f'<li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full {"bg-amber-400 text-gray-900" if i == len(tour["routeSteps"]) - 1 else "bg-forest text-white"} text-xs font-bold flex items-center justify-center">{i + 1}</span><span class="text-gray-700">{e(s)}</span></li>'
+        f'<li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full {"bg-amber-400 text-gray-900" if re.match(r"(Đỉnh|Chóp)\b", s) else "bg-forest text-white"} text-xs font-bold flex items-center justify-center">{i + 1}</span><span class="text-gray-700">{e(s)}</span></li>'
         for i, s in enumerate(tour['routeSteps']))
 
     timeline = ''.join(f'''
@@ -284,6 +284,7 @@ def build_page(tour, tours):
             </li>''' for i, d in enumerate(tour['itinerary']))
 
     included = ''.join(f'<li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>{e(x)}</span></li>' for x in tour['included'])
+    excluded = ''.join(f'<li class="flex gap-2.5"><i data-lucide="x" class="w-4 h-4 mt-1 shrink-0 text-rose-500"></i><span>{e(x)}</span></li>' for x in tour.get('excluded', []))
     prep = ''.join(f'<li>{e(x)}</li>' for x in tour['preparation'] + ['CCCD/Hộ chiếu bản gốc'])
     accordions = [
         ('backpack', 'Bạn cần chuẩn bị gì', f'<ul class="list-disc pl-5 space-y-1.5">{prep}</ul>'),
@@ -435,9 +436,12 @@ def build_page(tour, tours):
 
         <section id="notice" class="scroll-mt-28 pb-12">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Chi phí và lưu ý</h2>
-          <div class="mt-5 rounded-3xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-gray-100">
-            <h3 class="font-bold text-gray-900">Giá tour đã gồm</h3>
-            <ul class="mt-3 space-y-2 text-gray-700">{included}</ul>
+          <div class="mt-5 rounded-3xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-gray-100 grid gap-6 {'md:grid-cols-[3fr_2fr]' if excluded else ''}">
+            <div>
+              <h3 class="font-bold text-gray-900">Giá tour đã gồm</h3>
+              <ul class="mt-3 space-y-2 text-gray-700">{included}</ul>
+            </div>
+            {f'<div class="md:border-l md:border-gray-100 md:pl-6"><h3 class="font-bold text-gray-900">Chưa gồm</h3><ul class="mt-3 space-y-2 text-gray-700">{excluded}</ul></div>' if excluded else ''}
           </div>
           <div class="mt-4 rounded-3xl bg-white px-5 sm:px-6 shadow-sm ring-1 ring-gray-100">{acc_html}
           </div>

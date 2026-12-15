@@ -103,6 +103,9 @@ const TOURS_DATA = [
       "Gậy leo núi trekking & đồ y tế sơ cứu cơ bản",
       "Bảo hiểm du lịch trọn gói 20.000.000đ/vụ"
     ],
+    "excluded": [
+      "Vé cáp treo"
+    ],
     "preparation": [
       "Giày trekking hoặc thể thao bám tốt",
       "CCCD/Hộ chiếu bản gốc",
@@ -200,6 +203,11 @@ const TOURS_DATA = [
       "Huy chương leo núi bằng gỗ độc quyền Đi Cùng Gió",
       "Bảo hiểm du lịch trọn gói 100.000.000đ/người"
     ],
+    "excluded": [
+      "Xe ôm từ chân núi đến điểm bắt đầu leo",
+      "Đồ uống ngoài bữa ăn và chi phí cá nhân",
+      "Hoá đơn thuế GTGT (không lấy hoá đơn thì không phải trả)"
+    ],
     "preparation": [
       "Áo khoác ấm (nhiệt độ đêm 10-14°C)",
       "Giày trekking chống trơn trượt",
@@ -209,12 +217,12 @@ const TOURS_DATA = [
   },
   {
     "id": 3,
-    "code": "SM01",
+    "code": "PSP02",
     "slug": "phu-sa-phin",
-    "title": "Phu Sa Phin – Chinh phục đỉnh cao",
+    "title": "Phu Sa Phìn – Hang Chú & Sống lưng khủng long",
     "category": "trekking",
     "subCategory": "trekking",
-    "badge": "Rừng rêu ma mị",
+    "badge": "Sống lưng khủng long",
     "altitudeBadge": "🏔️ 2.868m",
     "image": "assets/images/tour-samu.jpg",
     "price": "2.800.000đ/người",
@@ -224,25 +232,25 @@ const TOURS_DATA = [
     "departureFrequency": "Thứ 7 - Chủ Nhật hàng tuần",
     "pickupPoint": "55 Nguyễn Quốc Trị & 489 Hoàng Quốc Việt, Hà Nội",
     "duration": "2 ngày 1 đêm",
-    "location": "Bắc Yên, Sơn La",
+    "location": "Trạm Tấu, Yên Bái",
     "altitude": "2.868m",
     "trekDistance": "Khoảng 14 km",
     "difficultyLevel": 3,
     "difficultyText": "Trung bình",
     "isFeatured": true,
     "reviews": 94,
-    "shortSummary": "Khám phá khu rừng rêu ma mị cổ thụ, vượt sống lưng uốn lượn và chạm đỉnh cao nguyên sinh Phu Sa Phìn (2.868m).",
-    "routeMap": "Hành trình từ Hà Nội qua Bắc Yên đến điểm trek Xím Vàng. Tuyến leo xuyên qua thảm thực vật rừng nguyên sinh nguyên sơ với các tầng rêu phủ kín thân cây cổ thụ hàng trăm năm, vượt dốc đá lên lán nghỉ và chạm đỉnh Sa Mu 2.756m.",
+    "shortSummary": "Lên đỉnh Phu Sa Phìn (2.868m) từ phía Hang Chú, xuyên rừng rêu nguyên sinh và xuống núi theo dải sống lưng khủng long giữa biển mây.",
+    "routeMap": "Từ Hà Nội, xe đi đêm tới Trạm Tấu nghỉ homestay. Sáng hôm sau đi xe ôm từ chân núi tới điểm bắt đầu leo, trek lên chóp đỉnh Phu Sa Phìn rồi xuyên qua rừng rêu về lán nghỉ. Ngày cuối săn bình minh, biển mây và xuống núi theo đường sống lưng khủng long về Trạm Tấu.",
     "routeSteps": [
       "Hà Nội",
-      "Bắc Yên",
-      "Điểm trek Xím Vàng",
-      "Cây Thần Kỳ",
-      "Lán ngủ trên núi",
-      "Đỉnh Sa Mu (2.756m)"
+      "Trạm Tấu (homestay)",
+      "Điểm leo phía Hang Chú",
+      "Đỉnh Phu Sa Phìn (2.868m)",
+      "Rừng rêu – Lán nghỉ",
+      "Sống lưng khủng long"
     ],
-    "historyStory": "Đỉnh Sa Mu (U Bò) cao 2.756m là ranh giới tự nhiên giữa Sơn La và Yên Bái. Cung trek nổi tiếng với cánh rừng rêu ma mị đẹp bậc nhất vùng Tây Bắc, nơi lưu giữ hệ sinh thái rừng á nhiệt đới nguyên sinh gần như nguyên vẹn chưa bị tác động của con người.",
-    "description": "Hành trình lạc bước vào khu rừng cổ tích rêu phong, săn mây đại ngàn và ngắm dải ngân hà lấp lánh khi ngủ đêm trong lán gỗ trên núi.",
+    "historyStory": "Phu Sa Phìn cao 2.868m, nằm trên dãy núi giáp ranh Trạm Tấu (Yên Bái) và Bắc Yên (Sơn La). Cung trek nổi tiếng với rừng nguyên sinh rêu phong, cây cổ thụ hoang sơ và dải sống lưng khủng long chênh vênh giữa bốn bề mây núi.",
+    "description": "Hành trình 2 ngày chinh phục Phu Sa Phìn: săn mây, ngủ lán giữa rừng rêu và đi trên sống lưng khủng long hùng vĩ. Cung trek thử thách vừa phải, phù hợp người có thể lực cơ bản.",
     "departureDates": [
       "01/11/2026",
       "08/11/2026",
@@ -250,39 +258,46 @@ const TOURS_DATA = [
       "22/11/2026"
     ],
     "highlights": [
-      "Chiêm ngưỡng khu rừng rêu ma mị với cây cổ thụ phủ kín rêu phong như truyện cổ tích tích.",
-      "Check-in Cây Thần Kỳ khổng lồ đứng sừng sững giữa rừng già Tây Bắc.",
-      "Ngắm biển mây lúc bình minh từ chóp Sa Mu 2.756m và thưởng thức thịt nướng thơm lừng bên lán gỗ."
+      "Đỉnh Phu Sa Phìn 2.868m, săn mây đẹp, view núi rừng Tây Bắc hùng vĩ.",
+      "Rừng nguyên sinh rêu phong, cây cổ thụ, không gian hoang sơ – huyền ảo.",
+      "Xuống núi theo dải Sống lưng khủng long, đón bình minh và biển mây từ lán nghỉ."
     ],
     "itinerary": [
       {
         "day": "Ngày 0",
-        "title": "Hà Nội – Bắc Yên",
-        "desc": "19:00 xe đón tại 55 Nguyễn Quốc Trị & 489 Hoàng Quốc Việt đi Bắc Yên. Nghỉ đêm homestay chuẩn bị thể lực."
+        "title": "Hà Nội – Trạm Tấu",
+        "desc": "20h30 xe và hướng dẫn viên đón khách tại mặt đường Nguyễn Quốc Trị, sau đó đón tiếp tại 489 Hoàng Quốc Việt. Khoảng 02h00 tới Trạm Tấu, nghỉ homestay cộng đồng (khu nam, nữ riêng)."
       },
       {
         "day": "Ngày 1",
-        "title": "Trek Xím Vàng – Lán rừng rêu",
-        "desc": "Ăn sáng, xe đưa vào điểm trek. Leo dốc qua rừng rêu nguyên sinh ma mị, check-in Cây Thần Kỳ. Chiều đến lán ngủ, ngắm hoàng hôn ăn tối lẩu nóng."
+        "title": "Điểm trekking – Chóp đỉnh – Lán nghỉ",
+        "desc": "06h30 vào chân núi, ăn sáng trên đường. 08h00 đi xe ôm tới điểm bắt đầu leo. 11h30 tới điểm nghỉ ăn trưa, sau đó leo lên chóp đỉnh và xuyên rừng rêu về lán. 16h00 – 17h00 tới lán nghỉ (tuỳ thể lực đoàn). 18h00 porter nấu lẩu, ăn tối và ngủ đêm tại lán."
       },
       {
         "day": "Ngày 2",
-        "title": "Chạm đỉnh Sa Mu 2.756m – Hà Nội",
-        "desc": "05:00 trekking lên chóp Sa Mu đón bình minh biển mây. Xuống núi ăn trưa, lên xe về lại Hà Nội lúc 20:00."
+        "title": "Săn mây – Sống lưng khủng long – Hà Nội",
+        "desc": "05h30 dậy săn bình minh và biển mây, 06h30 ăn sáng nhẹ, uống trà gừng. 07h00 xuống núi theo đường sống lưng khủng long. 11h30 về điểm xuất phát, 12h30 ăn trưa tại trung tâm Trạm Tấu. 14h00 lên xe, về tới Hà Nội khoảng 21h00 – 22h00."
       }
     ],
     "included": [
-      "Xe ô tô giường nằm đưa đón khứ hồi từ Hà Nội",
-      "Lán gỗ ngủ trên núi có túi ngủ & chăn ấm",
-      "Porter bản địa gùi đồ & nấu các bữa ăn nóng sốt",
-      "Huy chương gỗ Sa Mu kỷ niệm độc quyền",
-      "Gậy trekking & đồ y tế, bảo hiểm du lịch trọn gói 100tr"
+      "Xe khứ hồi Hà Nội – Phu Sa Phìn – Hà Nội",
+      "Homestay tại Trạm Tấu và lán nghỉ trên núi",
+      "Ăn uống theo chương trình (02 bữa sáng, 02 bữa trưa, 01 bữa tối)",
+      "01 porter cho 3 khách",
+      "Nước suối 02 chai 500ml/khách/ngày, đồ ăn nhẹ dọc đường",
+      "Huy chương leo núi, gậy leo núi, đồ y tế cơ bản",
+      "Hướng dẫn viên theo sát lịch trình, hỗ trợ quay phim – chụp ảnh",
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "preparation": [
       "Giày leo núi có gai bám chống trơn",
       "Áo ấm giữ nhiệt",
       "Đèn pin đeo đầu",
       "Găng tay trekking"
+    ],
+    "excluded": [
+      "Xe ôm từ chân núi đến điểm bắt đầu leo",
+      "Tắm nước nóng tại lán (đăng ký riêng 50.000đ/xô)"
     ]
   },
   {
@@ -361,6 +376,9 @@ const TOURS_DATA = [
       "Tắm lá thuốc người Dao đỏ thư giãn hồi phục cơ thể",
       "Huy chương gỗ Kỳ Quan San khắc tên kỷ niệm",
       "Bảo hiểm du lịch mức 100.000.000đ/người"
+    ],
+    "excluded": [
+      "Đồ uống ngoài bữa ăn và chi phí cá nhân"
     ],
     "preparation": [
       "Giày trekking chuyên dụng bám đá",
@@ -518,6 +536,10 @@ const TOURS_DATA = [
       "Huy chương gỗ lưu niệm độc quyền",
       "Bảo hiểm du lịch 100.000.000đ/người"
     ],
+    "excluded": [
+      "Chi phí cá nhân, đồ uống ngoài chương trình",
+      "Tiền tip porter và hướng dẫn viên (không bắt buộc)"
+    ],
     "preparation": [
       "Giày thể thao êm chân",
       "Áo ấm, khăn quàng",
@@ -672,6 +694,10 @@ const TOURS_DATA = [
       "Tắm lá thuốc người Dao đỏ",
       "Huy chương gỗ Nhìu Cồ San kỷ niệm",
       "Bảo hiểm du lịch 100.000.000đ/người"
+    ],
+    "excluded": [
+      "Chi phí cá nhân, đồ uống ngoài chương trình",
+      "Tiền tip porter và hướng dẫn viên (không bắt buộc)"
     ],
     "preparation": [
       "Giày trekking chống trơn",
@@ -1074,6 +1100,9 @@ const TOURS_DATA = [
       "Leader & Áo phao an toàn tuyệt đối",
       "Huy chương gỗ kỷ niệm độc quyền",
       "Bảo hiểm du lịch 20.000.000đ"
+    ],
+    "excluded": [
+      "Chi phí chèo thuyền kayak"
     ],
     "preparation": [
       "Quần áo dự phòng thay khi tắm hồ",
