@@ -371,7 +371,6 @@ def build_page(tour, tours):
       </a>
       <nav aria-label="Mục trong trang" class="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar">{nav_html}</nav>
       <div class="hidden lg:flex items-center gap-3 shrink-0">
-        <span class="font-extrabold text-forest">{price}</span>
         <a href="#booking" class="rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-white hover:bg-forest-dark">Đăng ký</a>
       </div>
     </div>
