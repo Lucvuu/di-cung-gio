@@ -11,6 +11,7 @@ const TOURS_DATA = [
   {
     "id": 1,
     "code": "YT01",
+    "slug": "yen-tu-chua-dong",
     "title": "Trekking Yên Tử – Chùa Đồng",
     "category": "spiritual",
     "subCategory": "trekking",
@@ -112,6 +113,7 @@ const TOURS_DATA = [
   {
     "id": 2,
     "code": "PSP01",
+    "slug": "ta-xua",
     "title": "Tà Xùa – Săn mây",
     "category": "trekking",
     "subCategory": "trekking",
@@ -208,6 +210,7 @@ const TOURS_DATA = [
   {
     "id": 3,
     "code": "SM01",
+    "slug": "phu-sa-phin",
     "title": "Phu Sa Phin – Chinh phục đỉnh cao",
     "category": "trekking",
     "subCategory": "trekking",
@@ -285,6 +288,7 @@ const TOURS_DATA = [
   {
     "id": 4,
     "code": "KQS01",
+    "slug": "ky-quan-san",
     "title": "Kỳ Quan San – Đỉnh núi hùng vĩ",
     "category": "trekking",
     "subCategory": "trekking",
@@ -368,6 +372,7 @@ const TOURS_DATA = [
   {
     "id": 5,
     "code": "TCN01",
+    "slug": "ta-chi-nhu",
     "title": "Tà Chì Nhù – Mùa Hoa Chi Pâu (2.979m)",
     "category": "trekking",
     "subCategory": "trekking",
@@ -445,6 +450,7 @@ const TOURS_DATA = [
   {
     "id": 6,
     "code": "LT01",
+    "slug": "lao-than",
     "title": "Lảo Thần – Nóc nhà Y Tý (2.860m)",
     "category": "trekking",
     "subCategory": "trekking",
@@ -521,6 +527,7 @@ const TOURS_DATA = [
   {
     "id": 7,
     "code": "LC01",
+    "slug": "lung-cung",
     "title": "Lùng Cúng – Cung đường đỗ quyên Tú Lệ (2.913m)",
     "category": "trekking",
     "subCategory": "trekking",
@@ -597,6 +604,7 @@ const TOURS_DATA = [
   {
     "id": 8,
     "code": "NCS01",
+    "slug": "nhiu-co-san",
     "title": "Nhìu Cồ San – Thác Ong Chúa (2.965m)",
     "category": "trekking",
     "subCategory": "trekking",
@@ -674,6 +682,7 @@ const TOURS_DATA = [
   {
     "id": 9,
     "code": "FSP",
+    "slug": "fansipan",
     "title": "Fansipan – Chinh phục Nóc nhà Đông Dương (3.143m)",
     "category": "trekking",
     "subCategory": "trekking",
@@ -751,6 +760,7 @@ const TOURS_DATA = [
   {
     "id": 10,
     "code": "NV01",
+    "slug": "ngoa-van",
     "title": "Ngọa Vân – Thánh địa Trúc Lâm Yên Tử",
     "category": "spiritual",
     "subCategory": "trekking",
@@ -831,6 +841,7 @@ const TOURS_DATA = [
   {
     "id": 11,
     "code": "TĐ01",
+    "slug": "nui-thanh-dang-ba-vang",
     "title": "Núi Thanh Đằng – Ba Vàng An Nhiên",
     "category": "spiritual",
     "subCategory": "near_hanoi",
@@ -910,6 +921,7 @@ const TOURS_DATA = [
   {
     "id": 12,
     "code": "TĐPH",
+    "slug": "thanh-dang-doi-co-chay",
     "title": "Thành Đẳng + Đồi Cỏ Cháy Phượng Hoàng",
     "category": "spiritual",
     "subCategory": "experience",
@@ -990,6 +1002,7 @@ const TOURS_DATA = [
   {
     "id": 13,
     "code": "DG01",
+    "slug": "da-giang-hoa-binh",
     "title": "Đà Giang Hòa Bình – Vịnh Ngòi Hoa & Hồ Mắt Ngọc",
     "category": "experience",
     "subCategory": "experience",
@@ -1071,6 +1084,7 @@ const TOURS_DATA = [
   {
     "id": 14,
     "code": "CT01",
+    "slug": "suoi-cua-tu",
     "title": "Trekking Suối Cửa Tử – Thái Nguyên (Khứ Hồi Hà Nội)",
     "category": "experience",
     "subCategory": "near_hanoi",
@@ -1158,6 +1172,7 @@ const TOURS_DATA = [
   {
     "id": 15,
     "code": "CP01",
+    "slug": "cuc-phuong",
     "title": "Vườn Quốc Gia Cúc Phương – Mùa Bướm Rực Rỡ",
     "category": "experience",
     "subCategory": "near_hanoi",
@@ -1243,6 +1258,7 @@ const TOURS_DATA = [
   {
     "id": 16,
     "code": "BV01",
+    "slug": "ba-vi",
     "title": "Trekking Vườn Quốc Gia Ba Vì – Rừng Thông & Đền Thượng",
     "category": "near_hanoi",
     "subCategory": "near_hanoi",
@@ -1329,6 +1345,7 @@ const TOURS_DATA = [
   {
     "id": 17,
     "code": "HL01",
+    "slug": "ham-lon",
     "title": "Chinh phục Đỉnh Hàm Lợn – Nóc nhà Thủ Đô (462m)",
     "category": "near_hanoi",
     "subCategory": "near_hanoi",
@@ -1409,6 +1426,7 @@ const TOURS_DATA = [
   {
     "id": 18,
     "code": "CT02",
+    "slug": "suoi-cua-tu-thai-nguyen",
     "title": "Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)",
     "category": "near_hanoi",
     "subCategory": "experience",
@@ -1487,6 +1505,7 @@ const TOURS_DATA = [
   {
     "id": 19,
     "code": "CHARITY-01",
+    "slug": "ao-am-cho-em",
     "title": "Áo Ấm Cho Em – Thiện Nguyện Mù Cang Chải",
     "category": "charity",
     "subCategory": "charity",
@@ -1556,6 +1575,7 @@ const TOURS_DATA = [
   {
     "id": 20,
     "code": "CHARITY-02",
+    "slug": "tu-sach-vung-cao",
     "title": "Tủ Sách Vùng Cao – Tiếp Bước Nậm Có Yên Bái",
     "category": "charity",
     "subCategory": "charity",
@@ -2056,10 +2076,9 @@ function renderTours(category = currentCategory) {
             <!-- Title: Locked to h-[40px] for consistent 2-line alignment -->
             <h3 
               class="font-bold text-gray-900 text-[13.5px] leading-snug line-clamp-2 h-[40px] tracking-tight group-hover:text-forest transition-colors cursor-pointer" 
-              onclick="openTourDetailModal(${tour.id})" 
               title="${tour.title}"
             >
-              ${tour.title}
+              <a href="tours/${tour.slug}.html">${tour.title}</a>
             </h3>
 
             <!-- 1-line / 2-line Short Summary Description: Locked to h-[36px] -->
@@ -2305,6 +2324,11 @@ window.resetTourFilters = resetTourFilters;
 function openTourDetailModal(tourId, initialTab = 1) {
   const tour = TOURS_DATA.find(t => t.id === tourId) || TOURS_DATA[0];
   if (!tour) return;
+  // Each tour has its own page (tours/<slug>.html, built by scripts/build_tour_pages.py).
+  if (tour.slug) {
+    location.href = 'tours/' + tour.slug + '.html' + (initialTab === 2 ? '#about' : '');
+    return;
+  }
 
   modalBookingPax = 1;
   const modal = document.getElementById('tour-detail-modal');

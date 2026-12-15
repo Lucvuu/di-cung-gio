@@ -104,16 +104,33 @@ Dự án được xây dựng theo kiến trúc **Zero-build Static Web**, chạ
 ```
 Đi cùng gió/
 ├── index.html                   # Trang giao diện chính
+├── tours/<slug>.html            # Trang riêng của từng tour (sinh tự động, đừng sửa tay)
+├── sitemap.xml                  # Sinh tự động cùng trang tour
 ├── assets/
 │   ├── css/
-│   │   └── style.css            # Custom CSS, font chữ viết tay, hiệu ứng hover/animation
+│   │   ├── style.css            # Custom CSS, font chữ viết tay, hiệu ứng hover/animation
+│   │   └── tour-page.css        # CSS riêng của trang tour
 │   └── js/
-│       └── main.js              # Xử lý tương tác, dữ liệu tour, modal, toast, lọc danh mục
+│       ├── main.js              # Xử lý tương tác, dữ liệu tour, modal, toast, lọc danh mục
+│       └── tour-page.js         # Scroll-spy, biểu đồ độ cao, gallery, form đăng ký của trang tour
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml           # GitHub Actions tự động deploy lên GitHub Pages
 ├── 13072e44-4f5b-4d30-bedd-4ab70ee2a78f.jpg  # Hình ảnh thiết kế gốc
 └── README.md                    # Tài liệu hướng dẫn
+```
+
+---
+
+## 🔄 Cập Nhật Dữ Liệu Tour
+
+Dữ liệu gốc của 20 tour nằm ở `scripts/parsed_tours.json`. Mỗi tour có trường `slug` cố định, dùng làm địa chỉ trang `tours/<slug>.html`; đổi slug là đổi URL đã chia sẻ, nên hạn chế đổi.
+
+Sau khi sửa file này, chạy từ thư mục gốc:
+
+```bash
+python scripts/generate_main_js.py    # cập nhật dữ liệu tour trong assets/js/main.js
+python scripts/build_tour_pages.py    # sinh lại tours/*.html và sitemap.xml
 ```
 
 ---

@@ -454,10 +454,9 @@ function renderTours(category = currentCategory) {{
             <!-- Title: Locked to h-[40px] for consistent 2-line alignment -->
             <h3 
               class="font-bold text-gray-900 text-[13.5px] leading-snug line-clamp-2 h-[40px] tracking-tight group-hover:text-forest transition-colors cursor-pointer" 
-              onclick="openTourDetailModal(${{tour.id}})" 
               title="${{tour.title}}"
             >
-              ${{tour.title}}
+              <a href="tours/${{tour.slug}}.html">${{tour.title}}</a>
             </h3>
 
             <!-- 1-line / 2-line Short Summary Description: Locked to h-[36px] -->
@@ -703,6 +702,11 @@ window.resetTourFilters = resetTourFilters;
 function openTourDetailModal(tourId, initialTab = 1) {{
   const tour = TOURS_DATA.find(t => t.id === tourId) || TOURS_DATA[0];
   if (!tour) return;
+  // Each tour has its own page (tours/<slug>.html, built by scripts/build_tour_pages.py).
+  if (tour.slug) {{
+    location.href = 'tours/' + tour.slug + '.html' + (initialTab === 2 ? '#about' : '');
+    return;
+  }}
 
   modalBookingPax = 1;
   const modal = document.getElementById('tour-detail-modal');
