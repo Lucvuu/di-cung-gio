@@ -40,104 +40,178 @@ def is_day_label(label):
 
 
 # --------------------------------------------------------------------------
-# Elevation profile (simulated shape; summit altitude and total km are real)
+# Route ("Cung đường"): waypoints from tour['trail'], drawn on a simulated
+# elevation profile. Known altitudes are real; the curve between them is not.
 # --------------------------------------------------------------------------
-W, H = 1000, 260
-PAD_L, PAD_R, PAD_T, PAD_B = 16, 16, 44, 30
+W, H = 1000, 300
+PAD_L, PAD_R, PAD_T, PAD_B = 28, 28, 70, 14
+KIND_TAG = {'start': 'Xuất phát', 'summit': 'Đỉnh', 'end': 'Kết thúc'}
 
 
-def trek_days(tour):
-    """Days that involve walking. Night-bus 'Ngày 0' / 'Đêm 0' is travel only."""
-    days = [d for d in tour['itinerary'] if is_day_label(d['day'])]
-    if not days:  # day trip: whole itinerary is one trekking day
-        return [{'label': 'Trong ngày', 'text': ' '.join(d['title'] for d in tour['itinerary'])}]
-    days = [d for d in days if not re.match(r'^(Ngày|Đêm)\s*0\b', d['day'], re.I)]
-    return [{'label': d['day'], 'text': d['title'] + ' ' + d['desc']} for d in days]
+def kind_tag(kind, name):
+    if kind == 'camp':
+        return 'Ngủ lán' if 'lán' in name.lower() else 'Nghỉ đêm'
+    return KIND_TAG.get(kind, '')
 
 
-def profile(tour):
-    alt = altitude_m(tour['altitude'])
-    total = first_km(tour['trekDistance'])
-    if tour['category'] == 'charity' or not alt or not total:
+def trail(tour):
+    """Flatten tour['trail'] into days with per-day km and ordered points (x in km)."""
+    t = tour.get('trail')
+    if not t:
         return None
-    days = trek_days(tour)
-    known = [first_km(d['label'] + ' ' + d['text'].split('.')[0]) for d in days]
-    # Only trust a per-day km if it's plausible (e.g. "Lán 2.400m" must not read as km).
-    known = [k if k and k < total else None for k in known]
-    rest = total - sum(k for k in known if k)
-    unknown = sum(1 for k in known if not k)
-    if unknown and rest <= 0:
-        known, rest, unknown = [None] * len(days), total, len(days)
-    kms = [k if k else (rest / unknown) for k in known]
-    summit_i = next((i for i, d in enumerate(days) if re.search(r'đỉnh|chạm|chinh phục', d['text'].split('.')[0], re.I)),
-                    len(days) - 1)
-    start = sum(kms[:summit_i])
-    # Multi-day treks sleep high and summit early next morning; day trips summit mid-day.
-    summit_x = start + kms[summit_i] * (0.5 if summit_i == 0 else 0.25)
-    return {'alt': alt, 'total': total, 'days': days, 'kms': kms, 'summit_x': summit_x}
+    total = first_km(tour['trekDistance']) or 0
+    days = [dict(d) for d in t['days']]
+    rest = total - sum(d.get('km', 0) for d in days)
+    unknown = sum(1 for d in days if not d.get('km'))
+    for d in days:
+        d['est'] = not d.get('km') and len(days) > 1
+        d['km'] = d.get('km') or (rest / unknown if unknown else 0)
+    pts, x0 = [], 0.0
+    for di, d in enumerate(days):
+        n = len(d['points'])
+        for i, (name, kind, *alt) in enumerate(d['points']):
+            f = i / (n - 1) if di == 0 and n > 1 else (i + 1) / n
+            pts.append({'name': name, 'kind': kind, 'alt': alt[0] if alt else None, 'day': di, 'x': x0 + f * d['km']})
+        x0 += d['km']
+    for i, q in enumerate(pts):
+        q['n'] = i + 1
+    return {'from': t['from'], 'days': days, 'points': pts, 'total': total, 'summit': altitude_m(tour['altitude'])}
 
 
-def chart_svg(p, title):
-    total, sx = p['total'], p['summit_x']
+def estimate_heights(pts, summit):
+    """Altitude per point: known ones as given, the rest interpolated (unlabelled on the page)."""
+    known = [q['alt'] for q in pts if q['alt']] + [summit]
+    lo = min(known)
+    start = pts[0]['alt'] or (lo - 0.35 * (summit - lo) if lo < summit else summit * 0.45)
+    v = [q['alt'] for q in pts]
+    v[0] = start
+    if not v[-1]:
+        v[-1] = start
+    camps = {}
+    for i, q in enumerate(pts):
+        if v[i]:
+            continue
+        if q['kind'] == 'camp' and camps:  # back at the same camp
+            v[i] = list(camps.values())[-1]
+            continue
+        j = next(k for k in range(i - 1, -1, -1) if v[k])
+        k = next(k for k in range(i + 1, len(v)) if v[k])
+        v[i] = v[j] + (v[k] - v[j]) * (i - j) / (k - j)
+        if q['kind'] == 'camp':
+            camps[q['name']] = v[i]
+    return v
+
+
+def monotone(xs, ys):
+    """Fritsch–Carlson monotone cubic: smooth, never overshoots the summit."""
+    n = len(xs)
+    d = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
+    m = [d[0]] + [0 if d[i - 1] * d[i] <= 0 else (d[i - 1] + d[i]) / 2 for i in range(1, n - 1)] + [d[-1]]
+    for i in range(n - 1):
+        if d[i] == 0:
+            m[i] = m[i + 1] = 0
+            continue
+        a, b = m[i] / d[i], m[i + 1] / d[i]
+        h = a * a + b * b
+        if h > 9:
+            t = 3 / math.sqrt(h)
+            m[i], m[i + 1] = t * a * d[i], t * b * d[i]
+
+    def f(x):
+        i = max(0, min(n - 2, next((k for k in range(n - 1) if x <= xs[k + 1]), n - 2)))
+        hgt = xs[i + 1] - xs[i]
+        t = (x - xs[i]) / hgt
+        return ((2 * t**3 - 3 * t**2 + 1) * ys[i] + (t**3 - 2 * t**2 + t) * hgt * m[i]
+                + (-2 * t**3 + 3 * t**2) * ys[i + 1] + (t**3 - t**2) * hgt * m[i + 1])
+    return f
+
+
+def chart_html(r, title):
+    pts, total, summit = r['points'], r['total'], r['summit']
+    v = estimate_heights(pts, summit)
+    vmin = min(v) - 0.12 * (summit - min(v))
     iw, ih = W - PAD_L - PAD_R, H - PAD_T - PAD_B
-    base = 0.14  # start point sits above the axis: base altitude is unknown, not sea level
-
-    def rel(x):
-        if x <= sx:
-            r = (x / sx) ** 0.85 if sx else 1
-        else:
-            r = 1 - ((x - sx) / (total - sx)) ** 1.15 if total > sx else 1
-        wobble = 0.035 * math.sin(x / total * math.pi * 7) * math.sin(r * math.pi)
-        return base + (1 - base) * max(0.0, min(1.0, r + wobble))
-
     X = lambda x: PAD_L + x / total * iw
-    Y = lambda r: PAD_T + (1 - r) * ih
-    steps = 80
-    pts = [(X(total * i / steps), Y(rel(total * i / steps))) for i in range(steps + 1)]
-    pts.append((X(sx), Y(1.0)))
-    pts.sort()
-    line = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
-    area = f'{line} L{X(total):.1f},{Y(0):.1f} L{X(0):.1f},{Y(0):.1f} Z'
+    Y = lambda h: PAD_T + (1 - (h - vmin) / (summit - vmin)) * ih
+    xs = [q['x'] for q in pts]
+    f = monotone(xs, v)
+    line = 'M' + ' L'.join(f'{X(x):.1f},{Y(f(x)):.1f}' for x in (total * i / 160 for i in range(161)))
+    area = f'{line} L{X(total):.1f},{H} L{X(0):.1f},{H} Z'
 
-    dividers, acc = [], 0
-    for k in p['kms'][:-1]:
-        acc += k
-        x = X(acc)
-        dividers.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{PAD_T - 14}" y2="{Y(0):.1f}" stroke="#1E4D3B" stroke-opacity=".25" stroke-dasharray="4 5"/>')
+    bands, acc = [], 0.0
+    for i, d in enumerate(r['days']):
+        if i:
+            bands.append(f'<line x1="{X(acc):.1f}" x2="{X(acc):.1f}" y1="24" y2="{H}" stroke="#1E4D3B" stroke-opacity=".25" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>')
+        acc += d['km']
 
-    tx, ty = X(sx), Y(1.0)
-    anchor = 'end' if tx > W * 0.8 else ('start' if tx < W * 0.2 else 'middle')
-    return f'''<svg viewBox="0 0 {W} {H}" class="w-full h-auto" role="img" aria-label="Biểu đồ mô phỏng độ cao cung đường {e(title)}">
-  <defs>
-    <linearGradient id="elev-fill" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#1E4D3B" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#1E4D3B" stop-opacity=".02"/>
-    </linearGradient>
-  </defs>
-  <line x1="{PAD_L}" x2="{W - PAD_R}" y1="{ty:.1f}" y2="{ty:.1f}" stroke="#1E4D3B" stroke-opacity=".15" stroke-dasharray="2 6"/>
-  {''.join(dividers)}
-  <path d="{area}" fill="url(#elev-fill)"/>
-  <path id="elev-line" d="{line}" fill="none" stroke="#1E4D3B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1">
-    <animate id="elev-draw" attributeName="stroke-dashoffset" from="1" to="0" dur="3.2s" begin="indefinite" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
-  </path>
-  <circle r="7" fill="#fff" stroke="#1E4D3B" stroke-width="3" visibility="hidden">
-    <set attributeName="visibility" to="visible" begin="elev-walk.begin"/>
-    <animateMotion id="elev-walk" dur="3.2s" begin="indefinite" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1" keyPoints="0;1" path="{line}" />
-  </circle>
-  <g transform="translate({tx:.1f},{ty:.1f})">
-    <circle r="5" fill="#F59E0B"/>
-    <text y="-14" text-anchor="{anchor}" font-size="20" font-weight="800" fill="#1E4D3B">⛰ {vnd(p['alt'])[:-1]} m</text>
-  </g>
-</svg>'''
+    marks = []
+    for q, h in zip(pts, v):
+        left, top = X(q['x']) / W * 100, Y(f(q['x'])) / H * 100
+        cls = {'summit': 'bg-amber-400 text-gray-900 ring-amber-100', 'camp': 'bg-white text-forest ring-forest/30 border-2 border-forest'}.get(q['kind'], 'bg-forest text-white ring-white')
+        marks.append(f'<span class="route-mark absolute w-6 h-6 -ml-3 -mt-3 rounded-full ring-4 {cls} text-[11px] font-bold flex items-center justify-center shadow-sm" style="left:{left:.2f}%;top:{top:.2f}%" title="{e(q["name"])}">{q["n"]}</span>')
+        if q['kind'] == 'summit':
+            align = '-translate-x-full' if left > 82 else ('' if left < 18 else '-translate-x-1/2')
+            marks.append(f'<span class="absolute {align} -mt-12 whitespace-nowrap rounded-full bg-forest text-white px-2.5 py-1 text-xs sm:text-sm font-extrabold shadow" style="left:{left:.2f}%;top:{top:.2f}%">▲ {vnd(summit)[:-1]} m</span>')
+
+    return f'''<div class="relative">
+              <svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" class="w-full h-44 sm:h-auto block" role="img" aria-label="Biểu đồ mô phỏng độ cao cung đường {e(title)}">
+                <defs>
+                  <linearGradient id="elev-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#1E4D3B" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#1E4D3B" stop-opacity=".03"/>
+                  </linearGradient>
+                </defs>
+                {''.join(bands)}
+                <path d="{area}" fill="url(#elev-fill)"/>
+                <path id="elev-line" d="{line}" fill="none" stroke="#1E4D3B" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1">
+                  <animate id="elev-draw" attributeName="stroke-dashoffset" from="1" to="0" dur="3.2s" begin="indefinite" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>
+                </path>
+                <circle r="8" fill="#fff" stroke="#F59E0B" stroke-width="4" visibility="hidden">
+                  <set attributeName="visibility" to="visible" begin="elev-walk.begin"/>
+                  <animateMotion id="elev-walk" dur="3.2s" begin="indefinite" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1" keyPoints="0;1" path="{line}"/>
+                </circle>
+              </svg>
+              {''.join(marks)}
+            </div>'''
 
 
-def chart_day_labels(p):
-    total = p['total']
-    cols = ' '.join(f'{k / total:.4f}fr' for k in p['kms'])
-    cells = ''.join(
-        f'<div class="truncate px-1"><span class="font-bold text-gray-800">{e(d["label"])}</span> · {k:g} km</div>'
-        for d, k in zip(p['days'], (round(k, 1) for k in p['kms'])))
-    return f'<div class="grid text-center text-[11px] sm:text-xs text-gray-500 mt-1" style="grid-template-columns:{cols}">{cells}</div>'
+def route_columns(r):
+    """Day headers + numbered waypoint lists, column widths matching the chart's day bands."""
+    days = r['days']
+    cols = ' '.join(f'minmax(0,{d["km"] / r["total"]:.4f}fr)' for d in days) if r['total'] else f'repeat({len(days)},minmax(0,1fr))'
+    out = []
+    for i, d in enumerate(days):
+        items = []
+        for q in (q for q in r['points'] if q['day'] == i):
+            badge = {'summit': 'bg-amber-400 text-gray-900', 'camp': 'bg-white text-forest border-2 border-forest'}.get(q['kind'], 'bg-forest text-white')
+            tag = 'Điểm chính' if q['kind'] == 'summit' and not r['summit'] else kind_tag(q['kind'], q['name'])
+            meta = ' · '.join(x for x in (tag, f'{vnd(q["alt"])[:-1]} m' if q['alt'] else '') if x)
+            items.append(f'''<li class="flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full {badge} text-[10px] font-bold flex items-center justify-center">{q["n"]}</span><span class="min-w-0"><span class="block font-semibold text-gray-800 leading-snug">{e(q["name"])}</span>{f'<span class="block text-[11px] text-gray-500">{e(meta)}</span>' if meta else ''}</span></li>''')
+        km = f' · {"~" if d["est"] else ""}{round(d["km"]) if d["est"] else d["km"]:g} km'.replace('.', ',') if d['km'] else ''
+        single = len(days) == 1
+        out.append(f'''<div class="min-w-0 px-2 sm:px-3 {'' if i == 0 else 'border-l border-dashed border-forest/20'}">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">{e(d["day"])}{km}</p>
+                <ol class="mt-2 {'grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3' if single else 'space-y-3'} text-[13px]">{''.join(items)}</ol>
+              </div>''')
+    return f'<div class="grid mt-3" style="grid-template-columns:{cols}">{"".join(out)}</div>'
+
+
+def route_strip(tour, r):
+    """Hà Nội → bus → base village → trek → back: the whole trip in one line."""
+    night = tour['itinerary'] and re.match(r'^(Ngày|Đêm)\s*0\b', tour['itinerary'][0]['day'], re.I)
+    legs = []
+    if tour['routeSteps'][0] == 'Hà Nội':
+        legs.append(('bus', f'Hà Nội → {r["from"]}', 'xe giường nằm đi đêm' if night else 'xe ô tô'))
+    dist, extra, note = re.match(r'(?:Khoảng\s*)?(.*?km)\s*(?:trek\s*)?(.*?)\s*(?:\((.*)\))?$', tour['trekDistance']).groups()
+    note = note or extra.lstrip('+ ')
+    days_txt = f'{len(r["days"])} ngày đi bộ' if len(r['days']) > 1 else 'đi bộ trong ngày'
+    legs.append(('footprints', f'Trek {dist}', ' · '.join(x for x in (note, days_txt) if x)))
+    if legs[0][0] == 'bus':
+        legs.append(('flag', 'Về Hà Nội', 'cùng xe của đoàn'))
+    sep = '<i data-lucide="chevron-right" class="w-4 h-4 text-gray-300 shrink-0 hidden sm:block"></i>'
+    return f'<div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3">' + sep.join(
+        f'''<div class="flex items-center gap-2.5 rounded-2xl bg-white ring-1 ring-gray-100 px-3 py-2 shadow-sm"><span class="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0"><i data-lucide="{ic}" class="w-4 h-4"></i></span><span class="leading-tight"><span class="block text-sm font-bold text-gray-900 sm:whitespace-nowrap">{e(t)}</span><span class="block text-[11px] text-gray-500">{e(s)}</span></span></div>'''
+        for ic, t, s in legs) + '</div>'
 
 
 # --------------------------------------------------------------------------
@@ -242,7 +316,8 @@ def build_page(tour, tours):
     url = f'{SITE}tours/{slug}.html'
     image_abs = SITE + tour['image'].lstrip('/')
     price = vnd(tour['priceNum'])
-    p = profile(tour)
+    r = trail(tour)
+    p = r and r['summit'] and r['total']
     gallery = tour.get('gallery') or []
     nav = [n for n in NAV if not (n[0] == 'images' and len(gallery) < 2)]
     desc = f"{tour['shortSummary']} Giá {price}/người • {tour['duration']} • {tour['altitude']}."
@@ -262,17 +337,22 @@ def build_page(tour, tours):
               <div class="mt-1 text-lg font-extrabold flex items-center">{val}</div>
             </div>''' for ic, lb, val in stats)
 
-    if p:
-        route_body = f'''
-            {chart_svg(p, tour['title'])}
-            {chart_day_labels(p)}
-            <p class="mt-3 text-xs text-gray-500">Hình dáng đường đi là mô phỏng theo lịch trình. Độ cao đỉnh và tổng quãng đường lấy theo thông tin tour.</p>'''
-        replay = '''<button type="button" data-replay class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-forest hover:text-forest"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Chạy lại</button>'''
+    replay = ''
+    if r:
+        route_body = route_strip(tour, r) + '''
+          <div class="mt-4 rounded-3xl bg-white p-3 sm:p-6 shadow-sm ring-1 ring-gray-100" data-chart>''' + (chart_html(r, tour['title']) if p else '') + route_columns(r) + f'''
+            <p class="mt-5 pt-4 border-t border-gray-100 text-xs text-gray-500">{'Số trên biểu đồ khớp với danh sách điểm dừng. Độ cao ghi số là số liệu thật; dáng đường giữa các mốc là mô phỏng.' if p else 'Đi theo thứ tự số. Cung đường chi tiết leader phổ biến trước giờ xuất phát.'}</p>
+          </div>'''
+        if p:
+            replay = '''<button type="button" data-replay class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:border-forest hover:text-forest"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Chạy lại</button>'''
     else:
-        route_body, replay = '', ''
-    steps = ''.join(
-        f'<li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full {"bg-amber-400 text-gray-900" if re.match(r"(Đỉnh|Chóp)\b", s) else "bg-forest text-white"} text-xs font-bold flex items-center justify-center">{i + 1}</span><span class="text-gray-700">{e(s)}</span></li>'
-        for i, s in enumerate(tour['routeSteps']))
+        steps = ''.join(
+            f'<li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center">{i + 1}</span><span class="text-gray-700">{e(s)}</span></li>'
+            for i, s in enumerate(tour['routeSteps']))
+        route_body = f'''
+          <div class="mt-5 rounded-3xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-gray-100">
+            <ol class="grid sm:grid-cols-2 gap-3 text-sm">{steps}</ol>
+          </div>'''
 
     timeline = ''.join(f'''
             <li class="relative pl-10 pb-8 last:pb-0">
@@ -409,10 +489,7 @@ def build_page(tour, tours):
             </div>
             <div class="shrink-0 whitespace-nowrap">{replay}</div>
           </div>
-          <div class="mt-5 rounded-3xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-gray-100" data-chart>
-            {route_body}
-            <ol class="{'mt-6 pt-5 border-t border-gray-100 ' if p else ''}grid sm:grid-cols-2 gap-3 text-sm">{steps}</ol>
-          </div>
+          {route_body}
         </section>
 
         <section id="about" class="scroll-mt-28 pb-12">

@@ -5,7 +5,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 with open('scripts/parsed_tours.json', 'r', encoding='utf-8') as f:
     tours_data = json.load(f)
 
-tours_json_str = json.dumps(tours_data, ensure_ascii=False, indent=2)
+# trail only feeds the tour pages (build_tour_pages.py), not the homepage
+tours_json_str = json.dumps([{k: v for k, v in t.items() if k != "trail"} for t in tours_data], ensure_ascii=False, indent=2)
 
 
 js_content = f"""/**

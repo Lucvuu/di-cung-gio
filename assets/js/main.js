@@ -121,7 +121,7 @@ const TOURS_DATA = [
     "category": "trekking",
     "subCategory": "trekking",
     "badge": "Đại dương mây",
-    "altitudeBadge": "☁️ 2.865m",
+    "altitudeBadge": "☁️ 2.868m",
     "image": "assets/images/tour-ta-xua.jpg",
     "price": "1.600.000đ/người",
     "priceNum": 1600000,
@@ -131,24 +131,24 @@ const TOURS_DATA = [
     "pickupPoint": "55 Nguyễn Quốc Trị & 489 Hoàng Quốc Việt, Hà Nội",
     "duration": "2 ngày 1 đêm",
     "location": "Bắc Yên, Sơn La",
-    "altitude": "2.865m",
+    "altitude": "2.868m",
     "trekDistance": "Khoảng 12 km",
     "difficultyLevel": 3,
     "difficultyText": "Trung bình",
     "isFeatured": true,
     "reviews": 186,
-    "shortSummary": "Chinh phục 'Sống lưng khủng long' Háng Đồng, đón biển mây bồng bềnh cuộn trào và đón bình minh rực rỡ Tây Bắc.",
-    "routeMap": "Khởi hành từ Hà Nội theo QL32 lên huyện Bắc Yên (Sơn La). Tuyến trekking đưa bạn dọc 'Sống lưng khủng long' tại bản Háng Đồng, check-in Mỏm Cá Heo, Cây Cô Đơn, Đỉnh Gió, thảo nguyên Tà Xùa và rừng nguyên sinh rêu phong huyền ảo.",
+    "shortSummary": "Ngày đầu dạo Cây Cô Đơn, Mỏm Cá Heo, thảo nguyên Tà Xùa; ngày sau xuyên rừng rêu chạm đỉnh Phu Sa Phìn 2.868m.",
+    "routeMap": "Xe đêm từ Hà Nội lên Tà Xùa (Bắc Yên, Sơn La). Ngày 1 tham quan Cây Cô Đơn, Mỏm Cá Heo, thảo nguyên Tà Xùa, Đỉnh Gió. Ngày 2 xe ôm từ chân núi lên điểm leo phía Hang Chú, trekking qua rừng rêu lên đỉnh Phu Sa Phìn rồi xuống lại Hang Chú.",
     "routeSteps": [
       "Hà Nội",
-      "Bắc Yên (Sơn La)",
-      "Xã Tà Xùa",
-      "Sống lưng Háng Đồng",
-      "Mỏm Cá Heo & Cây Cô Đơn",
+      "Tà Xùa (homestay)",
+      "Cây Cô Đơn – Mỏm Cá Heo",
+      "Điểm leo phía Hang Chú",
+      "Rừng rêu",
       "Đỉnh Phu Sa Phìn (2.868m)"
     ],
     "historyStory": "Dãy Tà Xùa hợp thành từ ba đỉnh núi cao kỳ vĩ thuộc phần đuôi kéo dài về phía Nam của dãy Hoàng Liên Sơn hùng vĩ. Nơi đây sở hữu thung lũng lòng chảo giữ mây dày đặc và lâu tan bậc nhất Việt Nam, là quê hương của những cây chè Shan Tuyết cổ thụ hàng trăm năm tuổi của người Mông.",
-    "description": "Chinh phục 'sống lưng khủng long' huyền thoại Bản Công, đắm chìm trong biển mây bồng bềnh lúc bình minh và tận hưởng bầu không khí Tây Bắc se lạnh.",
+    "description": "Hai ngày ở Tà Xùa: một ngày nhẹ nhàng săn mây, check-in các điểm nổi tiếng quanh bản, một ngày trekking phía Hang Chú qua rừng rêu nguyên sinh lên đỉnh Phu Sa Phìn 2.868m.",
     "departureDates": [
       "01/11/2026",
       "08/11/2026",
@@ -174,33 +174,35 @@ const TOURS_DATA = [
       }
     ],
     "highlights": [
-      "Đi bộ trên Sống Lưng Khủng Long kỳ vĩ với biển mây cuộn trào hai bên sườn núi.",
-      "Check-in Mỏm Cá Heo, Cây Táo Mèo cô đơn ngắm hoàng hôn rực rỡ thung lũng Bản Công.",
-      "Thưởng thức lẩu gà đen đồi H’Mông nóng hổi bên bếp than hồng và giao lưu đốt lửa trại."
+      "Săn mây và check-in Cây Cô Đơn, Mỏm Cá Heo, thảo nguyên Tà Xùa.",
+      "Xuyên rừng rêu nguyên sinh, cây cổ thụ phủ rêu hoang sơ huyền ảo.",
+      "Chạm đỉnh Phu Sa Phìn 2.868m, cung trek thử thách vừa phải cho người có thể lực cơ bản."
     ],
     "itinerary": [
       {
         "day": "Ngày 0",
         "title": "Hà Nội – Tà Xùa",
-        "desc": "19:00 đón đoàn tại 55 Nguyễn Quốc Trị và 489 Hoàng Quốc Việt đi Bắc Yên. Đến Tà Xùa lúc nửa đêm, nhận phòng homestay view mây nghỉ ngơi."
+        "desc": "20h30 xe và hướng dẫn viên đón khách tại mặt đường Nguyễn Quốc Trị, sau đó đón tại 489 Hoàng Quốc Việt."
       },
       {
         "day": "Ngày 1",
-        "title": "Khám phá Tà Xùa & Rừng rêu",
-        "desc": "Đón bình minh Đỉnh Gió, check-in Cây Cô Đơn, Mỏm Cá Heo. Trekking nhẹ xuyên rừng rêu ma mị. Tối ăn lẩu gà đen."
+        "title": "Tham quan Tà Xùa",
+        "desc": "02h00 tới Tà Xùa, nghỉ homestay cộng đồng (khu nam, nữ riêng). 07h00 ăn sáng, cà phê ở Khe Cải. 08h00 – 11h00 tham quan Cây Cô Đơn, Mỏm Cá Heo, thảo nguyên Tà Xùa. 12h00 ăn trưa tại homestay, chiều tự do dạo trung tâm Tà Xùa, Đỉnh Gió, làng văn hoá. 18h00 ăn lẩu tối."
       },
       {
         "day": "Ngày 2",
-        "title": "Sống lưng khủng long – Hà Nội",
-        "desc": "05:30 trekking Sống Lưng Khủng Long Háng Đồng săn biển mây cuồn cuộn. 13:30 lên xe về Hà Nội lúc 19:30."
+        "title": "Hang Chú – Đỉnh Phu Sa Phìn – Hà Nội",
+        "desc": "04h30 ăn sáng. 05h00 vào chân núi, đi xe ôm lên điểm bắt đầu leo, xuyên rừng rêu. 11h30 tới lán nghỉ ăn trưa rồi lên đỉnh. 13h00 xuống chân núi phía Hang Chú. 17h00 về homestay tắm rửa, ăn tối rồi lên xe, về tới Hà Nội khoảng 23h00."
       }
     ],
     "included": [
-      "Xe ô tô giường nằm / Limousine khứ hồi Hà Nội – Tà Xùa",
-      "Homestay view mây Bản Công tiêu chuẩn",
-      "Các bữa ăn tiêu chuẩn vùng cao (lẩu gà đen, thịt nướng)",
-      "Leader & Porter bản địa chu đáo (tỉ lệ 8-10 khách/leader)",
-      "Huy chương leo núi bằng gỗ độc quyền Đi Cùng Gió",
+      "Xe khứ hồi Hà Nội – Tà Xùa và xe đưa đón tới điểm leo",
+      "Homestay tại Tà Xùa",
+      "Ăn uống theo chương trình (2 bữa sáng, 1 bữa trưa, 1 bữa tối)",
+      "1 porter / 5 khách",
+      "Nước suối 2 chai 500ml/khách/ngày, đồ ăn nhẹ dọc đường",
+      "Gậy leo núi, đồ y tế cơ bản, huy chương leo núi",
+      "Hướng dẫn viên theo sát lịch trình, hỗ trợ quay phim – chụp ảnh",
       "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "excluded": [

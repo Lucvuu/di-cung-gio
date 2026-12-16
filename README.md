@@ -195,3 +195,5 @@ Workflow tự động `.github/workflows/deploy.yml` đã được cấu hình s
 *TREKKING ĐI CÙNG GIÓ © 2026 – Khám phá thiên nhiên, chinh phục mọi giới hạn.*
 *Địa chỉ: 126 Trần Tử Bình, Cầu Giấy, Hà Nội | Hotline hỗ trợ: 0965 983 302*
 
+
+Phần "Cung đường" của trang tour vẽ từ trường `trail`: `from` là nơi xe thả đoàn, `days` là các ngày đi bộ, mỗi ngày có danh sách điểm `[tên, loại, độ cao]` theo thứ tự đi. Loại là `start`, `poi`, `camp`, `summit` hoặc `end`; chỉ ghi độ cao khi có số liệu thật, các điểm còn lại được nội suy để vẽ. Có thể thêm `km` cho từng ngày nếu biết, không thì quãng đường chia đều. Tour không có `trail` (thiện nguyện) chỉ hiện danh sách `routeSteps`.
