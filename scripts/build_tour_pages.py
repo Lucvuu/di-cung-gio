@@ -247,7 +247,7 @@ def build_page(tour, tours):
     nav = [n for n in NAV if not (n[0] == 'images' and len(gallery) < 2)]
     desc = f"{tour['shortSummary']} Giá {price}/người • {tour['duration']} • {tour['altitude']}."
     meta_desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '…'
-    upcoming = json.dumps(tour['departureDates'])
+    upcoming = json.dumps({'departureFrequency': tour['departureFrequency'], 'departureDates': tour['departureDates']}, ensure_ascii=False)
 
     stats = [
         ('mountain', 'Độ cao', e(tour['altitude'])),
@@ -357,7 +357,7 @@ def build_page(tour, tours):
       fontFamily: {{ sans: ['"Plus Jakarta Sans"', 'Montserrat', 'sans-serif'] }}
     }} }} }}
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/tour-page.css" />
 </head>
@@ -533,6 +533,7 @@ def build_page(tour, tours):
     </div>
   </div>
 
+  <script src="../assets/js/departures.js"></script>
   <script src="../assets/js/tour-page.js"></script>
 </body>
 </html>

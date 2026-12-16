@@ -11,6 +11,12 @@
   <meta property="og:title" content="Trekking Đi Cùng Gió - Khám phá thiên nhiên, chinh phục mọi giới hạn" />
   <meta property="og:description" content="Trekking Đi Cùng Gió - Khám phá thiên nhiên, chinh phục mọi giới hạn. Đồng hành cùng các bạn trẻ trên những đỉnh núi hùng vĩ Việt Nam." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lucvuu.github.io/di-cung-gio/" />
+  <meta property="og:image" content="https://lucvuu.github.io/di-cung-gio/assets/images/hero-bg.jpg" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://lucvuu.github.io/di-cung-gio/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Trekking Đi Cùng Gió", "url": "https://lucvuu.github.io/di-cung-gio/", "image": "https://lucvuu.github.io/di-cung-gio/assets/images/hero-bg.jpg", "telephone": "+84965983302", "address": {"@type": "PostalAddress", "streetAddress": "126 Trần Tử Bình, Cầu Giấy", "addressLocality": "Hà Nội", "addressCountry": "VN"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E4D3B'><path d='M4 20L12 6L17 14L20 9L24 20H4Z'/></svg>" />
 
   <!-- Tailwind CSS via CDN -->
@@ -42,7 +48,7 @@
   </script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -64,17 +70,17 @@
             </svg>
           </div>
           <div>
-            <span class="block text-xl font-extrabold tracking-wide text-forest leading-tight group-hover:text-forest-dark transition-colors">
-              TREKKING ĐI CÙNG GIÓ
+            <span class="block text-base sm:text-xl font-extrabold tracking-wide text-forest leading-tight group-hover:text-forest-dark transition-colors whitespace-nowrap">
+              <span class="hidden sm:inline">TREKKING </span>ĐI CÙNG GIÓ
             </span>
-            <span class="block text-xs font-semibold text-gray-500 font-handwriting tracking-wide">
+            <span class="hidden sm:block text-xs font-semibold text-gray-500 font-handwriting tracking-wide">
               Khám phá thiên nhiên, chinh phục mọi giới hạn
             </span>
           </div>
         </a>
 
         <!-- Center: Desktop Navigation with Left-to-Right Underline -->
-        <nav class="hidden md:flex items-center gap-6 xl:gap-7 text-sm font-semibold text-gray-600">
+        <nav class="hidden xl:flex items-center gap-7 text-sm font-semibold text-gray-600">
           <a href="#home" class="nav-link active hover:text-forest">Trang chủ</a>
           <a href="#tours-section" class="nav-link hover:text-forest">Tour</a>
           <a href="#schedule-section" class="nav-link hover:text-forest">Lịch khởi hành</a>
@@ -92,7 +98,7 @@
           <!-- Hotline Quick Call Badge -->
           <a 
             href="tel:0965983302" 
-            class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest/10 hover:bg-forest text-forest hover:text-white transition-all text-xs font-bold"
+            class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest/10 hover:bg-forest text-forest hover:text-white transition-all text-xs font-bold"
             title="Hotline hỗ trợ: 0965 983 302"
           >
             <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
@@ -125,8 +131,8 @@
           <!-- CTA Đăng Ký Tour Button with Sweep Shine -->
           <button 
             type="button" 
-            onclick="openSmartBookingModal(2)"
-            class="btn-shine hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest text-white text-sm font-bold shadow-sm hover:bg-forest/90 active:scale-95 transition-all cursor-pointer"
+            onclick="openSmartBookingModal()"
+            class="btn-shine hidden sm:inline-flex whitespace-nowrap items-center justify-center px-5 py-2.5 rounded-full bg-forest text-white text-sm font-bold shadow-sm hover:bg-forest/90 active:scale-95 transition-all cursor-pointer"
           >
             Đăng ký tour
           </button>
@@ -135,7 +141,7 @@
           <button 
             id="mobile-menu-btn" 
             type="button" 
-            class="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            class="xl:hidden w-10 h-10 rounded-full flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
             title="Mở menu"
           >
             <i data-lucide="menu" class="w-6 h-6"></i>
@@ -255,9 +261,9 @@
 
         <!-- 3 Dots -->
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="setHeroSlide(0)" class="hero-dot h-2 rounded-full w-8 bg-white transition-all shadow-sm cursor-pointer" title="Tà Xùa"></button>
-          <button type="button" onclick="setHeroSlide(1)" class="hero-dot h-2 rounded-full w-2.5 bg-white/50 hover:bg-white/80 transition-all cursor-pointer" title="Kỳ Quan San"></button>
-          <button type="button" onclick="setHeroSlide(2)" class="hero-dot h-2 rounded-full w-2.5 bg-white/50 hover:bg-white/80 transition-all cursor-pointer" title="Yên Tử"></button>
+          <button type="button" onclick="goToHeroSlide(0)" class="hero-dot h-2 rounded-full w-8 bg-white transition-all shadow-sm cursor-pointer" title="Tà Xùa"></button>
+          <button type="button" onclick="goToHeroSlide(1)" class="hero-dot h-2 rounded-full w-2.5 bg-white/50 hover:bg-white/80 transition-all cursor-pointer" title="Kỳ Quan San"></button>
+          <button type="button" onclick="goToHeroSlide(2)" class="hero-dot h-2 rounded-full w-2.5 bg-white/50 hover:bg-white/80 transition-all cursor-pointer" title="Yên Tử"></button>
         </div>
 
         <!-- Next Button -->
@@ -275,48 +281,23 @@
 
     <!-- Floating Action Bar (Fixed to right side edge) -->
     <div class="fixed right-4 bottom-24 z-30 flex flex-col items-center gap-3">
-      <!-- Zalo Button with Tooltip -->
-      <button 
-        id="float-zalo"
-        type="button" 
-        class="w-12 h-12 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all group relative cursor-pointer"
-      >
+      <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" aria-label="Chat Zalo 0965 983 302"
+        class="w-12 h-12 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all group relative">
         <span class="font-extrabold text-xs tracking-tighter">Zalo</span>
-        <span class="absolute right-14 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md font-medium">
-          Chat Zalo: 0965 983 302
-        </span>
-      </button>
-
-      <!-- Phone Hotline Button (with continuous pulse glow ripple) -->
-      <button 
-        id="float-phone"
-        type="button" 
-        class="floating-btn-pulse w-12 h-12 rounded-full bg-forest text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all group relative cursor-pointer"
-      >
+        <span class="absolute right-14 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity pointer-events-none shadow-md font-medium">Chat Zalo: 0965 983 302</span>
+      </a>
+      <a href="tel:0965983302" aria-label="Gọi hotline 0965 983 302"
+        class="floating-btn-pulse w-12 h-12 rounded-full bg-forest text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all group relative">
         <i data-lucide="phone-call" class="w-5 h-5 text-emerald-200"></i>
-        <span class="absolute right-14 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md font-medium">
-          Hotline hỗ trợ: 0965 983 302
-        </span>
-      </button>
-
-      <!-- Messenger Button with Tooltip -->
-      <button 
-        id="float-messenger"
-        type="button" 
-        class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#00B2FE] via-[#006AFF] to-[#A033FF] text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all group relative cursor-pointer"
-      >
-        <i data-lucide="message-circle" class="w-5 h-5"></i>
-        <span class="absolute right-14 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md font-medium">
-          Nhắn tin Facebook
-        </span>
-      </button>
+        <span class="absolute right-14 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity pointer-events-none shadow-md font-medium">Hotline hỗ trợ: 0965 983 302</span>
+      </a>
     </div>
   </section>
 
   <!-- ==================== 3. CATEGORY BAR ==================== -->
   <section class="border-b border-gray-200/70 bg-white py-6 shadow-xs">
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
         
         <!-- Left Title & Doodle Arrow -->
         <div class="flex items-center gap-3 shrink-0">
@@ -333,7 +314,7 @@
         </div>
 
         <!-- Right 5 Categories List (with Active Ring indicator) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 flex-1 lg:max-w-4xl">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 flex-1 xl:max-w-4xl">
           
           <!-- 1. Trekking -->
           <a 
@@ -419,10 +400,10 @@
   <!-- ==================== 4. MAIN 2-COLUMN SECTION: TOURS (72%) & SCHEDULE (28%) ==================== -->
   <main id="tours-section" class="py-12 bg-[#F6F7F2]">
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row items-start gap-8">
+      <div class="flex flex-col xl:flex-row items-start gap-8">
         
         <!-- LEFT COLUMN (72% on lg): Tour Nổi Bật -->
-        <section class="w-full lg:w-[72%] space-y-6">
+        <section class="w-full xl:w-[72%] space-y-6">
           
           <!-- Section Heading & Filter pills -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-gray-200/60">
@@ -543,14 +524,14 @@
           </div>
 
           <!-- Dynamic Tours Grid (4 cards in responsive grid) -->
-          <div id="tour-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div id="tour-grid-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Dynamically populated by renderTours() in main.js -->
           </div>
 
         </section>
 
         <!-- RIGHT COLUMN (28% on lg): Lịch khởi hành Widget -->
-        <aside id="schedule-section" class="w-full lg:w-[28%] shrink-0">
+        <aside id="schedule-section" class="w-full xl:w-[28%] shrink-0">
           <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm space-y-5">
             
             <!-- Widget Header -->
@@ -560,7 +541,7 @@
               </div>
               <div>
                 <h3 class="text-base font-extrabold text-gray-900">Lịch khởi hành</h3>
-                <p class="text-[11px] text-gray-500">Các tour sắp khởi hành trong tháng</p>
+                <p class="text-[11px] text-gray-500">Các chuyến gần nhất</p>
               </div>
             </div>
 
@@ -604,17 +585,7 @@
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20"></div>
 
-          <!-- Top Play Icon Badge -->
-          <div class="relative z-10">
-            <button 
-              type="button" 
-              onclick="openVideoModal()" 
-              class="play-pulse-ring w-12 h-12 rounded-full bg-white/90 text-forest flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all cursor-pointer"
-              title="Phát video"
-            >
-              <i data-lucide="play" class="w-5 h-5 fill-forest ml-0.5"></i>
-            </button>
-          </div>
+          <div class="relative z-10"></div>
 
           <!-- Content on right half of image -->
           <div class="relative z-10 space-y-3">
@@ -622,14 +593,13 @@
               Hành trình của những người trẻ và những ước mơ lớn
             </p>
             <div class="flex justify-end pt-1">
-              <button 
-                type="button" 
-                onclick="openVideoModal()" 
-                class="rounded-full px-4 py-1.5 text-xs inline-flex items-center gap-1.5 font-bold text-white bg-[#1E4D3B] shadow-md hover:bg-forest-dark transition-all cursor-pointer"
+              <a 
+                href="#tours-section" 
+                class="rounded-full px-4 py-1.5 text-xs inline-flex items-center gap-1.5 font-bold text-white bg-[#1E4D3B] shadow-md hover:bg-forest-dark transition-all"
               >
-                <span>Xem video hành trình</span>
+                <span>Xem các hành trình</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -912,63 +882,9 @@
         <div class="space-y-3">
           <h4 class="text-sm font-bold text-white uppercase tracking-wider">Kết Nối Với Chúng Tôi</h4>
           <p class="text-xs text-stone-400">Đăng ký nhận lịch khởi hành sớm và ưu đãi độc quyền.</p>
-          <form id="newsletter-form" class="space-y-2">
-            <input 
-              type="email" 
-              id="newsletter-email"
-              placeholder="Email của bạn..." 
-              required
-              class="w-full px-3 py-2 bg-stone-800 border border-stone-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-400"
-            />
-            <button 
-              type="submit" 
-              class="w-full py-2 bg-forest text-white rounded-lg text-xs font-bold hover:bg-forest/90 transition-colors cursor-pointer"
-            >
-              Đăng ký ngay
-            </button>
-          </form>
-
-          <!-- 3 Crisp White SVG Social Icons (Facebook, Instagram, YouTube) -->
-          <div class="flex items-center gap-3 pt-3">
-            <!-- Facebook -->
-            <a 
-              href="https://facebook.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full bg-stone-800 flex items-center justify-center text-white hover:bg-[#1E4D3B] transition shadow-sm" 
-              title="Facebook"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-
-            <!-- Instagram -->
-            <a 
-              href="https://instagram.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full bg-stone-800 flex items-center justify-center text-white hover:bg-[#1E4D3B] transition shadow-sm" 
-              title="Instagram"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-
-            <!-- YouTube -->
-            <a 
-              href="https://youtube.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full bg-stone-800 flex items-center justify-center text-white hover:bg-[#1E4D3B] transition shadow-sm" 
-              title="YouTube"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-          </div>
+          <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="block w-full py-2 bg-forest text-white rounded-lg text-xs font-bold text-center hover:bg-forest/90 transition-colors">
+            Nhận lịch qua Zalo
+          </a>
         </div>
 
       </div>
@@ -979,154 +895,13 @@
         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
           <button type="button" onclick="openPolicyModal()" class="hover:text-emerald-300 font-semibold cursor-pointer underline-offset-2 hover:underline">Chính sách hoàn hủy & Bảo lưu</button>
           <span>•</span>
-          <a href="#" class="hover:text-stone-300">Điều khoản dịch vụ</a>
-          <span>•</span>
-          <a href="#" class="hover:text-stone-300">Bảo hiểm du lịch 20tr</a>
+          <button type="button" onclick="openPolicyModal()" class="hover:text-stone-300 cursor-pointer">Bảo hiểm du lịch 20tr</button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ==================== INTERACTIVE MODALS & DRAWERS ==================== -->
-
-  <!-- 1. SMART BOOKING MODAL WITH REAL-TIME PRICE CALCULATOR -->
-  <div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-4">
-    <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-enter border border-gray-100">
-      
-      <!-- Close Button -->
-      <button 
-        type="button" 
-        onclick="closeBookingModal()" 
-        class="absolute top-5 right-5 text-gray-400 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
-        title="Đóng"
-      >
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <!-- Modal Header -->
-      <div class="flex items-center gap-3 pb-4 border-b border-gray-100">
-        <div class="w-11 h-11 rounded-2xl bg-forest/10 flex items-center justify-center text-forest">
-          <i data-lucide="calendar-check" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <h3 class="text-xl font-black text-gray-900">Đăng ký tham gia tour</h3>
-          <p class="text-xs text-gray-500">Trekking Đi Cùng Gió – Khám phá thiên nhiên, chinh phục mọi giới hạn</p>
-        </div>
-      </div>
-
-      <!-- Form Box -->
-      <div id="booking-form-box">
-        <form id="booking-form" class="mt-5 space-y-4">
-          <!-- Tour Selection -->
-          <div>
-            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Cung đường lựa chọn</label>
-            <select id="booking-tour-select" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest bg-gray-50/60 cursor-pointer" required>
-              <!-- Populated dynamically -->
-            </select>
-          </div>
-
-          <!-- Date & Group size with Plus/Minus Counter -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Ngày khởi hành</label>
-              <input 
-                type="text" 
-                id="booking-date-input" 
-                placeholder="VD: 26/10/2026" 
-                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm font-semibold focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest bg-white"
-                required
-              />
-            </div>
-            
-            <!-- People Counter with +/- buttons -->
-            <div>
-              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Số lượng khách</label>
-              <div class="flex items-center border border-gray-200 rounded-xl bg-gray-50/60 p-1">
-                <button 
-                  type="button" 
-                  onclick="adjustBookingGuests(-1)"
-                  class="w-8 h-8 rounded-lg bg-white border border-gray-200 text-gray-700 font-bold hover:bg-gray-100 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-                >
-                  -
-                </button>
-                <span id="booking-guests-count" class="flex-1 text-center font-extrabold text-sm text-gray-900">
-                  1
-                </span>
-                <button 
-                  type="button" 
-                  onclick="adjustBookingGuests(1)"
-                  class="w-8 h-8 rounded-lg bg-white border border-gray-200 text-gray-700 font-bold hover:bg-gray-100 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Customer Full Name -->
-          <div>
-            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Họ và tên của bạn</label>
-            <input 
-              type="text" 
-              id="booking-name" 
-              placeholder="Nguyễn Văn A" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest"
-              required
-            />
-          </div>
-
-          <!-- Phone Number -->
-          <div>
-            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Số điện thoại / Zalo</label>
-            <input 
-              type="tel" 
-              id="booking-phone" 
-              placeholder="0965983302" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest"
-              required
-            />
-          </div>
-
-          <!-- Real-Time Price Summary Box -->
-          <div id="booking-summary-box">
-            <!-- Populated dynamically by updateBookingCalculation() -->
-          </div>
-
-          <!-- Submit Button -->
-          <div class="pt-2">
-            <button 
-              type="submit" 
-              class="btn-shine w-full py-3.5 rounded-full bg-forest text-white font-bold text-sm hover:bg-forest/90 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <i data-lucide="check" class="w-4 h-4"></i>
-              <span>Hoàn tất đăng ký tour</span>
-            </button>
-            <div class="flex items-center justify-center gap-1.5 text-[11px] text-gray-500 text-center mt-2.5">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-forest shrink-0"></i>
-              <span>Cam kết hoàn 100% trước 10 ngày.</span>
-              <button type="button" onclick="openPolicyModal()" class="text-forest font-bold underline hover:text-forest-dark cursor-pointer">
-                Chi tiết hoàn hủy
-              </button>
-            </div>
-            <p class="text-[10px] text-gray-400 text-center mt-1">
-              🔒 Cam kết bảo mật thông tin 100%. Tư vấn viên sẽ liên hệ xác nhận chi tiết.
-            </p>
-          </div>
-        </form>
-      </div>
-
-      <!-- Success Confirmation Box (Hidden initially) -->
-      <div id="booking-success-box" class="hidden">
-        <!-- Rendered dynamically upon booking submission -->
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 2. RICH TOUR DETAIL MODAL (2 COLUMNS & 3 TABS) -->
-  <div id="tour-detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-3 sm:p-4">
-    <div id="tour-detail-content" class="w-full max-w-4xl"></div>
-  </div>
 
   <!-- 3. SEARCH OVERLAY MODAL -->
   <div id="search-modal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-start justify-center pt-20 p-4">
@@ -1144,9 +919,9 @@
       <div class="mt-4">
         <input 
           type="text" 
-          id="search-input" 
+          id="search-modal-input" 
           placeholder="Nhập tên đỉnh núi (Tà Xùa, Yên Tử, Phu Sa Phin, Kỳ Quan San...)..." 
-          oninput="handleSearchInput(this.value)"
+          oninput="handleLiveSearch(this.value)"
           class="w-full px-4 py-3 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest bg-gray-50/60"
         />
       </div>
@@ -1181,7 +956,7 @@
     <!-- Drawer Footer -->
     <div class="p-5 border-t border-gray-100 bg-gray-50">
       <button 
-        onclick="openSmartBookingModal(1); closeWishlistDrawer();"
+        onclick="location.href='https://zalo.me/0965983302'"
         class="w-full py-3 bg-forest text-white rounded-full font-bold text-sm hover:bg-forest/90 active:scale-95 transition-all shadow-sm cursor-pointer"
       >
         Tư vấn nhanh tất cả tour đã lưu
@@ -1189,30 +964,6 @@
     </div>
   </aside>
 
-  <!-- 5. VIDEO LIGHTBOX MODAL -->
-  <div id="video-modal" class="hidden fixed inset-0 z-50 overflow-hidden modal-backdrop flex items-center justify-center p-4">
-    <div class="relative bg-black rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl modal-enter">
-      <button 
-        type="button" 
-        onclick="closeVideoModal()" 
-        class="absolute top-4 right-4 z-20 text-white/70 hover:text-white p-2 rounded-full bg-black/50 hover:bg-black/80 transition-colors cursor-pointer"
-        title="Đóng video"
-      >
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-      <div class="relative pt-[56.25%] w-full bg-black">
-        <iframe 
-          id="video-frame" 
-          class="absolute inset-0 w-full h-full" 
-          src="" 
-          title="Video Hành Trình Đi Cùng Gió" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen
-        ></iframe>
-      </div>
-    </div>
-  </div>
 
   <!-- 6. REVIEWS & FEEDBACK MODAL -->
   <div id="reviews-modal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-4">
@@ -1236,34 +987,10 @@
         <!-- Add Review Form -->
         <div class="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-100/80 mt-4 space-y-3">
           <h4 class="text-xs font-bold text-forest uppercase tracking-wider">Chia sẻ cảm nhận của bạn</h4>
-          <form onsubmit="submitNewReview(event)" class="space-y-2.5">
-            <input 
-              type="text" 
-              id="review-input-name" 
-              placeholder="Họ và tên của bạn..." 
-              required 
-              class="w-full px-3 py-2 bg-white rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-forest"
-            />
-            <input 
-              type="text" 
-              id="review-input-tour" 
-              placeholder="Tên tour bạn đã tham gia (VD: Tà Xùa)..." 
-              class="w-full px-3 py-2 bg-white rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-forest"
-            />
-            <textarea 
-              id="review-input-comment" 
-              rows="3" 
-              placeholder="Cảm nhận của bạn về chuyến đi..." 
-              required 
-              class="w-full px-3 py-2 bg-white rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-forest"
-            ></textarea>
-            <button 
-              type="submit" 
-              class="w-full py-2 bg-forest text-white rounded-xl text-xs font-bold hover:bg-forest/90 transition-colors cursor-pointer"
-            >
-              Gửi cảm nhận
-            </button>
-          </form>
+          <p class="text-xs text-gray-600">Gửi cảm nhận và ảnh chuyến đi qua Zalo, đội ngũ sẽ đăng lên đây sau khi xác nhận bạn đã đi cùng đoàn.</p>
+          <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="block w-full py-2 bg-forest text-white rounded-xl text-xs font-bold text-center hover:bg-forest/90 transition-colors">
+            Gửi cảm nhận qua Zalo
+          </a>
         </div>
       </div>
     </div>
@@ -1439,7 +1166,7 @@
           <i data-lucide="mountain" class="w-6 h-6 text-forest"></i>
           <span class="font-black text-forest tracking-wide">ĐI CÙNG GIÓ</span>
         </div>
-        <button id="mobile-menu-close" class="text-gray-400 hover:text-gray-700 cursor-pointer">
+        <button id="mobile-menu-close" type="button" aria-label="Đóng menu" class="text-gray-400 hover:text-gray-700 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1461,7 +1188,7 @@
 
     <div class="pt-6 border-t border-gray-100 space-y-3">
       <button 
-        onclick="openSmartBookingModal(2); document.getElementById('mobile-menu-close').click();"
+        onclick="document.getElementById('mobile-menu-close').click(); openSmartBookingModal()"
         class="w-full py-3 bg-forest text-white rounded-full font-bold text-sm shadow-md cursor-pointer"
       >
         Đăng ký tour ngay
@@ -1493,6 +1220,7 @@
   <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
   <!-- Main JavaScript Logic -->
+  <script src="assets/js/departures.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -53,9 +53,8 @@
   const today = iso(new Date());
   date.min = today;
 
-  const upcoming = JSON.parse(form.dataset.dates || '[]')
-    .map((s) => s.split('/').reverse().join('-'))
-    .filter((d) => d >= today);
+  const upcoming = upcomingDepartures(JSON.parse(form.dataset.dates || '{}'))
+    .map((s) => s.split('/').reverse().join('-'));
   const chips = $('#bk-date-chips');
   if (upcoming.length) {
     chips.insertAdjacentHTML('beforebegin', '<p class="mt-2 text-xs text-gray-500">Lịch khởi hành sắp tới:</p>');

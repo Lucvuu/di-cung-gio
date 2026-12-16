@@ -111,7 +111,8 @@ Dự án được xây dựng theo kiến trúc **Zero-build Static Web**, chạ
 │   │   ├── style.css            # Custom CSS, font chữ viết tay, hiệu ứng hover/animation
 │   │   └── tour-page.css        # CSS riêng của trang tour
 │   └── js/
-│       ├── main.js              # Xử lý tương tác, dữ liệu tour, modal, toast, lọc danh mục
+│       ├── departures.js        # Tính ngày khởi hành sắp tới từ lịch chạy (dùng chung 2 loại trang)
+│       ├── main.js              # Trang chủ: dữ liệu tour, lọc, tìm kiếm, lịch khởi hành, yêu thích
 │       └── tour-page.js         # Scroll-spy, biểu đồ độ cao, gallery, form đăng ký của trang tour
 ├── .github/
 │   └── workflows/
@@ -132,6 +133,8 @@ Sau khi sửa file này, chạy từ thư mục gốc:
 python scripts/generate_main_js.py    # cập nhật dữ liệu tour trong assets/js/main.js
 python scripts/build_tour_pages.py    # sinh lại tours/*.html và sitemap.xml
 ```
+
+Ngày khởi hành không còn ghi cứng: trang tự tính các ngày sắp tới từ `departureFrequency` (ví dụ "Thứ 7 - Chủ Nhật hàng tuần" thì khởi hành mỗi thứ 7). Chỉ tour không có lịch tuần (thiện nguyện) mới dùng `departureDates`, và ngày đã qua tự ẩn.
 
 ---
 

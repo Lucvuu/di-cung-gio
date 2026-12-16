@@ -25,7 +25,7 @@
       fontFamily: { sans: ['"Plus Jakarta Sans"', 'Montserrat', 'sans-serif'] }
     } } }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/tour-page.css" />
 </head>
@@ -251,7 +251,7 @@
             <p class="text-3xl font-black">1.600.000đ<span class="text-base font-semibold text-white/75">/người</span></p>
             <p class="mt-1 text-sm text-emerald-100">Từ 5 khách • Thứ 7 - Chủ Nhật hàng tuần</p>
           </div>
-          <form id="booking-form" class="p-5 space-y-4" novalidate data-tour="Tà Xùa – Săn mây" data-price="1600000" data-dates='[&quot;01/11/2026&quot;, &quot;08/11/2026&quot;, &quot;15/11/2026&quot;, &quot;22/11/2026&quot;]'>
+          <form id="booking-form" class="p-5 space-y-4" novalidate data-tour="Tà Xùa – Săn mây" data-price="1600000" data-dates='{&quot;departureFrequency&quot;: &quot;Thứ 7 - Chủ Nhật hàng tuần&quot;, &quot;departureDates&quot;: [&quot;01/11/2026&quot;, &quot;08/11/2026&quot;, &quot;15/11/2026&quot;, &quot;22/11/2026&quot;]}'>
             <h2 class="font-extrabold text-gray-900 text-lg">Để lại số, leader gọi tư vấn lịch đi</h2>
             <div>
               <label for="bk-date" class="text-sm font-semibold text-gray-700">Ngày muốn đi</label>
@@ -466,6 +466,7 @@
     </div>
   </div>
 
+  <script src="../assets/js/departures.js"></script>
   <script src="../assets/js/tour-page.js"></script>
 </body>
 </html>
