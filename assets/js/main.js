@@ -894,7 +894,7 @@ const TOURS_DATA = [
     "duration": "Trong ngày",
     "location": "Uông Bí, Quảng Ninh",
     "altitude": "450m",
-    "trekDistance": "Khoảng 6 km",
+    "trekDistance": "Khoảng 3 km",
     "difficultyLevel": 1,
     "difficultyText": "Rất nhẹ nhàng",
     "isFeatured": false,
