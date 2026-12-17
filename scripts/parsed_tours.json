@@ -15,7 +15,7 @@
     "minPax": "Từ 5 khách",
     "departureFrequency": "Hàng ngày",
     "pickupPoint": "55 Nguyễn Quốc Trị & 489 Hoàng Quốc Việt, Hà Nội",
-    "duration": "Trong ngày",
+    "duration": "Trong ngày (đi đêm)",
     "location": "Uông Bí, Quảng Ninh",
     "altitude": "1.068m",
     "trekDistance": "Khoảng 6 km (~6.000 bậc đá)",
@@ -23,18 +23,18 @@
     "difficultyText": "Nhẹ - Trung bình",
     "isFeatured": true,
     "reviews": 128,
-    "shortSummary": "Hành hương về non thiêng đất Phật, băng rừng Tùng cổ thụ 700 năm chạm đỉnh Chùa Đồng (1.068m).",
-    "routeMap": "Xuất phát từ Hà Nội theo cao tốc Hải Phòng đi Uông Bí (Quảng Ninh). Tuyến trekking bắt đầu từ Suối Giải Oan, qua Đường Tùng cổ thụ 700 năm tuổi, Vườn Tháp Tổ Huệ Quang, Chùa Hoa Yên, Chùa Một Mái, tượng đá An Kỳ Sinh, vượt dốc Đá Chồng và chạm đỉnh Chùa Đồng 1.068m giữa mây ngàn Đông Bắc.",
+    "shortSummary": "Leo đêm hơn 6.000 bậc đá non thiêng Yên Tử, đón bình minh trên đỉnh Chùa Đồng (1.068m).",
+    "routeMap": "Xe đêm từ Hà Nội về chân núi Yên Tử phía Quảng Ninh. Đoàn leo đêm bằng đèn pin theo đường bậc đá cổ qua chùa Hoa Yên (khoảng 543m), chùa Một Mái, tượng An Kỳ Sinh, chùa Vân Tiêu, chạm đỉnh Chùa Đồng 1.068m lúc bình minh rồi đi bộ xuống chân núi (có thể chọn đi cáp treo xuống, tự túc).",
     "routeSteps": [
       "Hà Nội",
-      "Suối Giải Oan",
-      "Đường Tùng 700 năm",
-      "Chùa Hoa Yên",
+      "Chân núi Yên Tử",
+      "Chùa Hoa Yên (543m)",
+      "Chùa Một Mái",
       "Tượng An Kỳ Sinh",
       "Đỉnh Chùa Đồng (1.068m)"
     ],
     "historyStory": "Núi Yên Tử (còn gọi là Bạch Vân Sơn – núi mây trắng) là cái nôi của Thiền phái Trúc Lâm Đại Việt do Phật hoàng Trần Nhân Tông sáng lập năm 1299 sau hai lần đánh thắng quân Nguyên Mông. Chùa Đồng trên đỉnh núi được đúc hoàn toàn bằng đồng nguyên khối trên đỉnh núi lớn nhất châu Á, tọa lạc tại độ cao 1.068m giữa biển mây hùng vĩ.",
-    "description": "Hành trình leo núi thiêng Yên Tử, chiêm bái Chùa Đồng trên đỉnh Phù Vân, rèn luyện thể lực và tìm lại an yên trong tâm hồn giữa mây ngàn đại ngàn.",
+    "description": "Hành trình leo đêm núi thiêng Yên Tử: đi qua chùa Hoa Yên, chùa Một Mái, tượng An Kỳ Sinh, chạm đỉnh Chùa Đồng đúng lúc bình minh lên giữa biển mây Đông Bắc.",
     "departureDates": [
       "26/10/2026",
       "02/11/2026",
@@ -60,47 +60,56 @@
       }
     ],
     "highlights": [
-      "Chạm tay vào Chùa Đồng đúc bằng đồng nguyên khối lớn nhất Châu Á trên đỉnh Phù Vân.",
-      "Dạo bước giữa rừng trúc bạt ngàn ngàn năm tuổi và đường Tùng cổ thụ 700 năm.",
-      "Đón bình minh hoặc hoàng hôn dát vàng trên non thiêng Yên Tử thanh tịnh và an lạc."
+      "Leo đêm cung đường bậc đá cổ kính hơn 6.000 bậc giữa rừng núi Yên Tử.",
+      "Đón bình minh và biển mây trên đỉnh Chùa Đồng 1.068m.",
+      "Chiêm bái chùa Hoa Yên, chùa Một Mái, tượng An Kỳ Sinh dọc đường lên đỉnh."
     ],
     "itinerary": [
       {
-        "day": "05:30",
-        "title": "Hà Nội – Uông Bí",
-        "desc": "Xe đón đoàn tại 55 Nguyễn Quốc Trị và 489 Hoàng Quốc Việt, khởi hành đi Uông Bí (Quảng Ninh). Dừng chân ăn sáng đặc sản bánh cuốn chả mực."
+        "day": "21:10",
+        "title": "Hà Nội – Chân núi Yên Tử",
+        "desc": "Xe và hướng dẫn viên đón khách tại 55 Nguyễn Quốc Trị và 489 Hoàng Quốc Việt, đi Yên Tử phía Quảng Ninh, dừng nghỉ dọc đường."
       },
       {
-        "day": "08:30",
-        "title": "Bắt đầu trekking Yên Tử",
-        "desc": "Khởi động tại chân núi, trekking qua suối Giải Oan, Tháp Tổ Huệ Quang, chùa Hoa Yên, chùa Một Mái giữa rừng thông xanh ngát."
+        "day": "00:00",
+        "title": "Phổ biến lịch trình, nhận đồ",
+        "desc": "Đến chân núi, nghe phổ biến lịch trình. Đoàn phát gậy leo núi, nước và đèn pin dùng suốt hành trình; cứ 8 – 10 khách có 1 leader."
       },
       {
-        "day": "12:00",
-        "title": "Chạm đỉnh Chùa Đồng 1.068m",
-        "desc": "Chiêm bái Chùa Đồng linh thiêng trong sương mây, thưởng ngoạn panorama toàn cảnh Đông Bắc, dùng bữa trưa picnic."
+        "day": "00:30",
+        "title": "Leo đêm lên đỉnh Yên Tử",
+        "desc": "Xuất phát theo đường bậc đá, nghỉ ở chùa Hoa Yên (khoảng 543m), qua chùa Một Mái và tượng An Kỳ Sinh. Tổng quãng đường khoảng 6 km, leo 4 – 6 giờ tuỳ thể lực."
       },
       {
-        "day": "16:00",
-        "title": "Xuống núi & Về Hà Nội",
-        "desc": "Xuống núi, thư giãn ngâm chân thảo dược suối Giải Oan. Lên xe về lại thủ đô Hà Nội lúc 19:30."
+        "day": "05:00",
+        "title": "Bình minh trên đỉnh Chùa Đồng 1.068m",
+        "desc": "Đón bình minh, lễ Phật và check-in mốc 1.068m tại Chùa Đồng."
+      },
+      {
+        "day": "06:00",
+        "title": "Xuống núi, ngâm chân suối Giải Oan",
+        "desc": "Đi bộ xuống chân núi (hoặc tự chọn đi cáp treo, chi phí tự túc), ngâm chân tại suối Giải Oan, có thể dùng nhà tắm công cộng dưới chân núi."
+      },
+      {
+        "day": "11:00",
+        "title": "Về Hà Nội",
+        "desc": "Leader tập trung đoàn lên xe (có thể sớm hơn tuỳ tốc độ xuống núi). Khoảng 16:00 về tới điểm đón ban đầu."
       }
     ],
     "included": [
-      "Xe ô tô du lịch đời mới khứ hồi Hà Nội – Yên Tử",
-      "Hướng dẫn viên / Leader kinh nghiệm theo sát (tỉ lệ 8-10 khách/leader)",
-      "Nước suối tinh khiết 500ml/khách",
-      "Huy chương leo núi bằng gỗ độc quyền của Đi Cùng Gió",
-      "Gậy leo núi trekking & đồ y tế sơ cứu cơ bản",
-      "Bảo hiểm du lịch trọn gói 20.000.000đ/vụ"
+      "Xe ghế ngồi khứ hồi Hà Nội – Yên Tử",
+      "Hướng dẫn viên / leader nhiều kinh nghiệm (8 – 10 khách có 1 leader)",
+      "Nước suối 1 chai 500ml/khách",
+      "Đèn pin leo đêm, gậy leo núi, đồ y tế cơ bản",
+      "Huy chương leo núi bằng gỗ",
+      "Bảo hiểm du lịch 20.000.000đ/vụ/người"
     ],
     "excluded": [
-      "Vé cáp treo"
+      "Vé cáp treo (nếu chọn đi cáp treo xuống)"
     ],
     "preparation": [
       "Giày trekking hoặc thể thao bám tốt",
-      "CCCD/Hộ chiếu bản gốc",
-      "Áo khoác gió nhẹ, mũ nón chống nắng",
+      "Áo khoác ấm (leo đêm, trên đỉnh gió lạnh)",
       "Thuốc cá nhân và sạc dự phòng"
     ],
     "trail": {
@@ -132,7 +141,7 @@
               1068
             ],
             [
-              "Xuống chân núi",
+              "Xuống núi, ngâm chân suối Giải Oan",
               "end"
             ]
           ]

@@ -198,10 +198,13 @@ def route_columns(r):
 
 def route_strip(tour, r):
     """Hà Nội → bus → base village → trek → back: the whole trip in one line."""
-    night = tour['itinerary'] and re.match(r'^(Ngày|Đêm)\s*0\b', tour['itinerary'][0]['day'], re.I)
+    first = tour['itinerary'][0]['day']
+    night = re.match(r'^(Ngày|Đêm)\s*0\b', first, re.I)
+    late = re.match(r'(\d{1,2})[:h]', first)
+    late = late and int(late.group(1)) >= 18
     legs = []
     if tour['routeSteps'][0] == 'Hà Nội':
-        legs.append(('bus', f'Hà Nội → {r["from"]}', 'xe giường nằm đi đêm' if night else 'xe ô tô'))
+        legs.append(('bus', f'Hà Nội → {r["from"]}', 'xe giường nằm đi đêm' if night else ('xe ô tô đi đêm' if late else 'xe ô tô')))
     dist, extra, note = re.match(r'(?:Khoảng\s*)?(.*?km)\s*(?:trek\s*)?(.*?)\s*(?:\((.*)\))?$', tour['trekDistance']).groups()
     note = note or extra.lstrip('+ ')
     days_txt = f'{len(r["days"])} ngày đi bộ' if len(r['days']) > 1 else 'đi bộ trong ngày'
