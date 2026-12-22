@@ -1883,7 +1883,7 @@ function difficultyBarsHtml(level, dark = false) {
   const off = dark ? 'bg-white/20' : 'bg-hairline';
   let bars = '';
   for (let i = 0; i < 5; i++) {
-    bars += `<span class="inline-block h-2.5 w-[5px] rounded-full ${i < lv ? on : off}"></span>`;
+    bars += `<span class="inline-block h-2.5 w-[5px] rounded-sm ${i < lv ? on : off}"></span>`;
   }
   return `<span class="inline-flex items-end gap-[2.5px]" role="img" aria-label="Độ khó ${lv} trên 5">${bars}</span>`;
 }
@@ -1991,7 +1991,7 @@ window.submitHeroFinder = function(event) {
   document.getElementById('tour-search-clear')?.classList.toggle('hidden', !q);
 
   syncCategoryTabsUI('all');
-  syncFilterPillsUI();
+  syncFilterButtonsUI();
   renderTours();
 
   document.getElementById('tours-section')?.scrollIntoView({
@@ -2001,7 +2001,7 @@ window.submitHeroFinder = function(event) {
 };
 
 // ==========================================
-// CATEGORY TABS & FILTER PILLS
+// CATEGORY TABS & FILTERS
 // ==========================================
 function setupCategoryTabs() {
   document.querySelectorAll('.cat-tab').forEach(tab => {
@@ -2020,7 +2020,7 @@ function syncCategoryTabsUI(cat) {
   });
 }
 
-function syncFilterPillsUI() {
+function syncFilterButtonsUI() {
   document.querySelectorAll('[data-diff]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.diff === currentDifficulty);
   });
@@ -2055,13 +2055,13 @@ window.filterByCategory = filterByCategory;
 
 window.setDifficultyFilter = function(diff) {
   currentDifficulty = diff;
-  syncFilterPillsUI();
+  syncFilterButtonsUI();
   renderTours();
 };
 
 window.toggleDurationFilter = function(dur) {
   currentDuration = currentDuration === dur ? 'all' : dur;
-  syncFilterPillsUI();
+  syncFilterButtonsUI();
   renderTours();
 };
 
@@ -2105,7 +2105,7 @@ window.resetTourFilters = function() {
   currentSort = 'popular';
   showAllTours = false;
 
-  syncFilterPillsUI();
+  syncFilterButtonsUI();
   filterByCategory('all', false);
 };
 
@@ -2131,7 +2131,7 @@ window.toggleShowAllTours = function() {
 };
 
 // ==========================================
-// RENDER EDITORIAL EXPEDITION GRID
+// RENDER BORDERLESS EDITORIAL EXPEDITION GRID
 // ==========================================
 function renderTours() {
   const container = document.getElementById('tour-grid-container');
@@ -2225,18 +2225,17 @@ function renderTours() {
 
   if (displayTours.length === 0) {
     container.innerHTML = `
-      <div class="col-span-full py-16 px-6 text-center bg-white rounded-3xl border border-hairline space-y-4">
-        <div class="w-14 h-14 mx-auto rounded-full bg-mint-soft text-forest flex items-center justify-center">
-          <i data-lucide="compass" class="w-7 h-7"></i>
-        </div>
-        <h3 class="font-display text-lg font-extrabold text-ink">Chưa tìm thấy cung đường khớp bộ lọc</h3>
+      <div class="col-span-full py-16 px-6 text-center border-y border-hairline space-y-3">
+        <h3 class="font-display text-xl font-bold text-ink">Chưa tìm thấy cung đường khớp bộ lọc</h3>
         <p class="text-sm text-ink-secondary max-w-md mx-auto">
           Thử bỏ bớt điều kiện hoặc tìm theo địa danh như Tà Xùa, Yên Tử, Kỳ Quan San, Fansipan, Ba Vì.
         </p>
-        <button type="button" onclick="resetTourFilters()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-sm font-bold hover:bg-forest-dark transition-colors cursor-pointer">
-          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          <span>Đặt lại toàn bộ lọc</span>
-        </button>
+        <div class="pt-2">
+          <button type="button" onclick="resetTourFilters()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-white text-sm font-bold hover:bg-forest-dark transition-colors cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Đặt lại toàn bộ lọc</span>
+          </button>
+        </div>
       </div>
     `;
     initLucideIcons();
@@ -2246,79 +2245,68 @@ function renderTours() {
   container.innerHTML = displayTours.map(tour => {
     const isLiked = wishlist.has(tour.id);
     const displayPrice = tour.priceNum ? formatCurrency(tour.priceNum) : tour.price.replace('/người', '');
-    const shortDist = (tour.trekDistance || '12 km').replace(/Khoảng\s*/gi, '').split('(')[0].trim();
+    const shortDist = (tour.trekDistance || '').replace(/Khoảng\s*/gi, '').split('(')[0].trim();
     const nextDate = typeof upcomingDepartures === 'function' ? upcomingDepartures(tour, 1)[0] : '';
     const detailHref = `tours/${tour.slug}.html`;
-    const metaParts = [tour.location, shortDist, `Độ khó ${tour.difficultyLevel || 2}/5`].filter(Boolean);
+    const metaParts = [tour.location, tour.altitude, shortDist].filter(Boolean);
 
     return `
-      <article class="expedition-card bg-white rounded-2xl border border-hairline overflow-hidden flex flex-col h-full group">
-        <!-- Clean Photo Frame (max 2 corners used, zero clutter) -->
-        <div class="relative aspect-[4/3] overflow-hidden bg-pine shrink-0">
+      <article class="expedition-entry flex flex-col h-full group">
+        <!-- Unobstructed Editorial Photograph (zero floating badges over top-left) -->
+        <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine shrink-0">
           <a href="${detailHref}" class="block w-full h-full" aria-label="Xem chi tiết ${escapeHtml(tour.title)}">
             <img
               src="${tour.image}"
               alt="${escapeHtml(tour.title)}"
               loading="lazy"
               onerror="this.onerror=null; this.src='assets/images/tour-yen-tu.jpg';"
-              class="expedition-card-img w-full h-full object-cover"
+              class="expedition-entry-img w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20 pointer-events-none"></div>
           </a>
 
-          <!-- Single quiet elevation / code tag (Top Left) -->
-          <span class="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-            <span class="text-amber-300">${escapeHtml(tour.code)}</span>
-            <span class="text-white/40">·</span>
-            <span>${escapeHtml(tour.altitude)}</span>
-          </span>
-
-          <!-- Tactile Heart Button (Top Right, 40px touch target) -->
+          <!-- Quiet Wishlist Toggle (Top Right) -->
           <button
             type="button"
             onclick="toggleWishlist(${tour.id}, event)"
             title="${isLiked ? 'Bỏ lưu' : 'Lưu cung đường'}"
             aria-label="${isLiked ? 'Bỏ lưu' : 'Lưu'} ${escapeHtml(tour.title)}"
             aria-pressed="${isLiked}"
-            class="heart-btn absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-ink hover:bg-white shadow-sm cursor-pointer ${isLiked ? 'active' : ''}"
+            class="heart-btn absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-ink hover:bg-white cursor-pointer ${isLiked ? 'active' : ''}"
           >
-            <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-rose-600 text-rose-600' : ''}"></i>
+            <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-rose-700 text-rose-700' : ''}"></i>
           </button>
         </div>
 
-        <!-- Editorial Card Body -->
-        <div class="p-5 sm:p-6 flex flex-col flex-1">
-          <!-- Technical Meta Line -->
-          <div class="font-mono-tech text-xs font-medium text-ink-secondary truncate" title="${escapeHtml(metaParts.join(' · '))}">
-            ${escapeHtml(metaParts.join(' · '))}
+        <!-- Pure Editorial Typography Directly on Surface -->
+        <div class="pt-4 flex flex-col flex-1">
+          <div class="flex items-center justify-between gap-2 text-xs text-ink-secondary tabular-nums">
+            <span class="truncate">${escapeHtml(metaParts.join(' · '))}</span>
+            <span class="shrink-0 font-semibold text-forest">Độ khó ${tour.difficultyLevel || 2}/5</span>
           </div>
 
-          <!-- Title -->
-          <h3 class="font-display text-lg sm:text-xl font-extrabold text-ink leading-snug mt-2 group-hover:text-forest transition-colors line-clamp-2">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug mt-1.5 group-hover:text-forest transition-colors line-clamp-2">
             <a href="${detailHref}" class="hover:underline underline-offset-4">${escapeHtml(tour.title)}</a>
           </h3>
 
-          <!-- Concise 2-line Summary -->
           <p class="text-sm text-ink-secondary leading-relaxed mt-2 line-clamp-2">
             ${escapeHtml(tour.shortSummary || tour.description)}
           </p>
 
-          <!-- Hairline Footer: Price + Next Date + Action -->
-          <div class="mt-auto pt-5">
-            <div class="border-t border-hairline pt-4 flex items-end justify-between gap-3">
+          <div class="mt-auto pt-4">
+            <div class="border-t border-hairline pt-3.5 flex items-end justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="font-mono-tech text-lg font-extrabold text-forest leading-none">${displayPrice}</span>
+                <div class="flex items-baseline gap-1.5 tabular-nums">
+                  <span class="text-lg font-extrabold text-forest leading-none">${displayPrice}</span>
                   <span class="text-xs text-ink-secondary font-medium">/ ${escapeHtml(tour.duration)}</span>
                 </div>
-                <div class="text-xs text-ink-secondary mt-1.5 truncate tabular-nums">
+                <div class="text-xs text-ink-secondary mt-1 truncate tabular-nums">
                   ${nextDate ? `Khởi hành gần nhất: <strong class="text-ink font-semibold">${nextDate}</strong>` : escapeHtml(tour.departureFrequency)}
                 </div>
               </div>
 
               <a
                 href="${detailHref}"
-                class="inline-flex items-center gap-1 text-sm font-bold text-forest hover:text-forest-dark shrink-0 py-1 group-hover:translate-x-0.5 transition-transform"
+                class="inline-flex items-center gap-1 text-sm font-bold text-forest hover:text-forest-dark shrink-0 py-0.5 group-hover:translate-x-0.5 transition-transform"
               >
                 <span>Chi tiết</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2376,18 +2364,16 @@ function renderSchedule() {
     return `
       <a
         href="${href}"
-        class="ledger-row py-4 sm:py-5 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl grid grid-cols-12 gap-3 sm:gap-4 items-center group"
+        class="ledger-row py-4 sm:py-5 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-lg grid grid-cols-12 gap-3 sm:gap-4 items-center group"
       >
-        <!-- Date & Weekday -->
-        <div class="col-span-3 sm:col-span-2 flex items-baseline gap-2">
-          <span class="font-mono-tech text-base sm:text-lg font-extrabold text-amber-300">${day}/${month}</span>
-          <span class="font-mono-tech text-xs text-emerald-200/80">${wd}</span>
+        <div class="col-span-3 sm:col-span-2 flex items-baseline gap-2 tabular-nums">
+          <span class="text-base sm:text-lg font-extrabold text-amber-300">${day}/${month}</span>
+          <span class="text-xs font-medium text-emerald-200/80">${wd}</span>
         </div>
 
-        <!-- Route Title & Location -->
         <div class="col-span-9 sm:col-span-5 min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-mono-tech text-xs font-bold text-emerald-300 shrink-0">${escapeHtml(tour.code)}</span>
+            <span class="text-xs font-bold text-emerald-300 shrink-0 tabular-nums">${escapeHtml(tour.code)}</span>
             <h3 class="font-display text-base sm:text-lg font-bold text-white group-hover:text-amber-200 transition-colors truncate">
               ${escapeHtml(tour.title)}
             </h3>
@@ -2397,15 +2383,13 @@ function renderSchedule() {
           </p>
         </div>
 
-        <!-- Difficulty (Desktop) -->
-        <div class="hidden sm:flex sm:col-span-2 items-center gap-2">
+        <div class="hidden sm:flex sm:col-span-2 items-center gap-2 tabular-nums">
           ${difficultyBarsHtml(tour.difficultyLevel, true)}
-          <span class="font-mono-tech text-xs text-emerald-100/80">${tour.difficultyLevel}/5</span>
+          <span class="text-xs text-emerald-100/80">${tour.difficultyLevel}/5</span>
         </div>
 
-        <!-- Price & Arrow -->
-        <div class="col-span-12 sm:col-span-3 flex items-center justify-between sm:justify-end gap-4 pt-1 sm:pt-0 pl-[25%] sm:pl-0">
-          <span class="font-mono-tech text-sm sm:text-base font-extrabold text-white">${priceClean}</span>
+        <div class="col-span-12 sm:col-span-3 flex items-center justify-between sm:justify-end gap-4 pt-1 sm:pt-0 pl-[25%] sm:pl-0 tabular-nums">
+          <span class="text-sm sm:text-base font-extrabold text-white">${priceClean}</span>
           <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-amber-300 whitespace-nowrap">
             <span>Giữ chỗ</span>
             <i data-lucide="arrow-right" class="ledger-arrow w-4 h-4"></i>
@@ -2440,22 +2424,22 @@ window.openScheduleModal = function() {
     const href = `tours/${tour.slug}.html?date=${vnDateToIso(date)}#booking`;
     const priceClean = tour.priceNum ? formatCurrency(tour.priceNum) : tour.price.replace('/người', '');
     return `
-      <a href="${href}" class="py-3.5 px-2 hover:bg-paper rounded-xl flex items-center justify-between gap-3 transition-colors group">
+      <a href="${href}" class="py-3.5 px-2 hover:bg-paper rounded-md flex items-center justify-between gap-3 transition-colors group">
         <div class="flex items-center gap-3 min-w-0 flex-1">
-          <div class="w-14 shrink-0 font-mono-tech">
+          <div class="w-12 shrink-0 tabular-nums">
             <span class="block text-sm font-extrabold text-forest leading-none">${day}/${month}</span>
             <span class="block text-xs text-ink-secondary mt-0.5">${vnWeekday(date)}</span>
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-              <span class="font-mono-tech text-xs font-bold text-forest shrink-0">${escapeHtml(tour.code)}</span>
+              <span class="text-xs font-bold text-forest shrink-0 tabular-nums">${escapeHtml(tour.code)}</span>
               <span class="font-bold text-sm text-ink group-hover:text-forest truncate">${escapeHtml(tour.title)}</span>
             </div>
             <p class="text-xs text-ink-secondary truncate mt-0.5">${escapeHtml(tour.duration)} · ${escapeHtml(tour.location)} · Độ khó ${tour.difficultyLevel}/5</p>
           </div>
         </div>
-        <div class="text-right shrink-0">
-          <span class="block font-mono-tech text-sm font-extrabold text-forest">${priceClean}</span>
+        <div class="text-right shrink-0 tabular-nums">
+          <span class="block text-sm font-extrabold text-forest">${priceClean}</span>
           <span class="text-xs font-semibold text-forest group-hover:underline">Giữ chỗ →</span>
         </div>
       </a>
@@ -2497,7 +2481,7 @@ function syncQuickBookingTour() {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.iso = iso;
-      b.className = 'qb-chip rounded-full border border-hairline px-3 py-1.5 text-xs font-mono-tech font-semibold text-ink-secondary hover:border-forest hover:text-forest transition-colors cursor-pointer';
+      b.className = 'qb-chip rounded-md border border-hairline px-2.5 py-1 text-xs font-semibold text-ink-secondary hover:border-forest hover:text-forest transition-colors cursor-pointer tabular-nums';
       b.textContent = vnDate;
       b.addEventListener('click', () => {
         dateInput.value = iso;
@@ -2640,26 +2624,21 @@ function setupQuickBookingForm() {
 
     if (done) {
       done.innerHTML = `
-        <div class="flex items-center gap-2.5 text-forest">
-          <div class="w-9 h-9 rounded-full bg-mint-soft flex items-center justify-center shrink-0">
-            <i data-lucide="check" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <p class="font-display font-extrabold text-ink text-base leading-tight">Còn một bước để giữ chỗ</p>
-            <p class="text-xs text-ink-secondary">${copied ? 'Nội dung đã sao chép sẵn vào bộ nhớ tạm.' : 'Sao chép nội dung bên dưới và gửi cho leader.'}</p>
-          </div>
+        <div class="space-y-1">
+          <p class="font-display font-bold text-ink text-lg">Còn một bước để giữ chỗ</p>
+          <p class="text-sm text-ink-secondary">${copied ? 'Nội dung đã sao chép sẵn vào bộ nhớ tạm. Dán gửi qua Zalo để leader chốt lịch đi cho bạn.' : 'Sao chép nội dung bên dưới và gửi qua Zalo để leader chốt lịch đi cho bạn.'}</p>
         </div>
-        <pre class="whitespace-pre-wrap rounded-2xl bg-paper border border-hairline p-4 text-xs text-ink font-sans leading-relaxed"></pre>
+        <pre class="whitespace-pre-wrap border-y border-hairline py-4 text-sm text-ink font-sans leading-relaxed"></pre>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-full bg-[#0068FF] hover:bg-[#0055D4] py-3 text-center text-sm font-bold text-white transition-colors">
-            Mở Zalo &amp; Dán gửi ngay
+          <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-lg bg-forest hover:bg-forest-dark py-3 text-center text-sm font-bold text-white transition-colors">
+            Mở Zalo &amp; Gửi ngay
           </a>
-          <a href="tel:${HOTLINE}" class="block rounded-full border border-forest py-3 text-center text-sm font-bold text-forest hover:bg-mint-soft transition-colors">
+          <a href="tel:${HOTLINE}" class="block rounded-lg border border-hairline hover:border-forest py-3 text-center text-sm font-bold text-ink hover:text-forest transition-colors tabular-nums">
             Gọi ${HOTLINE_DISPLAY}
           </a>
         </div>
         <div class="flex items-center justify-between pt-1 text-xs">
-          <a href="tours/${tour.slug}.html?date=${dateVal}#route" class="text-forest font-bold hover:underline">Xem chi tiết cung đường →</a>
+          <a href="tours/${tour.slug}.html?date=${dateVal}#route" class="text-forest font-semibold hover:underline">Xem chi tiết cung đường →</a>
           <button type="button" id="qb-edit-btn" class="text-ink-secondary hover:text-ink underline cursor-pointer">Sửa thông tin</button>
         </div>
       `;
@@ -2681,7 +2660,7 @@ function setupQuickBookingForm() {
 }
 
 // ==========================================
-// WISHLIST & DRAWER
+// WISHLIST & DRAWER (FLAT HAIRLINE LIST, ZERO NESTED CARDS)
 // ==========================================
 window.toggleWishlist = function(tourId, event) {
   if (event) {
@@ -2734,32 +2713,29 @@ window.openWishlistDrawer = function() {
   const likedTours = TOURS_DATA.filter(t => wishlist.has(t.id));
   if (likedTours.length === 0) {
     list.innerHTML = `
-      <div class="py-12 text-center space-y-3">
-        <div class="w-12 h-12 rounded-full bg-paper text-ink-secondary mx-auto flex items-center justify-center">
-          <i data-lucide="heart" class="w-5 h-5"></i>
-        </div>
+      <div class="py-16 text-center space-y-3">
         <p class="text-sm text-ink-secondary">Bạn chưa lưu cung đường nào.</p>
-        <button type="button" onclick="closeWishlistDrawer()" class="px-5 py-2.5 rounded-full bg-forest text-white text-xs font-bold hover:bg-forest-dark cursor-pointer">
+        <button type="button" onclick="closeWishlistDrawer()" class="px-5 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-forest-dark cursor-pointer">
           Khám phá các cung đường
         </button>
       </div>
     `;
   } else {
     list.innerHTML = likedTours.map(t => `
-      <div class="flex items-center gap-3 p-3 bg-paper rounded-2xl border border-hairline">
+      <div class="flex items-center gap-3.5 py-4">
         <a href="tours/${t.slug}.html" class="shrink-0">
-          <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-16 h-16 rounded-xl object-cover" />
+          <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-16 h-12 rounded-md object-cover" />
         </a>
         <div class="flex-1 min-w-0">
           <a href="tours/${t.slug}.html" class="font-bold text-sm text-ink hover:text-forest truncate block">${escapeHtml(t.title)}</a>
           <span class="text-xs text-ink-secondary block mt-0.5 truncate">${escapeHtml(t.location)} · ${escapeHtml(t.duration)}</span>
-          <span class="font-mono-tech text-xs font-extrabold text-forest mt-1 block">${escapeHtml(t.price)}</span>
+          <span class="text-xs font-bold text-forest mt-1 block tabular-nums">${escapeHtml(t.price)}</span>
         </div>
-        <div class="flex flex-col gap-1.5 shrink-0">
-          <a href="tours/${t.slug}.html#booking" class="w-8 h-8 rounded-lg bg-white border border-hairline text-forest hover:bg-forest hover:text-white flex items-center justify-center transition-colors" title="Xem chi tiết">
+        <div class="flex items-center gap-1 shrink-0">
+          <a href="tours/${t.slug}.html#booking" class="w-8 h-8 rounded-md text-forest hover:bg-paper flex items-center justify-center transition-colors" title="Xem chi tiết">
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
-          <button type="button" onclick="toggleWishlist(${t.id}, event)" class="w-8 h-8 rounded-lg bg-white border border-hairline text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors cursor-pointer" title="Bỏ lưu" aria-label="Bỏ lưu ${escapeHtml(t.title)}">
+          <button type="button" onclick="toggleWishlist(${t.id}, event)" class="w-8 h-8 rounded-md text-ink-secondary hover:text-rose-700 hover:bg-paper flex items-center justify-center transition-colors cursor-pointer" title="Bỏ lưu" aria-label="Bỏ lưu ${escapeHtml(t.title)}">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -2813,19 +2789,16 @@ function renderSearchResults(q) {
 
   if (!q) {
     const quick = TOURS_DATA.filter(t => t.isFeatured).slice(0, 4);
-    container.innerHTML = `
-      <p class="text-xs font-bold uppercase tracking-wider text-ink-secondary px-2 pb-1">Cung đường được chọn nhiều nhất</p>
-      ${quick.map(t => `
-        <a href="tours/${t.slug}.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-paper transition-colors">
-          <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
-          <div class="flex-1 min-w-0">
-            <h4 class="font-bold text-sm text-ink truncate">${escapeHtml(t.title)}</h4>
-            <span class="text-xs text-ink-secondary truncate block">${escapeHtml(t.location)} · ${escapeHtml(t.duration)}</span>
-          </div>
-          <span class="font-mono-tech text-xs font-extrabold text-forest shrink-0">${escapeHtml(t.price.replace('/người', ''))}</span>
-        </a>
-      `).join('')}
-    `;
+    container.innerHTML = quick.map(t => `
+      <a href="tours/${t.slug}.html" class="flex items-center gap-3.5 py-3 hover:text-forest transition-colors group">
+        <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-12 h-9 rounded-md object-cover shrink-0" />
+        <div class="flex-1 min-w-0">
+          <h4 class="font-semibold text-sm text-ink group-hover:text-forest truncate">${escapeHtml(t.title)}</h4>
+          <span class="text-xs text-ink-secondary truncate block">${escapeHtml(t.location)} · ${escapeHtml(t.duration)}</span>
+        </div>
+        <span class="text-xs font-bold text-forest shrink-0 tabular-nums">${escapeHtml(t.price.replace('/người', ''))}</span>
+      </a>
+    `).join('');
     return;
   }
 
@@ -2840,16 +2813,16 @@ function renderSearchResults(q) {
   }
 
   container.innerHTML = results.map(t => `
-    <a href="tours/${t.slug}.html" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-paper transition-colors">
-      <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+    <a href="tours/${t.slug}.html" class="flex items-center gap-3.5 py-3 hover:text-forest transition-colors group">
+      <img src="${t.image}" alt="${escapeHtml(t.title)}" class="w-12 h-9 rounded-md object-cover shrink-0" />
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-1.5">
-          <span class="font-mono-tech text-xs font-bold text-forest">${escapeHtml(t.code)}</span>
-          <h4 class="font-bold text-sm text-ink truncate">${escapeHtml(t.title)}</h4>
+          <span class="text-xs font-bold text-forest tabular-nums">${escapeHtml(t.code)}</span>
+          <h4 class="font-semibold text-sm text-ink group-hover:text-forest truncate">${escapeHtml(t.title)}</h4>
         </div>
         <span class="text-xs text-ink-secondary truncate block mt-0.5">${escapeHtml(t.location)} · ${escapeHtml(t.duration)}</span>
       </div>
-      <span class="font-mono-tech text-xs font-extrabold text-forest shrink-0">${escapeHtml(t.price.replace('/người', ''))}</span>
+      <span class="text-xs font-bold text-forest shrink-0 tabular-nums">${escapeHtml(t.price.replace('/người', ''))}</span>
     </a>
   `).join('');
 }
@@ -2967,13 +2940,13 @@ function showToast(title, message, type = 'info') {
   const host = document.getElementById('toast-container') || document.body;
   const toast = document.createElement('div');
   toast.setAttribute('role', 'status');
-  toast.className = 'toast-slide-in max-w-sm w-full p-4 rounded-2xl bg-white shadow-xl border border-hairline flex items-start gap-3 pointer-events-auto transition-all duration-200';
+  toast.className = 'toast-slide-in max-w-sm w-full px-4 py-3.5 rounded-lg bg-white shadow-lg border border-hairline flex items-start gap-3 pointer-events-auto transition-all duration-200';
 
   const icon = type === 'success'
-    ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-forest shrink-0 mt-0.5"></i>'
+    ? '<i data-lucide="check" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>'
     : type === 'error'
-    ? '<i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>'
-    : '<i data-lucide="info" class="w-5 h-5 text-forest shrink-0 mt-0.5"></i>';
+    ? '<i data-lucide="alert-circle" class="w-4 h-4 text-rose-700 shrink-0 mt-0.5"></i>'
+    : '<i data-lucide="info" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>';
 
   toast.innerHTML = `
     ${icon}

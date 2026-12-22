@@ -1,8 +1,8 @@
 /* ==========================================================================
-   TREKKING ĐI CÙNG GIÓ — Editorial Outdoor Design System
-   Grounds: Warm Alabaster (#F4F7F5) & Midnight Pine (#102820)
-   Anchor: Forest Green (#1E4D3B) · Summit Ochre (#D97706)
-   Typography: Bricolage Grotesque (Display) · Be Vietnam Pro (Body) · JetBrains Mono (Data)
+   TREKKING ĐI CÙNG GIÓ — Editorial Outdoor Architecture
+   Grounds: Mountain Mist (#F4F7F5), Pure White (#FFFFFF), Midnight Pine (#102820)
+   Brand Anchor: Forest Green (#1E4D3B) · Accent: Ochre (#D97706 / #F59E0B)
+   Typography: Bricolage Grotesque (Display) · Be Vietnam Pro (Body & Tabular Data)
    ========================================================================== */
 
 :root {
@@ -12,14 +12,13 @@
   --bg-pine-deep: #0A1B15;
   --color-forest: #1E4D3B;
   --color-forest-dark: #15382B;
-  --color-forest-soft: #E7F2EC;
-  --color-forest-border: #C5DFD0;
+  --color-forest-soft: #EBF2EE;
   --color-ochre: #D97706;
   --color-gold: #F59E0B;
   --ink-primary: #141B18;
   --ink-secondary: #48534E;
   --ink-muted: #5C6862;
-  --line-hairline: #DDE5E0;
+  --line-hairline: #D8E1DC;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -47,10 +46,9 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-forest);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
-/* Dark surface focus ring override */
 .dark-surface :focus-visible {
   outline-color: #FCD34D;
 }
@@ -60,11 +58,6 @@ body {
   font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
   letter-spacing: -0.025em;
   text-wrap: balance;
-}
-
-.font-mono-tech {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
@@ -92,7 +85,7 @@ textarea::placeholder {
 }
 ::-webkit-scrollbar-thumb {
   background: #2D5A48;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-forest-dark);
@@ -112,38 +105,36 @@ textarea::placeholder {
 .bg-pine { background-color: var(--bg-pine); }
 .bg-pine-deep { background-color: var(--bg-pine-deep); }
 .bg-paper { background-color: var(--bg-paper); }
-.bg-mint-soft { background-color: var(--color-forest-soft); }
 .text-forest { color: var(--color-forest); }
 .border-forest { border-color: var(--color-forest); }
 .border-hairline { border-color: var(--line-hairline); }
 
 /* Adaptive Transparent -> Solid Sticky Header (Homepage) */
 .site-header {
-  background-color: rgba(16, 40, 32, 0.28);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(10, 27, 21, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
-  transition: background-color 0.3s var(--ease-expo), border-color 0.3s var(--ease-expo), color 0.3s var(--ease-expo), box-shadow 0.3s var(--ease-expo);
+  transition: background-color 0.28s var(--ease-expo), border-color 0.28s var(--ease-expo), color 0.28s var(--ease-expo);
 }
 
 .site-header.scrolled {
-  background-color: rgba(244, 247, 245, 0.95);
+  background-color: rgba(255, 255, 255, 0.96);
   border-bottom-color: var(--line-hairline);
   color: var(--ink-primary);
-  box-shadow: 0 4px 20px -12px rgba(16, 40, 32, 0.16);
 }
 
 .site-header .header-brand-text {
   color: #FFFFFF;
-  transition: color 0.25s ease;
+  transition: color 0.22s ease;
 }
 .site-header.scrolled .header-brand-text {
   color: var(--color-forest);
 }
 
 .site-header .header-nav-link {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
   position: relative;
   transition: color 0.2s ease;
 }
@@ -165,10 +156,9 @@ textarea::placeholder {
   left: 0;
   bottom: -4px;
   width: 0;
-  height: 2px;
-  border-radius: 999px;
+  height: 1.5px;
   background-color: currentColor;
-  transition: width 0.28s var(--ease-expo);
+  transition: width 0.26s var(--ease-expo);
 }
 .site-header .header-nav-link:hover::after,
 .site-header .header-nav-link.active::after {
@@ -177,17 +167,17 @@ textarea::placeholder {
 
 .site-header .header-icon-btn {
   color: rgba(255, 255, 255, 0.92);
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .site-header .header-icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
 }
 .site-header.scrolled .header-icon-btn {
   color: var(--ink-primary);
-  background-color: #FFFFFF;
+  background-color: transparent;
   border-color: var(--line-hairline);
 }
 .site-header.scrolled .header-icon-btn:hover {
@@ -198,7 +188,7 @@ textarea::placeholder {
 .site-header .header-cta {
   background-color: #FFFFFF;
   color: var(--bg-pine);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .site-header .header-cta:hover {
   background-color: #FEF3C7;
@@ -211,14 +201,14 @@ textarea::placeholder {
   background-color: var(--color-forest-dark);
 }
 
-/* Hero Multi-Slide Crossfade & Ken Burns */
+/* Hero Multi-Slide Crossfade & Slow Zoom */
 @keyframes heroZoom {
   0% { transform: scale(1); }
-  100% { transform: scale(1.07); }
+  100% { transform: scale(1.06); }
 }
 
 .hero-zoom {
-  animation: heroZoom 22s ease-in-out infinite alternate;
+  animation: heroZoom 24s ease-in-out infinite alternate;
   transform-origin: 55% 45%;
 }
 
@@ -226,7 +216,7 @@ textarea::placeholder {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1s var(--ease-expo);
+  transition: opacity 0.9s var(--ease-expo);
   pointer-events: none;
 }
 
@@ -238,20 +228,19 @@ textarea::placeholder {
 /* Hero editorial progress segments */
 .hero-seg {
   height: 2px;
-  width: 28px;
-  background-color: rgba(255, 255, 255, 0.32);
-  border-radius: 999px;
+  width: 20px;
+  background-color: rgba(255, 255, 255, 0.35);
   transition: width 0.35s var(--ease-expo), background-color 0.25s ease;
 }
 .hero-seg:hover {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.72);
 }
 .hero-seg.active {
-  width: 52px;
+  width: 36px;
   background-color: #FFFFFF;
 }
 
-/* Category editorial underline tabs */
+/* Category & section editorial underline tabs */
 .cat-tab {
   position: relative;
   color: var(--ink-secondary);
@@ -261,65 +250,59 @@ textarea::placeholder {
 .cat-tab:hover {
   color: var(--ink-primary);
 }
-.cat-tab.active {
+.cat-tab.active,
+.cat-tab[aria-current="true"] {
   color: var(--color-forest);
   border-bottom-color: var(--color-forest);
   font-weight: 700;
 }
 
-/* Filter chips */
-.filter-pill {
+/* Architectural filter buttons (crisp radius, no bubble pills) */
+.filter-btn {
   background-color: #FFFFFF;
   color: var(--ink-secondary);
   border: 1px solid var(--line-hairline);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
-.filter-pill:hover {
+.filter-btn:hover {
   border-color: var(--color-forest);
   color: var(--color-forest);
 }
-.filter-pill.active {
+.filter-btn.active {
   background-color: var(--color-forest);
   color: #FFFFFF;
   border-color: var(--color-forest);
 }
 
-/* Editorial Expedition Cards */
-.expedition-card {
-  transition: border-color 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
+/* Borderless Editorial Tour Entry */
+.expedition-entry-img {
+  transition: transform 0.6s var(--ease-expo);
 }
-.expedition-card:hover {
-  border-color: #C7D7CE;
-  box-shadow: 0 18px 36px -24px rgba(16, 40, 32, 0.24);
-}
-.expedition-card-img {
-  transition: transform 0.65s var(--ease-expo);
-}
-.expedition-card:hover .expedition-card-img {
-  transform: scale(1.045);
+.expedition-entry:hover .expedition-entry-img {
+  transform: scale(1.035);
 }
 
 /* Heart button */
 .heart-btn {
-  transition: transform 0.2s var(--ease-expo), background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.18s var(--ease-expo), background-color 0.18s ease, color 0.18s ease;
 }
 .heart-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 .heart-btn.active svg {
-  fill: #E11D48 !important;
-  stroke: #E11D48 !important;
+  fill: #BE123C !important;
+  stroke: #BE123C !important;
 }
 
 /* Trailhead Departure Ledger Row (Dark Pine section) */
 .ledger-row {
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+  transition: background-color 0.2s ease;
 }
 .ledger-row:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 .ledger-row .ledger-arrow {
-  transition: transform 0.22s var(--ease-expo);
+  transition: transform 0.2s var(--ease-expo);
 }
 .ledger-row:hover .ledger-arrow {
   transform: translateX(4px);
@@ -327,35 +310,33 @@ textarea::placeholder {
 
 /* Modals & Drawers */
 .modal-backdrop {
-  background: rgba(10, 27, 21, 0.66);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(10, 27, 21, 0.62);
 }
 
 .modal-enter {
-  animation: modalIn 0.26s var(--ease-expo) forwards;
+  animation: modalIn 0.22s var(--ease-expo) forwards;
 }
 
 @keyframes modalIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 /* Toast Notification */
 .toast-slide-in {
-  animation: toastIn 0.28s var(--ease-expo) forwards;
+  animation: toastIn 0.24s var(--ease-expo) forwards;
 }
 
 @keyframes toastIn {
   from {
     opacity: 0;
-    transform: translateX(32px);
+    transform: translateX(24px);
   }
   to {
     opacity: 1;
@@ -368,7 +349,7 @@ textarea::placeholder {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
+  transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.2s ease;
 }
 #back-to-top.visible {
   opacity: 1;
@@ -390,7 +371,7 @@ textarea::placeholder {
   .hero-slide {
     transition-duration: 0.15s;
   }
-  .expedition-card:hover .expedition-card-img,
+  .expedition-entry:hover .expedition-entry-img,
   .ledger-row:hover .ledger-arrow,
   .heart-btn:hover {
     transform: none;

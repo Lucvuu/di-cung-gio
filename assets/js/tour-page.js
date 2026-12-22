@@ -40,7 +40,7 @@
     if (svgWrap) {
       readout = document.createElement('div');
       readout.setAttribute('aria-live', 'polite');
-      readout.className = 'opacity-0 pointer-events-none transition-opacity duration-200 absolute top-2 left-2 z-20 rounded-full bg-gray-900/85 text-white px-3 py-1 text-xs font-semibold shadow-md backdrop-blur-sm tabular-nums';
+      readout.className = 'opacity-0 pointer-events-none transition-opacity duration-200 absolute top-2 left-2 z-20 rounded-md bg-pine text-white px-3 py-1 text-xs font-semibold tabular-nums';
       svgWrap.prepend(readout);
     }
 
@@ -100,12 +100,11 @@
       wishBtn.setAttribute('aria-pressed', String(saved));
       wishBtn.title = saved ? 'Bỏ lưu tour quan tâm' : 'Lưu tour quan tâm';
       wishBtn.classList.toggle('border-rose-300', saved);
-      wishBtn.classList.toggle('bg-rose-50', saved);
-      wishBtn.classList.toggle('text-rose-600', saved);
+      wishBtn.classList.toggle('text-rose-700', saved);
       const svg = $('svg', wishBtn);
       if (svg) {
-        svg.classList.toggle('fill-rose-500', saved);
-        svg.classList.toggle('text-rose-500', saved);
+        svg.classList.toggle('fill-rose-700', saved);
+        svg.classList.toggle('text-rose-700', saved);
       }
     };
     wishBtn.addEventListener('click', () => {
@@ -117,7 +116,7 @@
     renderWishState();
   }
 
-  // Share link button (Web Share API with clipboard fallback + visual toast).
+  // Share link button (Web Share API with clipboard fallback + clean status notice).
   const shareBtn = $('[data-share]');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -129,16 +128,16 @@
         await navigator.clipboard.writeText(location.href);
         const prevTitle = shareBtn.title;
         shareBtn.title = 'Đã sao chép đường dẫn!';
-        shareBtn.classList.add('bg-mint-soft', 'border-forest', 'text-forest');
+        shareBtn.classList.add('border-forest', 'text-forest');
         const tip = document.createElement('div');
         tip.setAttribute('role', 'status');
-        tip.className = 'fixed top-20 right-4 z-50 rounded-full bg-forest text-white px-4 py-2 text-xs font-bold shadow-lg';
+        tip.className = 'fixed top-20 right-4 z-50 rounded-lg bg-pine text-white px-4 py-2.5 text-xs font-semibold shadow-lg';
         tip.textContent = 'Đã sao chép liên kết cung đường';
         document.body.appendChild(tip);
         setTimeout(() => {
           tip.remove();
           shareBtn.title = prevTitle;
-          shareBtn.classList.remove('bg-mint-soft', 'border-forest', 'text-forest');
+          shareBtn.classList.remove('border-forest', 'text-forest');
         }, 2200);
       } catch (_) {}
     });
@@ -219,18 +218,18 @@
       b.classList.toggle('bg-forest', on);
       b.classList.toggle('text-white', on);
       b.classList.toggle('border-forest', on);
-      b.classList.toggle('text-gray-700', !on);
-      b.classList.toggle('border-gray-200', !on);
+      b.classList.toggle('text-ink-secondary', !on);
+      b.classList.toggle('border-hairline', !on);
     });
   };
 
   if (upcoming.length) {
-    chips.insertAdjacentHTML('beforebegin', '<p class="mt-2 text-xs text-gray-500">Lịch khởi hành sắp tới:</p>');
+    chips.insertAdjacentHTML('beforebegin', '<p class="mt-2 text-xs text-ink-secondary">Lịch khởi hành sắp tới:</p>');
     upcoming.forEach((d) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.iso = d;
-      b.className = 'rounded-full border border-gray-200 px-3 py-1 text-xs font-semibold text-gray-700 hover:border-forest hover:text-forest transition-colors cursor-pointer tabular-nums';
+      b.className = 'rounded-md border border-hairline px-2.5 py-1 text-xs font-semibold text-ink-secondary hover:border-forest hover:text-forest transition-colors cursor-pointer tabular-nums';
       b.textContent = d.split('-').reverse().join('/');
       b.addEventListener('click', () => {
         date.value = d;
@@ -239,7 +238,7 @@
       chips.appendChild(b);
     });
   } else {
-    chips.innerHTML = '<p class="text-xs text-gray-500">Lịch mới đang được cập nhật, bạn chọn ngày mong muốn để leader xếp đoàn.</p>';
+    chips.innerHTML = '<p class="text-xs text-ink-secondary">Lịch mới đang được cập nhật, bạn chọn ngày mong muốn để leader xếp đoàn.</p>';
   }
 
   // Pre-fill date from URL (?date=YYYY-MM-DD) when coming from homepage schedule.
@@ -287,12 +286,12 @@
 
     const done = $('#booking-done');
     done.innerHTML = `
-      <p class="font-extrabold text-gray-900 text-lg">Còn một bước nữa</p>
-      <p class="text-sm text-gray-600">${copied ? 'Nội dung đăng ký đã được sao chép. ' : ''}Gửi nội dung dưới đây qua Zalo hoặc gọi hotline để leader giữ chỗ cho bạn.</p>
-      <pre class="whitespace-pre-wrap rounded-xl bg-gray-50 p-3 text-xs text-gray-700 font-sans"></pre>
-      <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-full bg-[#0068FF] py-3 text-center font-bold text-white hover:bg-[#0055D4] transition-colors">Gửi qua Zalo</a>
-      <a href="tel:${HOTLINE}" class="block rounded-full border border-forest py-3 text-center font-bold text-forest hover:bg-mint-soft transition-colors">Gọi 0965 983 302</a>
-      <button type="button" class="w-full text-sm text-gray-500 underline cursor-pointer">Sửa thông tin</button>`;
+      <p class="font-display font-bold text-ink text-lg">Còn một bước nữa</p>
+      <p class="text-sm text-ink-secondary">${copied ? 'Nội dung đăng ký đã được sao chép. ' : ''}Gửi nội dung dưới đây qua Zalo hoặc gọi hotline để leader giữ chỗ cho bạn.</p>
+      <pre class="whitespace-pre-wrap border-y border-hairline py-3.5 text-xs text-ink font-sans leading-relaxed"></pre>
+      <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-lg bg-forest py-3 text-center text-sm font-bold text-white hover:bg-forest-dark transition-colors">Mở Zalo &amp; Gửi ngay</a>
+      <a href="tel:${HOTLINE}" class="block rounded-lg border border-hairline py-3 text-center text-sm font-bold text-ink hover:border-forest hover:text-forest transition-colors tabular-nums">Gọi 0965 983 302</a>
+      <button type="button" class="w-full text-xs text-ink-secondary hover:text-ink underline cursor-pointer pt-1">Sửa thông tin</button>`;
     $('pre', done).textContent = msg;
     $('button', done).addEventListener('click', () => { done.classList.add('hidden'); form.classList.remove('hidden'); });
     form.classList.add('hidden');

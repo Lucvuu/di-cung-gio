@@ -20,10 +20,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Trekking Đi Cùng Gió", "url": "https://lucvuu.github.io/di-cung-gio/", "image": "https://lucvuu.github.io/di-cung-gio/assets/images/hero-bg.jpg", "telephone": "+84965983302", "address": {"@type": "PostalAddress", "streetAddress": "126 Trần Tử Bình, Cầu Giấy", "addressLocality": "Hà Nội", "addressCountry": "VN"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E4D3B'><path d='M4 20L12 6L17 14L20 9L24 20H4Z'/></svg>" />
 
-  <!-- Editorial Outdoor Typography: Bricolage Grotesque + Be Vietnam Pro + JetBrains Mono -->
+  <!-- Editorial Typography: Bricolage Grotesque + Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,12 +41,8 @@
               DEFAULT: '#102820',
               deep: '#0A1B15',
             },
-            mint: {
-              soft: '#E7F2EC',
-              border: '#C5DFD0',
-            },
             paper: '#F4F7F5',
-            hairline: '#DDE5E0',
+            hairline: '#D8E1DC',
             ink: {
               DEFAULT: '#141B18',
               secondary: '#48534E',
@@ -55,7 +51,6 @@
           fontFamily: {
             display: ['"Bricolage Grotesque"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
             sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           }
         }
       }
@@ -70,14 +65,14 @@
 </head>
 <body class="bg-paper text-ink antialiased">
 
-  <!-- ==================== 1. ADAPTIVE EDITORIAL HEADER ==================== -->
+  <!-- ==================== 1. ADAPTIVE HEADER ==================== -->
   <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 lg:h-20 gap-4">
 
         <!-- Brand Mark -->
-        <a href="#home" class="flex items-center gap-2.5 shrink-0 group" aria-label="Trekking Đi Cùng Gió — Trang chủ">
-          <span class="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm">
+        <a href="#home" class="flex items-center gap-2.5 shrink-0" aria-label="Trekking Đi Cùng Gió — Trang chủ">
+          <span class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center">
             <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
               <path d="M4 25L12.5 9L17.5 17.5L21.5 11.5L28 25H4Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="23.5" cy="7.5" r="2.2" fill="#F59E0B"/>
@@ -88,7 +83,7 @@
           </span>
         </a>
 
-        <!-- Center Nav (4 clean items) -->
+        <!-- Center Nav -->
         <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-8 text-sm font-semibold">
           <a href="#tours-section" class="header-nav-link nav-link">Cung đường</a>
           <a href="#schedule-section" class="header-nav-link nav-link">Lịch khởi hành</a>
@@ -97,11 +92,11 @@
         </nav>
 
         <!-- Right Utility Actions -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex items-center gap-2">
           <button
             type="button"
             onclick="openSearchModal()"
-            class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+            class="header-icon-btn w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
             title="Tìm nhanh (phím /)"
             aria-label="Tìm kiếm cung đường"
           >
@@ -111,12 +106,12 @@
           <button
             type="button"
             onclick="openWishlistDrawer()"
-            class="header-icon-btn relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+            class="header-icon-btn relative w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
             title="Tour đã lưu"
             aria-label="Mở danh sách tour đã lưu"
           >
             <i data-lucide="heart" class="w-4 h-4"></i>
-            <span id="cart-badge" class="wishlist-counter-badge hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-amber-400 text-pine text-[11px] font-extrabold rounded-full flex items-center justify-center shadow-sm tabular-nums">
+            <span id="cart-badge" class="wishlist-counter-badge hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-amber-400 text-pine text-[11px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
               0
             </span>
           </button>
@@ -124,15 +119,15 @@
           <button
             type="button"
             onclick="openQuickBookingModal()"
-            class="header-cta hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer whitespace-nowrap"
+            class="header-cta hidden sm:inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
           >
-            <span>Đăng ký tour</span>
+            Đăng ký tour
           </button>
 
           <button
             id="mobile-menu-btn"
             type="button"
-            class="header-icon-btn lg:hidden w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+            class="header-icon-btn lg:hidden w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
             title="Mở menu"
             aria-label="Mở menu điều hướng"
             aria-expanded="false"
@@ -146,7 +141,7 @@
   </header>
 
   <!-- ==================== 2. FULL-BLEED EXPEDITION HERO ==================== -->
-  <section id="home" class="dark-surface relative min-h-[92svh] lg:min-h-[86svh] max-h-[880px] flex items-end overflow-hidden bg-pine text-white">
+  <section id="home" class="dark-surface relative min-h-[90svh] lg:min-h-[85svh] max-h-[860px] flex items-end overflow-hidden bg-pine text-white">
 
     <!-- High-resolution Mountain Slides -->
     <div class="hero-slide active" data-slide-title="Tà Xùa – Đỉnh Phu Sa Phìn" data-slide-alt="2.868m · Sơn La" data-slide-href="tours/ta-xua.html">
@@ -156,7 +151,7 @@
         fetchpriority="high"
         class="w-full h-full object-cover object-center hero-zoom"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/62 to-[#0A1B15]/32"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/58 to-[#0A1B15]/28"></div>
     </div>
 
     <div class="hero-slide" data-slide-title="Yên Tử – Đỉnh Chùa Đồng" data-slide-alt="1.068m · Quảng Ninh" data-slide-href="tours/yen-tu-chua-dong.html">
@@ -165,7 +160,7 @@
         alt="Chùa Đồng Yên Tử giữa biển mây bình minh"
         class="w-full h-full object-cover object-center hero-zoom"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/62 to-[#0A1B15]/32"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/58 to-[#0A1B15]/28"></div>
     </div>
 
     <div class="hero-slide" data-slide-title="Tà Chì Nhù – Mùa Hoa Chi Pâu" data-slide-alt="2.979m · Yên Bái" data-slide-href="tours/ta-chi-nhu.html">
@@ -174,46 +169,46 @@
         alt="Sườn núi thảo nguyên Tà Chì Nhù giữa biển mây Yên Bái"
         class="w-full h-full object-cover object-center hero-zoom"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/62 to-[#0A1B15]/32"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/58 to-[#0A1B15]/28"></div>
     </div>
 
     <!-- Hero Foreground Content -->
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-10 sm:pb-14">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
 
-        <!-- Left / Main Editorial Statement + Working Expedition Finder -->
+        <!-- Left Editorial Statement + Single Unified Finder Bar (zero nested sub-boxes) -->
         <div class="lg:col-span-9 space-y-6">
           <h1 class="font-display text-[38px] sm:text-5xl lg:text-[62px] font-extrabold text-white leading-[1.06] max-w-3xl">
             Hẹn nhau trên những đỉnh mây Việt Nam.
           </h1>
 
-          <p class="text-base sm:text-lg text-white/85 max-w-xl leading-relaxed">
+          <p class="text-base sm:text-lg text-white/88 max-w-xl leading-relaxed">
             20 cung đường trekking, hành hương và trải nghiệm vùng cao khởi hành hàng tuần từ Hà Nội — cam kết chạy chỉ từ 5 khách.
           </p>
 
-          <!-- Working Inline Expedition Finder Bar -->
+          <!-- Unified Architectural Search Bar -->
           <form
             id="hero-finder-form"
             onsubmit="submitHeroFinder(event)"
-            class="bg-white text-ink rounded-2xl p-2 shadow-2xl max-w-2xl grid grid-cols-1 sm:grid-cols-12 gap-2"
+            class="bg-white text-ink rounded-lg p-1.5 shadow-xl max-w-2xl flex flex-col sm:flex-row sm:items-center"
           >
-            <div class="sm:col-span-5 relative flex items-center">
+            <div class="relative flex-1 flex items-center">
               <i data-lucide="search" class="w-4 h-4 text-ink-secondary absolute left-3.5 pointer-events-none"></i>
               <label for="hero-search-input" class="sr-only">Tìm đỉnh núi hoặc địa danh</label>
               <input
                 id="hero-search-input"
                 type="text"
                 placeholder="Tà Xùa, Yên Tử, Fansipan..."
-                class="w-full pl-10 pr-3 py-3 rounded-xl bg-paper text-sm font-medium text-ink placeholder:text-ink-secondary focus:bg-white focus:outline-none"
+                class="w-full pl-10 pr-3 py-3 bg-transparent text-sm font-medium text-ink placeholder:text-ink-secondary focus:outline-none"
               />
             </div>
 
-            <div class="grid grid-cols-2 sm:col-span-4 gap-2">
-              <div class="relative">
+            <div class="grid grid-cols-2 sm:flex sm:items-center border-t sm:border-t-0 sm:border-l border-hairline">
+              <div class="relative border-r border-hairline">
                 <label for="hero-diff-select" class="sr-only">Độ khó</label>
                 <select
                   id="hero-diff-select"
-                  class="w-full h-full appearance-none pl-3 pr-7 py-3 rounded-xl bg-paper/80 text-xs sm:text-sm font-semibold text-ink focus:bg-white focus:outline-none cursor-pointer"
+                  class="w-full appearance-none pl-3.5 pr-8 py-3 bg-transparent text-xs sm:text-sm font-semibold text-ink focus:outline-none cursor-pointer"
                 >
                   <option value="all">Mọi độ khó</option>
                   <option value="easy">Dễ (1–2/5)</option>
@@ -227,7 +222,7 @@
                 <label for="hero-dur-select" class="sr-only">Thời lượng</label>
                 <select
                   id="hero-dur-select"
-                  class="w-full h-full appearance-none pl-3 pr-7 py-3 rounded-xl bg-paper/80 text-xs sm:text-sm font-semibold text-ink focus:bg-white focus:outline-none cursor-pointer"
+                  class="w-full appearance-none pl-3.5 pr-8 py-3 bg-transparent text-xs sm:text-sm font-semibold text-ink focus:outline-none cursor-pointer"
                 >
                   <option value="all">Mọi lịch</option>
                   <option value="day">Trong ngày</option>
@@ -240,7 +235,7 @@
 
             <button
               type="submit"
-              class="sm:col-span-3 rounded-xl bg-forest hover:bg-forest-dark text-white font-bold text-sm py-3 px-4 flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              class="sm:ml-1.5 mt-1.5 sm:mt-0 rounded-md bg-forest hover:bg-forest-dark text-white font-bold text-sm py-3 px-5 flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Tìm cung</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -248,33 +243,33 @@
           </form>
 
           <!-- Direct Secondary Action Row -->
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm text-white/85">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm text-white/90">
             <a href="#schedule-section" class="inline-flex items-center gap-1.5 font-semibold hover:text-amber-300 transition-colors">
               <i data-lucide="calendar" class="w-4 h-4 text-amber-300"></i>
               <span>Xem lịch khởi hành gần nhất</span>
             </a>
-            <a href="tel:0965983302" class="inline-flex items-center gap-1.5 font-semibold hover:text-amber-300 transition-colors font-mono-tech text-xs sm:text-sm">
+            <a href="tel:0965983302" class="inline-flex items-center gap-1.5 font-semibold hover:text-amber-300 transition-colors tabular-nums">
               <i data-lucide="phone" class="w-4 h-4 text-emerald-300"></i>
               <span>0965 983 302</span>
             </a>
           </div>
         </div>
 
-        <!-- Right: Quiet Editorial Slide Indicator & Route Caption -->
-        <div class="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-4 border-t border-white/15 pt-4 lg:border-t-0 lg:pt-0">
+        <!-- Right: Clean Editorial Route Caption Directly on Scrim (zero glass box) -->
+        <div class="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-4 border-t border-white/20 pt-4 lg:border-t-0 lg:pt-0">
           <div class="text-left lg:text-right">
-            <a id="hero-slide-link" href="tours/ta-xua.html" class="group inline-flex flex-col lg:items-end rounded-xl bg-pine/75 backdrop-blur-md px-3.5 py-2 border border-white/15">
+            <a id="hero-slide-link" href="tours/ta-xua.html" class="group inline-flex flex-col lg:items-end">
               <span id="hero-slide-title" class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
                 Tà Xùa – Đỉnh Phu Sa Phìn
               </span>
-              <span id="hero-slide-alt" class="font-mono-tech text-xs text-emerald-200 mt-0.5">
+              <span id="hero-slide-alt" class="text-xs text-white/80 mt-0.5 tabular-nums">
                 2.868m · Sơn La
               </span>
             </a>
           </div>
 
-          <div class="flex items-center gap-3" role="group" aria-label="Chọn ảnh nền">
-            <span id="hero-slide-index" class="font-mono-tech text-xs text-white/75">01 / 03</span>
+          <div class="flex items-center gap-3 shrink-0" role="group" aria-label="Chọn ảnh nền">
+            <span id="hero-slide-index" class="text-xs font-semibold text-white/80 tabular-nums whitespace-nowrap">01 / 03</span>
             <div class="flex items-center gap-2">
               <button type="button" onclick="goToHeroSlide(0)" class="hero-seg active cursor-pointer" aria-label="Ảnh 1: Tà Xùa" aria-current="true"></button>
               <button type="button" onclick="goToHeroSlide(1)" class="hero-seg cursor-pointer" aria-label="Ảnh 2: Yên Tử"></button>
@@ -288,7 +283,7 @@
   </section>
 
   <!-- ==================== 3. CURATED EXPEDITION DISCOVERY ==================== -->
-  <main id="tours-section" class="py-16 sm:py-24 bg-paper">
+  <main id="tours-section" class="scroll-mt-16 lg:scroll-mt-20 py-16 sm:py-24 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
       <!-- Section Heading -->
@@ -317,7 +312,7 @@
       <div class="border-b border-hairline -mx-4 px-4 sm:mx-0 sm:px-0">
         <div role="tablist" aria-label="Danh mục hành trình" class="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar whitespace-nowrap">
           <button type="button" role="tab" data-category="all" class="cat-tab active py-3.5 text-sm font-semibold cursor-pointer">
-            Tất cả <span class="font-mono-tech text-xs opacity-70 ml-1">20</span>
+            Tất cả <span class="text-xs opacity-70 ml-1 tabular-nums">20</span>
           </button>
           <button type="button" role="tab" data-category="trekking" class="cat-tab py-3.5 text-sm font-semibold cursor-pointer">
             Trekking đỉnh cao
@@ -337,9 +332,8 @@
         </div>
       </div>
 
-      <!-- Compact Single-Row Filter & Sort Strip (Mobile-friendly horizontal pills) -->
+      <!-- Compact Filter & Sort Strip (crisp architectural controls, no bubble pills) -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Quick Filter Pills + Inline Search -->
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
           <!-- Compact Search -->
           <div class="relative w-full sm:w-64 shrink-0">
@@ -350,41 +344,41 @@
               id="tour-search-input"
               oninput="handleTourFilterChange()"
               placeholder="Tìm tên núi, tỉnh thành..."
-              class="w-full pl-10 pr-9 py-2.5 rounded-full bg-white border border-hairline text-sm text-ink placeholder:text-ink-secondary focus:outline-none focus:border-forest transition-colors"
+              class="w-full pl-10 pr-9 py-2.5 rounded-lg bg-white border border-hairline text-sm text-ink placeholder:text-ink-secondary focus:outline-none focus:border-forest transition-colors"
             />
             <button
               type="button"
               id="tour-search-clear"
               onclick="clearTourSearch()"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ink-secondary hover:text-ink p-1 cursor-pointer"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-secondary hover:text-ink p-1 cursor-pointer"
               aria-label="Xóa từ khóa tìm kiếm"
             >
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
-          <!-- Horizontally Scrollable Fitness & Duration Pills -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" data-diff="all" onclick="setDifficultyFilter('all')" class="filter-pill active px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+          <!-- Horizontally Scrollable Fitness & Duration Filters -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-diff="all" onclick="setDifficultyFilter('all')" class="filter-btn active px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               Mọi độ khó
             </button>
-            <button type="button" data-diff="easy" onclick="setDifficultyFilter('easy')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-diff="easy" onclick="setDifficultyFilter('easy')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               Dễ · Người mới
             </button>
-            <button type="button" data-diff="medium" onclick="setDifficultyFilter('medium')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-diff="medium" onclick="setDifficultyFilter('medium')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               Trung bình
             </button>
-            <button type="button" data-diff="hard" onclick="setDifficultyFilter('hard')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-diff="hard" onclick="setDifficultyFilter('hard')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               Thử thách cao
             </button>
             <span class="w-px h-5 bg-hairline shrink-0 mx-1" aria-hidden="true"></span>
-            <button type="button" data-dur="day" onclick="toggleDurationFilter('day')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-dur="day" onclick="toggleDurationFilter('day')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               Trong ngày
             </button>
-            <button type="button" data-dur="2d1n" onclick="toggleDurationFilter('2d1n')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-dur="2d1n" onclick="toggleDurationFilter('2d1n')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               2N1Đ
             </button>
-            <button type="button" data-dur="3d2n" onclick="toggleDurationFilter('3d2n')" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">
+            <button type="button" data-dur="3d2n" onclick="toggleDurationFilter('3d2n')" class="filter-btn px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer">
               3N2Đ
             </button>
           </div>
@@ -411,7 +405,7 @@
             <select
               id="filter-sort"
               onchange="handleTourFilterChange()"
-              class="appearance-none pl-3.5 pr-8 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-ink hover:border-forest focus:outline-none focus:border-forest cursor-pointer"
+              class="appearance-none pl-3.5 pr-8 py-2 rounded-md bg-white border border-hairline text-xs font-semibold text-ink hover:border-forest focus:outline-none focus:border-forest cursor-pointer"
             >
               <option value="popular">Nổi bật nhất</option>
               <option value="price-asc">Giá thấp đến cao</option>
@@ -423,8 +417,8 @@
         </div>
       </div>
 
-      <!-- 3-Column Editorial Expedition Grid -->
-      <div id="tour-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+      <!-- 3-Column Borderless Editorial Expedition Grid -->
+      <div id="tour-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-2">
         <!-- Populated dynamically by renderTours() -->
       </div>
 
@@ -434,7 +428,7 @@
           type="button"
           id="tours-toggle-btn"
           onclick="toggleShowAllTours()"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white border border-forest/30 text-forest text-sm font-bold hover:bg-forest hover:text-white transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white border border-forest/35 text-forest text-sm font-bold hover:bg-forest hover:text-white transition-colors cursor-pointer"
         >
           <span>Xem tất cả 20 cung đường</span>
           <i data-lucide="chevron-down" class="w-4 h-4"></i>
@@ -445,7 +439,7 @@
   </main>
 
   <!-- ==================== 4. TRAILHEAD DEPARTURE LEDGER (MIDNIGHT PINE) ==================== -->
-  <section id="schedule-section" class="dark-surface py-16 sm:py-24 bg-pine text-white">
+  <section id="schedule-section" class="dark-surface scroll-mt-16 lg:scroll-mt-20 py-16 sm:py-24 bg-pine text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -459,21 +453,21 @@
         </div>
 
         <!-- Schedule Filter Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button type="button" data-sched="all" onclick="setScheduleFilter('all')" class="sched-tab px-4 py-2 rounded-full text-xs font-bold bg-white text-pine transition-colors cursor-pointer whitespace-nowrap">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-sched="all" onclick="setScheduleFilter('all')" class="sched-tab px-3.5 py-2 rounded-md text-xs font-bold bg-white text-pine transition-colors cursor-pointer whitespace-nowrap">
             Chuyến tiêu biểu
           </button>
-          <button type="button" data-sched="weekend" onclick="setScheduleFilter('weekend')" class="sched-tab px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap">
+          <button type="button" data-sched="weekend" onclick="setScheduleFilter('weekend')" class="sched-tab px-3.5 py-2 rounded-md text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap">
             Leo núi 2–3 ngày
           </button>
-          <button type="button" data-sched="day" onclick="setScheduleFilter('day')" class="sched-tab px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap">
+          <button type="button" data-sched="day" onclick="setScheduleFilter('day')" class="sched-tab px-3.5 py-2 rounded-md text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer whitespace-nowrap">
             Đi trong ngày
           </button>
         </div>
       </div>
 
       <!-- Clean Hairline Departure Table -->
-      <div class="border-t border-white/15">
+      <div class="border-y border-white/15">
         <div id="schedule-list-container" class="divide-y divide-white/12">
           <!-- Populated dynamically by renderSchedule() -->
         </div>
@@ -487,7 +481,7 @@
           <button
             type="button"
             onclick="openScheduleModal()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/30 text-white text-sm font-bold hover:bg-white hover:text-pine transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/30 text-white text-sm font-bold hover:bg-white hover:text-pine transition-colors cursor-pointer"
           >
             <span>Xem toàn bộ lịch 20 tour</span>
             <i data-lucide="calendar-days" class="w-4 h-4"></i>
@@ -495,7 +489,7 @@
           <button
             type="button"
             onclick="openQuickBookingModal()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 text-pine text-sm font-extrabold hover:bg-amber-300 transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-400 text-pine text-sm font-extrabold hover:bg-amber-300 transition-colors cursor-pointer"
           >
             <span>Đăng ký giữ chỗ</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -507,13 +501,13 @@
   </section>
 
   <!-- ==================== 5. EDITORIAL STANDARDS & ABOUT SPLIT ==================== -->
-  <section id="about-section" class="py-16 sm:py-24 bg-paper">
+  <section id="about-section" class="scroll-mt-16 lg:scroll-mt-20 py-16 sm:py-24 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-        <!-- Left Editorial Photograph -->
-        <div class="lg:col-span-6">
-          <figure class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-pine">
+        <!-- Left Editorial Photograph (caption cleanly below, photo unobstructed) -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="rounded-lg overflow-hidden aspect-[4/3] bg-pine">
             <img
               src="assets/images/video-banner.jpg"
               alt="Biển mây vùng cao Việt Nam trong hành trình Trekking Đi Cùng Gió"
@@ -521,18 +515,14 @@
               onerror="this.onerror=null; this.src='assets/images/hero-bg.jpg';"
               class="w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0A1B15]/80 via-transparent to-transparent"></div>
-            <figcaption class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
-              <p class="text-sm sm:text-base font-semibold leading-snug max-w-sm">
-                “Đi chậm để thở giữa rừng già, đủ an toàn để ai cũng có thể chạm tới đỉnh núi đầu tiên của mình.”
-              </p>
-              <span class="font-mono-tech text-xs text-amber-300 shrink-0 hidden sm:inline">ĐI CÙNG GIÓ</span>
-            </figcaption>
-          </figure>
+          </div>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            “Đi chậm để thở giữa rừng già, đủ an toàn để ai cũng có thể chạm tới đỉnh núi đầu tiên của mình.”
+          </p>
         </div>
 
-        <!-- Right Editorial Manifesto & 4 Hairline Standards -->
-        <div class="lg:col-span-6 space-y-8">
+        <!-- Right Editorial Standards (no decorative 01/02/03/04 numbering) -->
+        <div class="lg:col-span-6 space-y-7">
           <div class="space-y-3">
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-tight">
               Tổ chức bài bản để bạn toàn tâm tận hưởng núi rừng.
@@ -542,44 +532,31 @@
             </p>
           </div>
 
-          <dl class="divide-y divide-hairline border-y border-hairline">
-            <div class="py-4 grid grid-cols-[40px_1fr] gap-4 items-start">
-              <dt class="font-mono-tech text-xs font-bold text-forest pt-1">01</dt>
-              <dd>
-                <h3 class="text-base font-bold text-ink">Chắc chắn khởi hành từ 5 khách</h3>
-                <p class="text-sm text-ink-secondary mt-0.5 leading-relaxed">Lịch chạy minh bạch hàng tuần; nhóm Zalo đoàn lập trước 2–4 ngày cập nhật xe, thời tiết và đồ đạc.</p>
-              </dd>
-            </div>
-            <div class="py-4 grid grid-cols-[40px_1fr] gap-4 items-start">
-              <dt class="font-mono-tech text-xs font-bold text-forest pt-1">02</dt>
-              <dd>
-                <h3 class="text-base font-bold text-ink">Leader theo sát &amp; Porter bản địa</h3>
-                <p class="text-sm text-ink-secondary mt-0.5 leading-relaxed">Tỷ lệ dẫn đoàn an toàn (8–10 khách/leader), gùi đồ chung, chuẩn bị bữa ăn nóng tại lán và hỗ trợ y tế cơ bản.</p>
-              </dd>
-            </div>
-            <div class="py-4 grid grid-cols-[40px_1fr] gap-4 items-start">
-              <dt class="font-mono-tech text-xs font-bold text-forest pt-1">03</dt>
-              <dd>
-                <h3 class="text-base font-bold text-ink">Huy chương gỗ &amp; Cam kết không xả rác</h3>
-                <p class="text-sm text-ink-secondary mt-0.5 leading-relaxed">Trao tặng huy chương gỗ khắc kỷ niệm thân thiện môi trường và mang 100% rác thải xuống núi.</p>
-              </dd>
-            </div>
-            <div class="py-4 grid grid-cols-[40px_1fr] gap-4 items-start">
-              <dt class="font-mono-tech text-xs font-bold text-forest pt-1">04</dt>
-              <dd>
-                <h3 class="text-base font-bold text-ink">Hoàn 100% trước 10 ngày · Bảo lưu 45 ngày</h3>
-                <p class="text-sm text-ink-secondary mt-0.5 leading-relaxed">Quy định hoàn hủy công khai, đi kèm bảo hiểm du lịch 20.000.000đ/vụ cho mọi hành trình.</p>
-              </dd>
-            </div>
-          </dl>
+          <ul class="divide-y divide-hairline border-y border-hairline">
+            <li class="py-4">
+              <h3 class="text-base font-bold text-ink">Chắc chắn khởi hành từ 5 khách</h3>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Lịch chạy minh bạch hàng tuần; nhóm Zalo đoàn lập trước 2–4 ngày cập nhật xe, thời tiết và đồ đạc.</p>
+            </li>
+            <li class="py-4">
+              <h3 class="text-base font-bold text-ink">Leader theo sát &amp; Porter bản địa</h3>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Tỷ lệ dẫn đoàn an toàn (8–10 khách/leader), gùi đồ chung, chuẩn bị bữa ăn nóng tại lán và hỗ trợ y tế cơ bản.</p>
+            </li>
+            <li class="py-4">
+              <h3 class="text-base font-bold text-ink">Huy chương gỗ &amp; Cam kết không xả rác</h3>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Trao tặng huy chương gỗ khắc kỷ niệm thân thiện môi trường và mang 100% rác thải xuống núi.</p>
+            </li>
+            <li class="py-4">
+              <h3 class="text-base font-bold text-ink">Hoàn 100% trước 10 ngày · Bảo lưu 45 ngày</h3>
+              <p class="text-sm text-ink-secondary mt-1 leading-relaxed">Quy định hoàn hủy công khai, đi kèm bảo hiểm du lịch 20.000.000đ/vụ cho mọi hành trình.</p>
+            </li>
+          </ul>
 
-          <div class="flex flex-wrap items-center gap-4">
+          <div class="flex flex-wrap items-center gap-5">
             <button
               type="button"
               onclick="openPolicyModal()"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest text-white text-sm font-bold hover:bg-forest-dark transition-colors cursor-pointer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-forest text-white text-sm font-bold hover:bg-forest-dark transition-colors cursor-pointer"
             >
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
               <span>Đọc chính sách hoàn hủy</span>
             </button>
             <a
@@ -599,7 +576,7 @@
   </section>
 
   <!-- ==================== 6. REAL TREKKER VOICES ==================== -->
-  <section id="testimonials-section" class="py-16 sm:py-24 bg-white border-y border-hairline">
+  <section id="testimonials-section" class="scroll-mt-16 lg:scroll-mt-20 py-16 sm:py-24 bg-white border-y border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -617,7 +594,7 @@
           rel="noopener"
           class="inline-flex items-center gap-1.5 text-sm font-bold text-forest hover:underline underline-offset-4 self-start sm:self-auto"
         >
-          <span>Gửi ảnh &amp; cảm nhận chuyến đi qua Zalo</span>
+          <span>Gửi ảnh &amp; cảm nhận qua Zalo</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
       </div>
@@ -630,16 +607,11 @@
             “Cung đường sống lưng khủng long Tà Xùa đẹp nín thở, hướng dẫn viên nhiệt tình, đồ ăn ngon. Cảm ơn Trekking Đi Cùng Gió đã cho mình một hành trình thật đáng nhớ!”
           </p>
           <footer class="flex items-center gap-3.5">
-            <img src="assets/images/avatar-ha.jpg" alt="Nguyễn Thu Hà" loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0 border border-hairline" />
+            <img src="assets/images/avatar-ha.jpg" alt="Nguyễn Thu Hà" loading="lazy" class="w-11 h-11 rounded-full object-cover shrink-0 border border-hairline" />
             <div class="min-w-0">
               <div class="font-bold text-sm text-ink truncate">Nguyễn Thu Hà</div>
-              <div class="flex items-center gap-1.5 text-xs text-forest font-medium mt-0.5">
-                <span>Trekking Tà Xùa</span>
-                <span aria-hidden="true">·</span>
-                <span class="inline-flex items-center gap-1 text-emerald-800 font-semibold">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
-                  <span>Đã hoàn thành</span>
-                </span>
+              <div class="text-xs text-ink-secondary mt-0.5">
+                Trekking Tà Xùa · <span class="text-forest font-semibold">Đã hoàn thành</span>
               </div>
             </div>
           </footer>
@@ -651,16 +623,11 @@
             “Lần đầu đi trekking rừng rêu nguyên sinh Phu Sa Phìn mà được trải nghiệm nhiều điều tuyệt vời như vậy. Nhóm rất vui, đoàn kết. Sẽ quay lại cùng Trekking Đi Cùng Gió!”
           </p>
           <footer class="flex items-center gap-3.5">
-            <img src="assets/images/avatar-duc.jpg" alt="Lê Minh Đức" loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0 border border-hairline" />
+            <img src="assets/images/avatar-duc.jpg" alt="Lê Minh Đức" loading="lazy" class="w-11 h-11 rounded-full object-cover shrink-0 border border-hairline" />
             <div class="min-w-0">
               <div class="font-bold text-sm text-ink truncate">Lê Minh Đức</div>
-              <div class="flex items-center gap-1.5 text-xs text-forest font-medium mt-0.5">
-                <span>Trekking Phu Sa Phìn</span>
-                <span aria-hidden="true">·</span>
-                <span class="inline-flex items-center gap-1 text-emerald-800 font-semibold">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
-                  <span>Đã hoàn thành</span>
-                </span>
+              <div class="text-xs text-ink-secondary mt-0.5">
+                Trekking Phu Sa Phìn · <span class="text-forest font-semibold">Đã hoàn thành</span>
               </div>
             </div>
           </footer>
@@ -672,16 +639,11 @@
             “Hành trình Yên Tử leo bộ 100% chạm đỉnh Chùa Đồng rất linh thiêng và ý nghĩa. Vừa rèn luyện thể lực vừa được nghe chuyện về vua Trần Nhân Tông!”
           </p>
           <footer class="flex items-center gap-3.5">
-            <img src="assets/images/avatar-mai.jpg" alt="Trần Thị Mai" loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0 border border-hairline" />
+            <img src="assets/images/avatar-mai.jpg" alt="Trần Thị Mai" loading="lazy" class="w-11 h-11 rounded-full object-cover shrink-0 border border-hairline" />
             <div class="min-w-0">
               <div class="font-bold text-sm text-ink truncate">Trần Thị Mai</div>
-              <div class="flex items-center gap-1.5 text-xs text-forest font-medium mt-0.5">
-                <span>Hành hương Yên Tử</span>
-                <span aria-hidden="true">·</span>
-                <span class="inline-flex items-center gap-1 text-emerald-800 font-semibold">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
-                  <span>Đã hoàn thành</span>
-                </span>
+              <div class="text-xs text-ink-secondary mt-0.5">
+                Hành hương Yên Tử · <span class="text-forest font-semibold">Đã hoàn thành</span>
               </div>
             </div>
           </footer>
@@ -699,7 +661,7 @@
         <!-- Brand & Hanoi Info -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center">
+            <span class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center">
               <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <path d="M4 25L12.5 9L17.5 17.5L21.5 11.5L28 25H4Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="23.5" cy="7.5" r="2.2" fill="#F59E0B"/>
@@ -721,7 +683,7 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <a href="tel:0965983302" class="hover:text-white font-mono-tech transition-colors">0965 983 302</a>
+              <a href="tel:0965983302" class="hover:text-white tabular-nums transition-colors">0965 983 302</a>
             </li>
           </ul>
         </div>
@@ -761,7 +723,7 @@
               href="https://zalo.me/0965983302"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-forest hover:bg-forest-light text-white text-sm font-bold transition-colors"
+              class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-forest hover:bg-forest-light text-white text-sm font-bold transition-colors"
             >
               <span>Nhắn Zalo 0965 983 302</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -769,9 +731,9 @@
             <button
               type="button"
               onclick="openPolicyModal()"
-              class="inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full border border-white/20 text-stone-200 hover:bg-white/10 text-xs font-semibold transition-colors cursor-pointer"
+              class="inline-flex items-center justify-center py-2.5 px-4 rounded-lg border border-white/20 text-stone-200 hover:bg-white/10 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span>Chính sách hoàn hủy &amp; Bảo lưu</span>
+              Chính sách hoàn hủy &amp; Bảo lưu
             </button>
           </div>
         </div>
@@ -789,286 +751,287 @@
     </div>
   </footer>
 
-  <!-- ==================== FLOATING ACTION DOCK (UNIFIED RIGHT AXIS) ==================== -->
-  <div class="fixed right-4 bottom-5 z-30 flex flex-col items-end gap-2.5">
+  <!-- ==================== FLOATING ACTION DOCK (RESTRAINED ARCHITECTURAL) ==================== -->
+  <div class="fixed right-4 bottom-5 z-30 flex flex-col items-end gap-2">
     <button
       id="back-to-top"
       type="button"
-      class="w-11 h-11 rounded-full bg-white text-ink border border-hairline shadow-lg flex items-center justify-center hover:border-forest hover:text-forest cursor-pointer"
+      class="w-10 h-10 rounded-lg bg-white text-ink border border-hairline shadow-md flex items-center justify-center hover:border-forest hover:text-forest cursor-pointer"
       title="Lên đầu trang"
       aria-label="Cuộn lên đầu trang"
     >
       <i data-lucide="chevron-up" class="w-5 h-5"></i>
     </button>
 
-    <div class="flex items-center gap-2 bg-pine/95 backdrop-blur-md p-1.5 rounded-full shadow-xl border border-white/15">
+    <div class="flex items-center bg-white rounded-lg border border-hairline shadow-md overflow-hidden divide-x divide-hairline">
       <a
         href="https://zalo.me/0965983302"
         target="_blank"
         rel="noopener"
         aria-label="Chat Zalo 0965 983 302"
-        class="h-10 px-4 rounded-full bg-[#0068FF] hover:bg-[#0055D4] text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors"
+        class="h-10 px-3.5 text-xs font-bold text-forest hover:bg-paper inline-flex items-center gap-1.5 transition-colors"
       >
         <span>Zalo</span>
       </a>
       <a
         href="tel:0965983302"
         aria-label="Gọi hotline 0965 983 302"
-        class="w-10 h-10 rounded-full bg-forest hover:bg-forest-light text-white flex items-center justify-center transition-colors"
+        class="h-10 w-10 text-ink hover:text-forest hover:bg-paper flex items-center justify-center transition-colors"
         title="Gọi 0965 983 302"
       >
-        <i data-lucide="phone-call" class="w-4 h-4"></i>
+        <i data-lucide="phone" class="w-4 h-4"></i>
       </a>
     </div>
   </div>
 
-  <!-- ==================== MODALS & DRAWERS ==================== -->
+  <!-- ==================== MODALS & DRAWERS (FLAT ARCHITECTURAL SHEETS, ZERO NESTED CARDS) ==================== -->
 
   <!-- SEARCH MODAL -->
   <div id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" onclick="if(event.target===this) closeSearchModal()" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-start justify-center pt-16 sm:pt-24 p-4">
-    <div class="relative bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl modal-enter border border-hairline">
-      <div class="flex items-center justify-between pb-3 border-b border-hairline">
-        <h3 id="search-modal-title" class="font-display text-lg font-extrabold text-ink flex items-center gap-2">
-          <i data-lucide="search" class="w-4 h-4 text-forest"></i>
-          <span>Tìm kiếm cung đường</span>
-        </h3>
-        <button type="button" onclick="closeSearchModal()" aria-label="Đóng tìm kiếm" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="mt-4">
-        <label for="search-modal-input" class="sr-only">Tìm kiếm tên tour hoặc địa danh</label>
+    <div class="relative bg-white rounded-xl max-w-xl w-full shadow-2xl modal-enter border border-hairline overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-3.5 border-b border-hairline">
+        <i data-lucide="search" class="w-4 h-4 text-ink-secondary shrink-0"></i>
+        <label id="search-modal-title" for="search-modal-input" class="sr-only">Tìm kiếm cung đường</label>
         <input
           type="text"
           id="search-modal-input"
-          placeholder="Nhập tên đỉnh núi, tỉnh hoặc mã tour (Tà Xùa, Yên Tử, PSP01...)"
+          placeholder="Tìm tên đỉnh núi, tỉnh hoặc mã tour (Tà Xùa, Yên Tử, PSP01...)"
           oninput="handleLiveSearch(this.value)"
-          class="w-full px-4 py-3 rounded-2xl border border-hairline text-sm text-ink focus:outline-none focus:border-forest bg-paper/60"
+          class="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-secondary focus:outline-none"
         />
+        <button type="button" onclick="closeSearchModal()" aria-label="Đóng tìm kiếm" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper hover:text-ink cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <div id="search-results-container" class="mt-4 max-h-80 overflow-y-auto space-y-1.5 pr-1">
+      <div id="search-results-container" class="max-h-80 overflow-y-auto divide-y divide-hairline px-5 py-2">
         <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
   <!-- WISHLIST DRAWER -->
-  <div id="drawer-overlay" onclick="closeWishlistDrawer()" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm transition-opacity"></div>
-  <aside id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
-    <div class="p-5 border-b border-hairline flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-full bg-mint-soft text-forest flex items-center justify-center">
-          <i data-lucide="heart" class="w-4 h-4 fill-forest"></i>
-        </span>
-        <h3 id="wishlist-drawer-title" class="font-display font-extrabold text-ink text-base">Cung đường đã lưu</h3>
-      </div>
-      <button type="button" onclick="closeWishlistDrawer()" aria-label="Đóng danh sách đã lưu" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
+  <div id="drawer-overlay" onclick="closeWishlistDrawer()" class="hidden fixed inset-0 z-50 bg-black/55 transition-opacity"></div>
+  <aside id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-hairline">
+    <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+      <h3 id="wishlist-drawer-title" class="font-display font-bold text-ink text-lg">Cung đường đã lưu</h3>
+      <button type="button" onclick="closeWishlistDrawer()" aria-label="Đóng danh sách đã lưu" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper hover:text-ink cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <div id="wishlist-items-container" class="p-5 overflow-y-auto flex-1 space-y-3">
+    <div id="wishlist-items-container" class="px-6 overflow-y-auto flex-1 divide-y divide-hairline">
       <!-- Populated dynamically -->
     </div>
 
-    <div class="p-5 border-t border-hairline bg-paper">
+    <div class="p-6 border-t border-hairline">
       <a
         href="https://zalo.me/0965983302"
         target="_blank"
         rel="noopener"
         onclick="copySavedToursForZalo()"
-        class="block w-full py-3.5 bg-forest hover:bg-forest-dark text-white text-center rounded-full font-bold text-sm transition-colors"
+        class="block w-full py-3 bg-forest hover:bg-forest-dark text-white text-center rounded-lg font-bold text-sm transition-colors"
       >
         Sao chép &amp; Hỏi tư vấn qua Zalo
       </a>
     </div>
   </aside>
 
-  <!-- QUICK BOOKING MODAL (HONEST ZALO / HOTLINE HANDOFF) -->
+  <!-- QUICK BOOKING MODAL (CLEAN ARCHITECTURAL SHEET) -->
   <div id="quick-booking-modal" role="dialog" aria-modal="true" aria-labelledby="quick-booking-title" onclick="if(event.target===this) closeQuickBookingModal()" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-3 sm:p-4">
-    <div class="relative bg-white rounded-3xl max-w-lg w-full shadow-2xl modal-enter border border-hairline overflow-hidden max-h-[92vh] flex flex-col">
-      <div class="bg-pine text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+    <div class="relative bg-white rounded-xl max-w-lg w-full shadow-2xl modal-enter border border-hairline overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4 shrink-0">
         <div>
-          <h3 id="quick-booking-title" class="font-display text-xl font-extrabold leading-tight">Đăng ký tư vấn &amp; giữ chỗ</h3>
-          <p class="text-xs text-emerald-100/85 mt-1">Chưa mất phí khi gửi • Leader xác nhận lịch đi qua Zalo</p>
+          <h3 id="quick-booking-title" class="font-display text-xl font-bold text-ink leading-tight">Đăng ký tư vấn &amp; giữ chỗ</h3>
+          <p class="text-xs text-ink-secondary mt-1">Chưa mất phí khi gửi — leader xác nhận lịch chạy trực tiếp qua Zalo.</p>
         </div>
-        <button type="button" onclick="closeQuickBookingModal()" aria-label="Đóng đăng ký tour" class="w-9 h-9 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 cursor-pointer shrink-0">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button type="button" onclick="closeQuickBookingModal()" aria-label="Đóng đăng ký tour" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper hover:text-ink cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-6 overflow-y-auto flex-1">
         <form id="quick-booking-form" class="space-y-4" novalidate>
           <div>
-            <label for="qb-tour" class="block text-xs font-bold text-ink mb-1.5">Chọn cung đường</label>
-            <select id="qb-tour" class="w-full rounded-xl border border-hairline bg-paper/70 px-3.5 py-2.5 text-sm font-semibold text-ink focus:border-forest focus:bg-white focus:outline-none"></select>
+            <label for="qb-tour" class="block text-xs font-semibold text-ink mb-1.5">Cung đường</label>
+            <select id="qb-tour" class="w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm font-medium text-ink focus:border-forest focus:outline-none"></select>
           </div>
 
           <div>
-            <label for="qb-date" class="block text-xs font-bold text-ink mb-1.5">Ngày dự kiến khởi hành</label>
-            <input id="qb-date" type="date" required class="w-full rounded-xl border border-hairline px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none" />
+            <label for="qb-date" class="block text-xs font-semibold text-ink mb-1.5">Ngày dự kiến khởi hành</label>
+            <input id="qb-date" type="date" required class="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none" />
             <div id="qb-date-chips" class="mt-2 flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="qb-pax" class="block text-xs font-bold text-ink mb-1.5">Số khách</label>
-              <div class="flex items-center rounded-xl border border-hairline overflow-hidden bg-white">
-                <button type="button" onclick="stepQuickPax(-1)" aria-label="Giảm 1 khách" class="w-11 h-11 flex items-center justify-center text-ink hover:bg-paper font-bold cursor-pointer">−</button>
-                <input id="qb-pax" type="number" min="1" max="40" value="1" required class="w-full text-center text-sm font-bold text-ink border-x border-hairline py-2.5 focus:outline-none tabular-nums" />
-                <button type="button" onclick="stepQuickPax(1)" aria-label="Tăng 1 khách" class="w-11 h-11 flex items-center justify-center text-ink hover:bg-paper font-bold cursor-pointer">+</button>
+              <label for="qb-pax" class="block text-xs font-semibold text-ink mb-1.5">Số khách</label>
+              <div class="flex items-center border-b border-hairline focus-within:border-forest">
+                <button type="button" onclick="stepQuickPax(-1)" aria-label="Giảm 1 khách" class="w-10 h-10 flex items-center justify-center text-ink hover:text-forest font-bold cursor-pointer">−</button>
+                <input id="qb-pax" type="number" min="1" max="40" value="1" required class="w-full text-center text-sm font-bold text-ink py-2 bg-transparent focus:outline-none tabular-nums" />
+                <button type="button" onclick="stepQuickPax(1)" aria-label="Tăng 1 khách" class="w-10 h-10 flex items-center justify-center text-ink hover:text-forest font-bold cursor-pointer">+</button>
               </div>
             </div>
             <div>
-              <label for="qb-phone" class="block text-xs font-bold text-ink mb-1.5">Số điện thoại (Zalo)</label>
-              <input id="qb-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required class="w-full rounded-xl border border-hairline px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none" />
+              <label for="qb-phone" class="block text-xs font-semibold text-ink mb-1.5">Số điện thoại (Zalo)</label>
+              <input id="qb-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required class="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus:border-forest focus:outline-none" />
             </div>
           </div>
 
           <div>
-            <label for="qb-name" class="block text-xs font-bold text-ink mb-1.5">Họ tên</label>
-            <input id="qb-name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required class="w-full rounded-xl border border-hairline px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none" />
+            <label for="qb-name" class="block text-xs font-semibold text-ink mb-1.5">Họ tên</label>
+            <input id="qb-name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required class="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus:border-forest focus:outline-none" />
           </div>
 
-          <div class="rounded-2xl bg-mint-soft border border-mint-border px-4 py-3.5 flex items-center justify-between">
+          <div class="border-t border-hairline pt-4 flex items-baseline justify-between gap-4">
             <div>
-              <span class="block text-xs font-semibold text-ink-secondary">Chi phí tạm tính</span>
-              <span id="qb-breakdown" class="block text-xs text-ink-secondary font-mono-tech mt-0.5">1 khách</span>
+              <span class="block text-xs font-semibold text-ink">Chi phí tạm tính</span>
+              <span id="qb-breakdown" class="block text-xs text-ink-secondary mt-0.5 tabular-nums">1 khách</span>
             </div>
-            <strong id="qb-total" class="font-mono-tech text-lg font-extrabold text-forest">550.000đ</strong>
+            <strong id="qb-total" class="text-lg font-extrabold text-forest tabular-nums">550.000đ</strong>
           </div>
 
           <p id="qb-error" class="hidden text-xs font-semibold text-rose-700" role="alert"></p>
 
-          <button type="submit" class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-dark text-white font-bold text-sm transition-colors cursor-pointer">
+          <button type="submit" class="w-full py-3 rounded-lg bg-forest hover:bg-forest-dark text-white font-bold text-sm transition-colors cursor-pointer">
             Tạo yêu cầu &amp; Gửi qua Zalo
           </button>
         </form>
 
-        <div id="quick-booking-done" class="hidden space-y-3" aria-live="polite"></div>
+        <div id="quick-booking-done" class="hidden space-y-4" aria-live="polite"></div>
       </div>
     </div>
   </div>
 
   <!-- FULL UPCOMING SCHEDULE MODAL -->
   <div id="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" onclick="if(event.target===this) closeScheduleModal()" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-3 sm:p-4">
-    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl modal-enter border border-hairline max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between pb-4 border-b border-hairline shrink-0">
+    <div class="relative bg-white rounded-xl max-w-2xl w-full p-6 shadow-2xl modal-enter border border-hairline max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline shrink-0">
         <div>
-          <h3 id="schedule-modal-title" class="font-display text-xl font-extrabold text-ink">Toàn bộ lịch khởi hành sắp tới</h3>
-          <p class="text-xs text-ink-secondary mt-0.5">Tự động cập nhật từ lịch chạy của 20 tour — bấm vào chuyến để xem chi tiết &amp; giữ chỗ</p>
+          <h3 id="schedule-modal-title" class="font-display text-xl font-bold text-ink">Toàn bộ lịch khởi hành sắp tới</h3>
+          <p class="text-xs text-ink-secondary mt-1">Tự động cập nhật từ lịch chạy của 20 tour — bấm vào chuyến để xem chi tiết &amp; giữ chỗ.</p>
         </div>
-        <button type="button" onclick="closeScheduleModal()" aria-label="Đóng lịch khởi hành" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button type="button" onclick="closeScheduleModal()" aria-label="Đóng lịch khởi hành" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper hover:text-ink cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="schedule-modal-list" class="overflow-y-auto flex-1 py-4 divide-y divide-hairline pr-1">
+      <div id="schedule-modal-list" class="overflow-y-auto flex-1 py-2 divide-y divide-hairline">
         <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- OFFICIAL CANCELLATION & SERVICE POLICY MODAL -->
+  <!-- OFFICIAL CANCELLATION & SERVICE POLICY MODAL (PURE EDITORIAL TYPOGRAPHY, ZERO PASTEL/NESTED BOXES) -->
   <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" onclick="if(event.target===this) closePolicyModal()" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop flex items-center justify-center p-3 sm:p-4">
-    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl modal-enter border border-hairline max-h-[92vh] flex flex-col">
+    <div class="relative bg-white rounded-xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl modal-enter border border-hairline max-h-[92vh] flex flex-col">
+
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline shrink-0">
         <div>
-          <h3 id="policy-modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-ink leading-tight">
+          <h3 id="policy-modal-title" class="font-display text-xl sm:text-2xl font-bold text-ink leading-tight">
             Chính sách hoàn hủy &amp; Cam kết dịch vụ
           </h3>
-          <p class="text-xs text-forest font-semibold mt-1">
-            Áp dụng chính thức cho tất cả các tour của Trekking Đi Cùng Gió
+          <p class="text-sm text-ink-secondary mt-1">
+            Áp dụng chính thức cho toàn bộ 20 hành trình của Trekking Đi Cùng Gió.
           </p>
         </div>
-        <button type="button" onclick="closePolicyModal()" aria-label="Đóng chính sách hoàn hủy" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer shrink-0">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button type="button" onclick="closePolicyModal()" aria-label="Đóng chính sách hoàn hủy" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper hover:text-ink cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="overflow-y-auto flex-1 space-y-6 py-5 pr-1 text-sm text-ink-secondary leading-relaxed">
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-forest">Mốc hoàn tiền &amp; Bảo lưu</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-2xl bg-mint-soft border border-mint-border">
-              <span class="font-mono-tech text-xs font-bold text-forest">Trước 10 ngày</span>
-              <p class="text-base font-extrabold text-ink mt-1">Hoàn 100%</p>
-              <p class="text-xs text-ink-secondary mt-1">Hoàn toàn bộ số tiền đã thanh toán hoặc đặt cọc.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-              <span class="font-mono-tech text-xs font-bold text-amber-800">Từ 5 – 10 ngày</span>
-              <p class="text-base font-extrabold text-ink mt-1">Bảo lưu 45 ngày</p>
-              <p class="text-xs text-ink-secondary mt-1">Chuyển suất đi sang lịch hoặc tour khác trong 45 ngày.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
-              <span class="font-mono-tech text-xs font-bold text-rose-800">Dưới 5 ngày</span>
-              <p class="text-base font-extrabold text-ink mt-1">Không hoàn / bảo lưu</p>
-              <p class="text-xs text-ink-secondary mt-1">Chi phí xe, porter, lán nghỉ và thực phẩm đã chốt cố định.</p>
-            </div>
-          </div>
-          <p class="text-xs text-ink-secondary italic">
-            * Tour mùa vụ ngắn ngày (như Cúc Phương mùa bướm): hủy trước 15 ngày hoàn 100%, 5–10 ngày bảo lưu 45 ngày, dưới 5 ngày không hoàn/hủy.
-          </p>
-        </div>
+      <div class="overflow-y-auto flex-1 py-4 sm:py-5 space-y-5 text-sm text-ink-secondary leading-relaxed">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-paper border border-hairline space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-ink">2 Điểm đón cố định tại Hà Nội</h4>
-            <ul class="text-xs space-y-1.5 text-ink-secondary">
-              <li>• <strong class="text-ink">55 Nguyễn Quốc Trị</strong>, Cầu Giấy</li>
-              <li>• <strong class="text-ink">489 Hoàng Quốc Việt</strong>, Cầu Giấy</li>
-            </ul>
-            <p class="text-xs text-ink-secondary pt-1">Nhóm Zalo đoàn lập trước 2–4 ngày cập nhật biển số xe, leader &amp; thời tiết.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-paper border border-hairline space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-ink">Cam kết chạy &amp; Phụ thu</h4>
-            <ul class="text-xs space-y-1.5 text-ink-secondary">
-              <li>• Chắc chắn khởi hành từ <strong class="text-ink">05 khách</strong>.</li>
-              <li>• Trẻ em 5–9 tuổi: <strong class="text-ink">75%</strong> giá người lớn.</li>
-              <li>• Khách quốc tịch nước ngoài: phụ thu <strong class="text-ink">200.000đ</strong> (giấy phép biên phòng/tạm trú).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs text-ink space-y-1.5">
-          <p class="font-bold text-amber-900">Lưu ý sức khỏe &amp; bảo vệ rừng</p>
-          <p class="text-ink-secondary">
-            Bắt buộc mang CCCD/Hộ chiếu bản gốc. Tự chịu trách nhiệm về sức khỏe cá nhân (báo trước nếu có bệnh nền tim mạch/huyết áp). Không xả rác, không bẻ cành hái hoa, mang 100% rác xuống núi.
+        <!-- 1. Editorial Refund Schedule Table (Zero green/yellow/pink pastel cards) -->
+        <section class="space-y-2.5">
+          <h4 class="text-sm font-bold text-ink">Mốc hoàn tiền &amp; bảo lưu</h4>
+          <dl class="border-y border-hairline divide-y divide-hairline">
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+              <dt class="sm:col-span-3 font-medium text-ink tabular-nums">Trước 10 ngày</dt>
+              <dd class="sm:col-span-3 font-bold text-forest">Hoàn 100%</dd>
+              <dd class="sm:col-span-6 text-ink-secondary">Hoàn toàn bộ chi phí đã thanh toán hoặc đặt cọc.</dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+              <dt class="sm:col-span-3 font-medium text-ink tabular-nums">Từ 5 – 10 ngày</dt>
+              <dd class="sm:col-span-3 font-bold text-ink">Bảo lưu 45 ngày</dd>
+              <dd class="sm:col-span-6 text-ink-secondary">Chuyển suất đi sang lịch hoặc cung đường khác trong 45 ngày.</dd>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+              <dt class="sm:col-span-3 font-medium text-ink tabular-nums">Dưới 5 ngày</dt>
+              <dd class="sm:col-span-3 font-semibold text-ink-secondary">Không hoàn / bảo lưu</dd>
+              <dd class="sm:col-span-6 text-ink-secondary">Chi phí xe, porter, lán nghỉ và thực phẩm đã chốt cố định.</dd>
+            </div>
+          </dl>
+          <p class="text-xs text-ink-secondary">
+            Với tour mùa vụ ngắn ngày (như Cúc Phương mùa bướm): báo hủy trước 15 ngày hoàn 100%, từ 5–10 ngày bảo lưu 45 ngày, dưới 5 ngày không hoàn hoặc bảo lưu.
           </p>
-        </div>
+        </section>
+
+        <!-- 2. Two-column Typographic Rules (Zero grey sub-boxes) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 pt-1">
+          <div class="space-y-2">
+            <h4 class="text-sm font-bold text-ink">Điểm đón cố định tại Hà Nội</h4>
+            <ul class="space-y-1 text-ink-secondary">
+              <li><strong class="font-semibold text-ink">55 Nguyễn Quốc Trị</strong>, Cầu Giấy</li>
+              <li><strong class="font-semibold text-ink">489 Hoàng Quốc Việt</strong>, Cầu Giấy</li>
+            </ul>
+            <p class="text-xs text-ink-secondary pt-0.5">
+              Nhóm Zalo riêng của đoàn được lập trước ngày đi 2–4 ngày để cập nhật biển số xe, leader và dự báo thời tiết.
+            </p>
+          </div>
+
+          <div class="space-y-2 sm:border-l sm:border-hairline sm:pl-8">
+            <h4 class="text-sm font-bold text-ink">Cam kết khởi hành &amp; phụ thu</h4>
+            <ul class="space-y-1 text-ink-secondary">
+              <li>Chắc chắn khởi hành từ <strong class="font-semibold text-ink">05 khách</strong>.</li>
+              <li>Trẻ em 5–9 tuổi: <strong class="font-semibold text-ink">75%</strong> giá tour người lớn.</li>
+              <li>Khách quốc tịch nước ngoài: phụ thu <strong class="font-semibold text-ink tabular-nums">200.000đ</strong> (giấy phép biên phòng, tạm trú).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. Health & Leave No Trace (Plain editorial prose, zero yellow alert box) -->
+        <section class="pt-4 border-t border-hairline space-y-1.5">
+          <h4 class="text-sm font-bold text-ink">Lưu ý sức khỏe &amp; bảo vệ rừng</h4>
+          <p class="text-sm text-ink-secondary">
+            Bắt buộc mang CCCD/Hộ chiếu bản gốc khi tham gia. Thành viên tự chịu trách nhiệm về thể lực và sức khỏe cá nhân — vui lòng báo trước nếu có bệnh nền tim mạch hoặc huyết áp để leader bố trí phù hợp. Không xả rác, không bẻ cành hái hoa, mang 100% rác xuống núi.
+          </p>
+        </section>
+
       </div>
 
-      <div class="pt-4 border-t border-hairline flex items-center justify-between shrink-0">
-        <span class="text-xs text-ink-secondary">Hotline: <strong class="text-forest font-mono-tech">0965 983 302</strong></span>
-        <button type="button" onclick="closePolicyModal()" class="px-6 py-2.5 rounded-full bg-forest text-white font-bold text-sm hover:bg-forest-dark transition-colors cursor-pointer">
-          Đã hiểu
+      <div class="pt-3.5 border-t border-hairline flex items-center justify-between gap-4 shrink-0">
+        <a href="tel:0965983302" class="text-sm text-ink-secondary hover:text-forest transition-colors">
+          Hotline: <strong class="font-bold text-forest tabular-nums">0965 983 302</strong>
+        </a>
+        <button type="button" onclick="closePolicyModal()" class="px-5 py-2.5 rounded-lg bg-forest text-white font-semibold text-sm hover:bg-forest-dark transition-colors cursor-pointer">
+          Đóng
         </button>
       </div>
+
     </div>
   </div>
 
   <!-- MOBILE NAVIGATION DRAWER -->
-  <div id="mobile-nav-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"></div>
-  <div id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" class="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-xs bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6">
+  <div id="mobile-nav-backdrop" class="hidden fixed inset-0 z-50 bg-black/55"></div>
+  <div id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" class="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-xs bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 border-r border-hairline">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-hairline">
         <span class="font-display font-extrabold text-forest text-lg">ĐI CÙNG GIÓ</span>
-        <button id="mobile-menu-close" type="button" aria-label="Đóng menu" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button id="mobile-menu-close" type="button" aria-label="Đóng menu" class="w-8 h-8 rounded-md flex items-center justify-center text-ink-secondary hover:bg-paper cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <nav class="flex flex-col gap-1 font-semibold text-ink text-base">
-        <a href="#home" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Trang chủ</a>
-        <a href="#tours-section" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Cung đường (20)</a>
-        <a href="#schedule-section" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Lịch khởi hành</a>
-        <button type="button" onclick="document.getElementById('mobile-menu-close').click(); openPolicyModal();" class="w-full text-left py-3 px-3 rounded-xl hover:bg-paper text-forest font-bold cursor-pointer">
+      <nav class="flex flex-col divide-y divide-hairline font-semibold text-ink text-base">
+        <a href="#home" class="py-3 hover:text-forest">Trang chủ</a>
+        <a href="#tours-section" class="py-3 hover:text-forest">Cung đường (20)</a>
+        <a href="#schedule-section" class="py-3 hover:text-forest">Lịch khởi hành</a>
+        <button type="button" onclick="document.getElementById('mobile-menu-close').click(); openPolicyModal();" class="w-full text-left py-3 text-forest font-bold cursor-pointer">
           Chính sách hoàn hủy
         </button>
-        <a href="#about-section" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Về chúng tôi</a>
-        <a href="#testimonials-section" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Đánh giá thực tế</a>
-        <a href="#contact-section" class="py-3 px-3 rounded-xl hover:bg-paper hover:text-forest">Liên hệ</a>
+        <a href="#about-section" class="py-3 hover:text-forest">Về chúng tôi</a>
+        <a href="#testimonials-section" class="py-3 hover:text-forest">Đánh giá thực tế</a>
+        <a href="#contact-section" class="py-3 hover:text-forest">Liên hệ</a>
       </nav>
     </div>
 
@@ -1076,11 +1039,11 @@
       <button
         type="button"
         onclick="document.getElementById('mobile-menu-close').click(); openQuickBookingModal()"
-        class="w-full py-3.5 bg-forest text-white rounded-full font-bold text-sm cursor-pointer"
+        class="w-full py-3 bg-forest text-white rounded-lg font-bold text-sm cursor-pointer"
       >
         Đăng ký tư vấn ngay
       </button>
-      <a href="tel:0965983302" class="block text-center text-xs text-forest font-mono-tech font-bold py-1">
+      <a href="tel:0965983302" class="block text-center text-xs text-forest font-bold tabular-nums py-1">
         Hotline: 0965 983 302
       </a>
     </div>

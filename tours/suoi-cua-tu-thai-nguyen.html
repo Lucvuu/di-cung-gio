@@ -20,23 +20,20 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristTrip", "name": "Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)", "description": "Dành cho khách tự đến Thái Nguyên: gặp leader tại chân suối Cửa Tử, trek rừng – suối tới thác lớn rồi quay lại đường cũ.", "image": "https://lucvuu.github.io/di-cung-gio/assets/images/tour-nhiu-co-san.jpg", "url": "https://lucvuu.github.io/di-cung-gio/tours/suoi-cua-tu-thai-nguyen.html", "touristType": "Trekking", "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Chân suối Cửa Tử"}, {"@type": "ListItem", "position": 2, "name": "Rừng và suối đá"}, {"@type": "ListItem", "position": 3, "name": "Thác lớn"}, {"@type": "ListItem", "position": 4, "name": "Quay lại đường cũ"}]}, "offers": {"@type": "Offer", "price": 399000, "priceCurrency": "VND", "url": "https://lucvuu.github.io/di-cung-gio/tours/suoi-cua-tu-thai-nguyen.html#booking"}, "provider": {"@type": "TravelAgency", "name": "Trekking Đi Cùng Gió", "telephone": "+84965983302", "url": "https://lucvuu.github.io/di-cung-gio/", "address": "126 Trần Tử Bình, Cầu Giấy, Hà Nội"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
       colors: {
         forest: { DEFAULT: '#1E4D3B', dark: '#15382B', light: '#2A6A52' },
         pine: { DEFAULT: '#102820', deep: '#0A1B15' },
-        mint: { soft: '#E7F2EC', border: '#C5DFD0' },
         paper: '#F4F7F5',
-        cream: '#F4F7F5',
-        hairline: '#DDE5E0',
+        hairline: '#D8E1DC',
         ink: { DEFAULT: '#141B18', secondary: '#48534E' }
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
       }
     } } }
   </script>
@@ -46,202 +43,212 @@
 </head>
 <body class="bg-paper text-ink antialiased pb-24 lg:pb-0">
 
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
       <a href="../index.html" class="flex items-center gap-2 shrink-0 text-forest font-extrabold" aria-label="Trekking Đi Cùng Gió - Trang chủ">
-        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M4 26L12 10L17 18L21 11L28 26H4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="8" r="2.5" fill="currentColor"/></svg>
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M4 26L12 10L17 18L21 11L28 26H4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="8" r="2.5" fill="currentColor"/></svg>
         <span class="hidden sm:inline font-display tracking-tight">ĐI CÙNG GIÓ</span>
       </a>
-      <nav aria-label="Mục trong trang" class="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar"><a href="#home" data-spy="home" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Tổng quan</a><a href="#route" data-spy="route" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Cung đường</a><a href="#about" data-spy="about" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Giới thiệu</a><a href="#schedule" data-spy="schedule" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Lịch trình</a><a href="#notice" data-spy="notice" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Chi phí & lưu ý</a><a href="#related" data-spy="related" class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold text-gray-600 hover:text-forest aria-[current=true]:bg-forest aria-[current=true]:text-white">Tour tương tự</a></nav>
+      <nav aria-label="Mục trong trang" class="flex-1 min-w-0 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar"><a href="#home" data-spy="home" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Tổng quan</a><a href="#route" data-spy="route" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Cung đường</a><a href="#about" data-spy="about" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Giới thiệu</a><a href="#schedule" data-spy="schedule" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Lịch trình</a><a href="#notice" data-spy="notice" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Chi phí & lưu ý</a><a href="#related" data-spy="related" class="cat-tab shrink-0 h-16 inline-flex items-center px-1 text-sm font-semibold">Tour tương tự</a></nav>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" data-wishlist-id="18" aria-label="Lưu tour yêu thích" aria-pressed="false" class="w-9 h-9 rounded-full border border-gray-200 bg-white text-gray-600 hover:text-rose-500 hover:border-rose-200 flex items-center justify-center transition-colors cursor-pointer" title="Lưu tour quan tâm">
+        <button type="button" data-wishlist-id="18" aria-label="Lưu tour yêu thích" aria-pressed="false" class="w-9 h-9 rounded-lg border border-hairline bg-white text-ink-secondary hover:text-rose-700 hover:border-rose-300 flex items-center justify-center transition-colors cursor-pointer" title="Lưu tour quan tâm">
           <i data-lucide="heart" class="w-4 h-4"></i>
         </button>
-        <button type="button" data-share aria-label="Chia sẻ cung đường này" class="w-9 h-9 rounded-full border border-gray-200 bg-white text-gray-600 hover:text-forest hover:border-forest/40 flex items-center justify-center transition-colors cursor-pointer" title="Sao chép link chia sẻ">
+        <button type="button" data-share aria-label="Chia sẻ cung đường này" class="w-9 h-9 rounded-lg border border-hairline bg-white text-ink-secondary hover:text-forest hover:border-forest flex items-center justify-center transition-colors cursor-pointer" title="Sao chép link chia sẻ">
           <i data-lucide="share-2" class="w-4 h-4"></i>
         </button>
-        <a href="#booking" class="hidden lg:inline-flex rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-white hover:bg-forest-dark transition-colors">Đăng ký</a>
+        <a href="#booking" class="hidden lg:inline-flex rounded-lg bg-forest px-4 py-2 text-sm font-bold text-white hover:bg-forest-dark transition-colors">Đăng ký</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="home" class="dark-surface relative isolate flex min-h-[82svh] max-h-[840px] items-end overflow-hidden bg-pine text-white scroll-mt-16">
+    <section id="home" class="dark-surface relative isolate flex min-h-[78svh] max-h-[800px] items-end overflow-hidden bg-pine text-white scroll-mt-16">
       <img src="../assets/images/tour-nhiu-co-san.jpg" alt="Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover ken-burns"/>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/70 to-[#0A1B15]/35"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0A1B15]/95 via-[#0A1B15]/68 to-[#0A1B15]/30"></div>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#0A1B15]/75 via-[#0A1B15]/35 to-transparent"></div>
       <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 pt-28">
-        <nav aria-label="Breadcrumb" class="text-sm text-white/75">
-          <a href="../index.html" class="hover:text-white">Trang chủ</a> <span class="mx-1">/</span>
-          <a href="../index.html#tours-section" class="hover:text-white">Tour</a> <span class="mx-1">/</span>
-          <span class="text-white">CT02</span>
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-white/80 flex flex-wrap items-center gap-1.5">
+          <a href="../index.html" class="hover:text-white">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#tours-section" class="hover:text-white">Cung đường</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-amber-300 font-semibold tabular-nums">CT02</span>
         </nav>
-        <span class="mt-4 inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-gray-900">Lội suối vượt thác</span>
-        <h1 class="font-display mt-3 text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.08] max-w-3xl">Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)</h1>
-        <p class="mt-3 max-w-2xl text-base sm:text-lg text-white/85">Dành cho khách tự đến Thái Nguyên: gặp leader tại chân suối Cửa Tử, trek rừng – suối tới thác lớn rồi quay lại đường cũ.</p>
-        <p class="mt-2 flex items-center gap-1.5 text-sm text-emerald-200"><i data-lucide="map-pin" class="w-4 h-4"></i>Đại Từ, Thái Nguyên</p>
-        <div class="mt-7 grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-4xl">
-            <div class="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/15 px-4 py-3">
-              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70"><i data-lucide="mountain" class="w-3.5 h-3.5"></i>Độ cao</div>
-              <div class="mt-1 font-mono-tech text-base sm:text-lg font-bold flex items-center">Chân thác Cửa Tử</div>
+
+        <h1 class="font-display mt-3 text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.08] max-w-3xl">Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)</h1>
+        <p class="mt-3 max-w-2xl text-base sm:text-lg text-white/88 leading-relaxed">Dành cho khách tự đến Thái Nguyên: gặp leader tại chân suối Cửa Tử, trek rừng – suối tới thác lớn rồi quay lại đường cũ.</p>
+        <p class="mt-2.5 flex items-center gap-1.5 text-sm text-emerald-200"><i data-lucide="map-pin" class="w-4 h-4"></i>Đại Từ, Thái Nguyên</p>
+
+        <!-- Clean Hairline Specification Strip (zero frosted glass boxes) -->
+        <dl class="mt-7 pt-5 border-t border-white/25 grid grid-cols-2 sm:grid-cols-5 gap-x-6 gap-y-4 max-w-4xl">
+            <div class="">
+              <dt class="text-xs font-medium text-white/75">Độ cao</dt>
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums">Chân thác Cửa Tử</dd>
             </div>
-            <div class="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/15 px-4 py-3">
-              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Thời gian</div>
-              <div class="mt-1 font-mono-tech text-base sm:text-lg font-bold flex items-center">Trong ngày</div>
+            <div class="">
+              <dt class="text-xs font-medium text-white/75">Thời gian</dt>
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums">Trong ngày</dd>
             </div>
-            <div class="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/15 px-4 py-3">
-              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70"><i data-lucide="footprints" class="w-3.5 h-3.5"></i>Quãng đường</div>
-              <div class="mt-1 font-mono-tech text-base sm:text-lg font-bold flex items-center">8 – 10 km lội suối</div>
+            <div class="">
+              <dt class="text-xs font-medium text-white/75">Quãng đường</dt>
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums">8 – 10 km lội suối</dd>
             </div>
-            <div class="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/15 px-4 py-3">
-              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70"><i data-lucide="gauge" class="w-3.5 h-3.5"></i>Độ khó</div>
-              <div class="mt-1 font-mono-tech text-base sm:text-lg font-bold flex items-center"><span class="inline-flex items-end gap-[3px]" role="img" aria-label="Độ khó 2 trên 5"><span class="h-3 w-[6px] rounded-full bg-amber-400"></span><span class="h-3 w-[6px] rounded-full bg-amber-400"></span><span class="h-3 w-[6px] rounded-full bg-white/25"></span><span class="h-3 w-[6px] rounded-full bg-white/25"></span><span class="h-3 w-[6px] rounded-full bg-white/25"></span></span> <span class="ml-1">2/5</span></div>
+            <div class="">
+              <dt class="text-xs font-medium text-white/75">Độ khó</dt>
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums"><span class="inline-flex items-end gap-[3px]" role="img" aria-label="Độ khó 2 trên 5"><span class="h-3 w-[5px] rounded-sm bg-amber-400"></span><span class="h-3 w-[5px] rounded-sm bg-amber-400"></span><span class="h-3 w-[5px] rounded-sm bg-white/25"></span><span class="h-3 w-[5px] rounded-sm bg-white/25"></span><span class="h-3 w-[5px] rounded-sm bg-white/25"></span></span> <span class="ml-1.5">2/5</span></dd>
             </div>
-            <div class="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/15 px-4 py-3">
-              <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/70"><i data-lucide="wallet" class="w-3.5 h-3.5"></i>Giá / người</div>
-              <div class="mt-1 font-mono-tech text-base sm:text-lg font-bold flex items-center">399.000đ</div>
+            <div class="col-span-2 sm:col-span-1 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/15">
+              <dt class="text-xs font-medium text-white/75">Giá / người</dt>
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums">399.000đ</dd>
             </div>
-        </div>
+        </dl>
+
         <div class="mt-7 flex flex-col sm:flex-row gap-3">
-          <a href="#booking" class="rounded-full bg-amber-400 px-8 py-4 text-center font-bold text-gray-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-300">Đăng ký giữ chỗ</a>
-          <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="rounded-full bg-white/10 ring-1 ring-white/30 backdrop-blur px-8 py-4 text-center font-semibold hover:bg-white/20">Hỏi nhanh qua Zalo</a>
+          <a href="#booking" class="rounded-lg bg-amber-400 px-7 py-3.5 text-center font-bold text-pine hover:bg-amber-300 transition-colors">Đăng ký giữ chỗ</a>
+          <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="rounded-lg border border-white/35 px-7 py-3.5 text-center font-semibold text-white hover:bg-white/10 transition-colors">Hỏi nhanh qua Zalo</a>
         </div>
       </div>
     </section>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 grid lg:grid-cols-[minmax(0,1fr)_360px] gap-10">
-      <div class="min-w-0">
-        <section id="route" class="scroll-mt-28 pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 grid lg:grid-cols-[minmax(0,1fr)_360px] gap-12">
+      <div class="min-w-0 divide-y divide-hairline">
+        <section id="route" class="scroll-mt-24 pb-12">
           <div class="flex items-end justify-between gap-4">
             <div>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Cung đường</h2>
-              <p class="mt-1 text-gray-600">Khoảng 8 – 10 km lội suối • Độ khó 2/5 (Trung bình)</p>
+              <p class="mt-1 text-sm text-ink-secondary tabular-nums">Khoảng 8 – 10 km lội suối · Độ khó 2/5 (Trung bình)</p>
             </div>
             <div class="shrink-0 whitespace-nowrap"></div>
           </div>
-          <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3"><div class="flex items-center gap-2.5 rounded-2xl bg-white ring-1 ring-gray-100 px-3 py-2 shadow-sm"><span class="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0"><i data-lucide="footprints" class="w-4 h-4"></i></span><span class="leading-tight"><span class="block text-sm font-bold text-gray-900 sm:whitespace-nowrap">Trek 8 – 10 km</span><span class="block text-[11px] text-gray-500">lội suối · đi bộ trong ngày</span></span></div></div>
-          <div class="mt-4 rounded-3xl bg-white p-3 sm:p-6 shadow-sm ring-1 ring-gray-100" data-chart>
-            <p id="route-wp-readout" class="mt-3 text-xs font-semibold text-forest bg-mint-soft/70 rounded-xl px-3 py-2 hidden" aria-live="polite"></p><div class="grid mt-3" style="grid-template-columns:minmax(0,1.0000fr)"><div class="min-w-0 px-2 sm:px-3 ">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Trong ngày · 8 km</p>
-                <ol class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-[13px]"><li data-wp="1" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">1</span><span class="min-w-0"><span class="block font-semibold text-gray-800 leading-snug">Chân suối Cửa Tử</span><span class="block text-[11px] text-gray-500 tabular-nums">Xuất phát</span></span></li><li data-wp="2" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">2</span><span class="min-w-0"><span class="block font-semibold text-gray-800 leading-snug">Rừng và suối đá</span></span></li><li data-wp="3" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-amber-400 text-gray-900 text-[11px] font-bold flex items-center justify-center tabular-nums">3</span><span class="min-w-0"><span class="block font-semibold text-gray-800 leading-snug">Thác lớn – ăn trưa</span><span class="block text-[11px] text-gray-500 tabular-nums">Điểm chính</span></span></li><li data-wp="4" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">4</span><span class="min-w-0"><span class="block font-semibold text-gray-800 leading-snug">Quay lại đường cũ</span><span class="block text-[11px] text-gray-500 tabular-nums">Kết thúc</span></span></li></ol>
+          <div class="mt-5 border-y border-hairline py-4 grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-0 sm:divide-x divide-hairline"><div class="flex items-start gap-2.5 sm:px-4 first:sm:pl-0 last:sm:pr-0">
+              <i data-lucide="footprints" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-ink">Trek 8 – 10 km</span>
+                <span class="block text-xs text-ink-secondary mt-0.5">lội suối · Đi bộ trong ngày</span>
+              </div>
+            </div></div>
+          <div class="mt-6 rounded-lg bg-white p-4 sm:p-6 border border-hairline" data-chart><div class="grid mt-4" style="grid-template-columns:minmax(0,1.0000fr)"><div class="min-w-0 px-2 sm:px-3 ">
+                <p class="text-xs font-bold uppercase tracking-wider text-forest tabular-nums">Trong ngày · 8 km</p>
+                <ol class="mt-2.5 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-sm"><li data-wp="1" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">1</span><span class="min-w-0"><span class="block font-semibold text-ink leading-snug">Chân suối Cửa Tử</span><span class="block text-xs text-ink-secondary tabular-nums">Xuất phát</span></span></li><li data-wp="2" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">2</span><span class="min-w-0"><span class="block font-semibold text-ink leading-snug">Rừng và suối đá</span></span></li><li data-wp="3" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-amber-400 text-pine text-[11px] font-bold flex items-center justify-center tabular-nums">3</span><span class="min-w-0"><span class="block font-semibold text-ink leading-snug">Thác lớn – ăn trưa</span><span class="block text-xs text-ink-secondary tabular-nums">Điểm chính</span></span></li><li data-wp="4" class="route-wp-item flex gap-2"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center tabular-nums">4</span><span class="min-w-0"><span class="block font-semibold text-ink leading-snug">Quay lại đường cũ</span><span class="block text-xs text-ink-secondary tabular-nums">Kết thúc</span></span></li></ol>
               </div></div>
-            <p class="mt-5 pt-4 border-t border-gray-100 text-xs text-gray-500">Đi theo thứ tự số. Cung đường chi tiết leader phổ biến trước giờ xuất phát.</p>
+            <p class="mt-5 pt-4 border-t border-hairline text-xs text-ink-secondary">Đi theo thứ tự số. Cung đường chi tiết leader phổ biến trước giờ xuất phát.</p>
           </div>
         </section>
 
-        <section id="about" class="scroll-mt-28 pb-12">
+        <section id="about" class="scroll-mt-24 py-12">
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Giới thiệu</h2>
-          <p class="mt-4 text-gray-700 leading-relaxed text-[17px] max-w-[60ch]">Trải nghiệm lội suối vượt thác cực chill và an toàn với chi phí tiết kiệm nhất.</p>
-          <p class="mt-3 text-gray-600 leading-relaxed max-w-[60ch]">Đón khách tại chân suối Cửa Tử (Khu bảo tồn thiên nhiên Đại Từ, Thái Nguyên). Trek xuyên rừng theo những đoạn suối đá cuội đến thác lớn, ăn trưa rồi quay lại theo đường cũ; tổng khoảng 8 – 10 km cả hai chiều.</p>
-          <ul class="mt-5 space-y-2.5 text-gray-700"><li class="flex gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 mt-1 shrink-0 text-amber-500"></i><span>Trek xuyên rừng nguyên sinh Khu bảo tồn Đại Từ, men theo những đoạn suối đá mát lạnh.</span></li><li class="flex gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 mt-1 shrink-0 text-amber-500"></i><span>Nghỉ chân ở thác lớn: ngâm chân, chơi nước và ăn trưa ngay bên thác.</span></li><li class="flex gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 mt-1 shrink-0 text-amber-500"></i><span>Đủ đồ lội nước: áo phao, găng tay, dép lê; 8 khách có 1 porter.</span></li></ul>
-          <aside class="mt-7 rounded-3xl ring-1 ring-forest/15 bg-white p-5 sm:p-6 shadow-sm">
-            <h3 class="flex items-center gap-2 font-bold text-gray-900"><i data-lucide="book-open" class="w-4 h-4 text-forest"></i>Câu chuyện địa danh</h3>
-            <p class="mt-2 text-gray-600 leading-relaxed">Dành cho các nhóm bạn, gia đình tự lái xe ô tô hoặc xe máy lên Thái Nguyên, cần dịch vụ hướng dẫn an toàn, porter bản địa và trang thiết bị áo phao chuyên nghiệp.</p>
+          <p class="mt-4 text-ink leading-relaxed text-[16px] max-w-[62ch]">Trải nghiệm lội suối vượt thác cực chill và an toàn với chi phí tiết kiệm nhất.</p>
+          <p class="mt-3 text-ink-secondary leading-relaxed max-w-[62ch]">Đón khách tại chân suối Cửa Tử (Khu bảo tồn thiên nhiên Đại Từ, Thái Nguyên). Trek xuyên rừng theo những đoạn suối đá cuội đến thác lớn, ăn trưa rồi quay lại theo đường cũ; tổng khoảng 8 – 10 km cả hai chiều.</p>
+          <ul class="mt-6 space-y-2.5 text-ink"><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Trek xuyên rừng nguyên sinh Khu bảo tồn Đại Từ, men theo những đoạn suối đá mát lạnh.</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Nghỉ chân ở thác lớn: ngâm chân, chơi nước và ăn trưa ngay bên thác.</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Đủ đồ lội nước: áo phao, găng tay, dép lê; 8 khách có 1 porter.</span></li></ul>
+          <aside class="mt-8 pt-6 border-t border-hairline max-w-[62ch]">
+            <h3 class="font-display font-bold text-ink text-lg">Câu chuyện địa danh</h3>
+            <p class="mt-2 text-ink-secondary leading-relaxed">Dành cho các nhóm bạn, gia đình tự lái xe ô tô hoặc xe máy lên Thái Nguyên, cần dịch vụ hướng dẫn an toàn, porter bản địa và trang thiết bị áo phao chuyên nghiệp.</p>
           </aside>
         </section>
 
-        <section id="schedule" class="scroll-mt-28 pb-12">
+        <section id="schedule" class="scroll-mt-24 py-12">
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Lịch trình</h2>
-          <p class="mt-1 text-gray-600">Trong ngày • Điểm đón: Chân suối Cửa Tử, Đại Từ, Thái Nguyên</p>
-          <ol class="mt-6">
-            <li class="relative pl-10 pb-8 last:pb-0">
-              <span class="absolute left-0 top-0 w-7 h-7 rounded-full bg-forest text-white flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span>
-              <span class="absolute left-[13px] top-8 bottom-1 w-px bg-forest/20"></span>
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">07:30</p>
-              <h3 class="mt-0.5 font-bold text-gray-900 text-lg">Đón tại chân suối</h3>
-              <p class="mt-1.5 text-gray-600 leading-relaxed">Hướng dẫn viên và porter đón đoàn tại chân suối Cửa Tử (<strong class="text-forest">07:30</strong> – <strong class="text-forest">08:00</strong>).</p>
+          <p class="mt-1 text-sm text-ink-secondary">Trong ngày · Điểm đón: Chân suối Cửa Tử, Đại Từ, Thái Nguyên</p>
+          <ol class="mt-7">
+            <li class="relative pl-9 pb-8 last:pb-0">
+              <span class="absolute left-0 top-1 w-5 h-5 rounded-full border-2 border-forest bg-paper flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-forest"></span></span>
+              <span class="absolute left-[9px] top-6 bottom-0 w-px bg-hairline last:hidden"></span>
+              <p class="text-xs font-bold uppercase tracking-wider text-forest tabular-nums">07:30</p>
+              <h3 class="mt-0.5 font-display font-bold text-ink text-lg">Đón tại chân suối</h3>
+              <p class="mt-1.5 text-ink-secondary leading-relaxed">Hướng dẫn viên và porter đón đoàn tại chân suối Cửa Tử (<strong class="text-forest tabular-nums">07:30</strong> – <strong class="text-forest tabular-nums">08:00</strong>).</p>
             </li>
-            <li class="relative pl-10 pb-8 last:pb-0">
-              <span class="absolute left-0 top-0 w-7 h-7 rounded-full bg-forest text-white flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span>
-              <span class="absolute left-[13px] top-8 bottom-1 w-px bg-forest/20"></span>
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">08:00</p>
-              <h3 class="mt-0.5 font-bold text-gray-900 text-lg">Bắt đầu trek</h3>
-              <p class="mt-1.5 text-gray-600 leading-relaxed">Chuẩn bị đồ, khởi động. <strong class="text-forest">08:00</strong> – <strong class="text-forest">10:30</strong> trek xuyên rừng Cửa Tử: đường suối nhiều đá cuội trơn, nhiều đoạn suối nhỏ, không khí mát.</p>
+            <li class="relative pl-9 pb-8 last:pb-0">
+              <span class="absolute left-0 top-1 w-5 h-5 rounded-full border-2 border-forest bg-paper flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-forest"></span></span>
+              <span class="absolute left-[9px] top-6 bottom-0 w-px bg-hairline last:hidden"></span>
+              <p class="text-xs font-bold uppercase tracking-wider text-forest tabular-nums">08:00</p>
+              <h3 class="mt-0.5 font-display font-bold text-ink text-lg">Bắt đầu trek</h3>
+              <p class="mt-1.5 text-ink-secondary leading-relaxed">Chuẩn bị đồ, khởi động. <strong class="text-forest tabular-nums">08:00</strong> – <strong class="text-forest tabular-nums">10:30</strong> trek xuyên rừng Cửa Tử: đường suối nhiều đá cuội trơn, nhiều đoạn suối nhỏ, không khí mát.</p>
             </li>
-            <li class="relative pl-10 pb-8 last:pb-0">
-              <span class="absolute left-0 top-0 w-7 h-7 rounded-full bg-forest text-white flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span>
-              <span class="absolute left-[13px] top-8 bottom-1 w-px bg-forest/20"></span>
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">10:30</p>
-              <h3 class="mt-0.5 font-bold text-gray-900 text-lg">Thác lớn – ăn trưa</h3>
-              <p class="mt-1.5 text-gray-600 leading-relaxed">Nghỉ ngơi, chụp ảnh, ngâm chân, chơi nước. Ăn trưa tại thác, nghỉ ngơi.</p>
+            <li class="relative pl-9 pb-8 last:pb-0">
+              <span class="absolute left-0 top-1 w-5 h-5 rounded-full border-2 border-forest bg-paper flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-forest"></span></span>
+              <span class="absolute left-[9px] top-6 bottom-0 w-px bg-hairline last:hidden"></span>
+              <p class="text-xs font-bold uppercase tracking-wider text-forest tabular-nums">10:30</p>
+              <h3 class="mt-0.5 font-display font-bold text-ink text-lg">Thác lớn – ăn trưa</h3>
+              <p class="mt-1.5 text-ink-secondary leading-relaxed">Nghỉ ngơi, chụp ảnh, ngâm chân, chơi nước. Ăn trưa tại thác, nghỉ ngơi.</p>
             </li>
-            <li class="relative pl-10 pb-8 last:pb-0">
-              <span class="absolute left-0 top-0 w-7 h-7 rounded-full bg-forest text-white flex items-center justify-center"><i data-lucide="flag" class="w-3.5 h-3.5"></i></span>
-              <span class="absolute left-[13px] top-8 bottom-1 w-px bg-forest/20"></span>
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">13:30</p>
-              <h3 class="mt-0.5 font-bold text-gray-900 text-lg">Quay lại đường cũ</h3>
-              <p class="mt-1.5 text-gray-600 leading-relaxed">Xuống theo đường cũ, giữ đội hình, không tách đoàn. Về chân suối khoảng <strong class="text-forest">16:30</strong>.</p>
+            <li class="relative pl-9 pb-8 last:pb-0">
+              <span class="absolute left-0 top-1 w-5 h-5 rounded-full border-2 border-forest bg-paper flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-forest"></span></span>
+              <span class="absolute left-[9px] top-6 bottom-0 w-px bg-hairline last:hidden"></span>
+              <p class="text-xs font-bold uppercase tracking-wider text-forest tabular-nums">13:30</p>
+              <h3 class="mt-0.5 font-display font-bold text-ink text-lg">Quay lại đường cũ</h3>
+              <p class="mt-1.5 text-ink-secondary leading-relaxed">Xuống theo đường cũ, giữ đội hình, không tách đoàn. Về chân suối khoảng <strong class="text-forest tabular-nums">16:30</strong>.</p>
             </li>
           </ol>
         </section>
 
-        <section id="notice" class="scroll-mt-28 pb-12">
+        <section id="notice" class="scroll-mt-24 py-12">
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Chi phí và lưu ý</h2>
-          <div class="mt-5 rounded-3xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-gray-100 grid gap-6 md:grid-cols-[3fr_2fr]">
+          <div class="mt-6 border-y border-hairline py-6 grid gap-8 md:grid-cols-2 md:divide-x divide-hairline">
             <div>
-              <h3 class="font-bold text-gray-900">Giá tour đã gồm</h3>
-              <ul class="mt-3 space-y-2 text-gray-700"><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Leader / hướng dẫn viên trekking nhiều kinh nghiệm, 8 khách có 1 porter</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Bữa trưa (gà, giò hoặc xúc xích, trứng luộc, xôi, rau sống, hoa quả)</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Nước suối 2 chai 500ml/khách</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Áo phao, găng tay, dép lê lội nước</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Huy chương trekking</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Đồ y tế cơ bản</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Bảo hiểm du lịch 20.000.000đ/vụ/người</span></li></ul>
+              <h3 class="font-bold text-ink">Giá tour đã gồm</h3>
+              <ul class="mt-3 space-y-2 text-sm text-ink-secondary"><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Leader / hướng dẫn viên trekking nhiều kinh nghiệm, 8 khách có 1 porter</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Bữa trưa (gà, giò hoặc xúc xích, trứng luộc, xôi, rau sống, hoa quả)</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Nước suối 2 chai 500ml/khách</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Áo phao, găng tay, dép lê lội nước</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Huy chương trekking</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Đồ y tế cơ bản</span></li><li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-forest"></i><span>Bảo hiểm du lịch 20.000.000đ/vụ/người</span></li></ul>
             </div>
-            <div class="md:border-l md:border-gray-100 md:pl-6"><h3 class="font-bold text-gray-900">Chưa gồm</h3><ul class="mt-3 space-y-2 text-gray-700"><li class="flex gap-2.5"><i data-lucide="x" class="w-4 h-4 mt-1 shrink-0 text-rose-500"></i><span>Đồ ăn chính ngoài chương trình, đồ uống cá nhân</span></li><li class="flex gap-2.5"><i data-lucide="x" class="w-4 h-4 mt-1 shrink-0 text-rose-500"></i><span>Hoá đơn thuế GTGT (không lấy hoá đơn thì không phải trả)</span></li></ul></div>
+            <div class="md:pl-8"><h3 class="font-bold text-ink">Chưa gồm</h3><ul class="mt-3 space-y-2 text-sm text-ink-secondary"><li class="flex gap-2.5"><i data-lucide="x" class="w-4 h-4 mt-1 shrink-0 text-rose-700"></i><span>Đồ ăn chính ngoài chương trình, đồ uống cá nhân</span></li><li class="flex gap-2.5"><i data-lucide="x" class="w-4 h-4 mt-1 shrink-0 text-rose-700"></i><span>Hoá đơn thuế GTGT (không lấy hoá đơn thì không phải trả)</span></li></ul></div>
           </div>
-          <div class="mt-4 rounded-3xl bg-white px-5 sm:px-6 shadow-sm ring-1 ring-gray-100">
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
+          <div class="mt-2">
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
                 <span class="flex items-center gap-2.5"><i data-lucide="backpack" class="w-4 h-4 text-forest"></i>Bạn cần chuẩn bị gì</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed"><ul class="list-disc pl-5 space-y-1.5"><li>Giày lội suối bám đá</li><li>Quần áo khô thay</li><li>CCCD bản gốc</li><li>CCCD/Hộ chiếu bản gốc</li></ul></div>
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed"><ul class="list-disc pl-5 space-y-1.5"><li>Giày lội suối bám đá</li><li>Quần áo khô thay</li><li>CCCD bản gốc</li><li>CCCD/Hộ chiếu bản gốc</li></ul></div>
             </details>
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
                 <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-forest"></i>Điểm đón và nhóm Zalo đoàn</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed">
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed">
       <ul class="space-y-2">
-        <li><strong>Điểm đón:</strong> Chân suối Cửa Tử, Đại Từ, Thái Nguyên.</li>
+        <li><strong class="text-ink">Điểm đón:</strong> Chân suối Cửa Tử, Đại Từ, Thái Nguyên.</li>
         <li>Trước ngày đi 2 – 4 ngày, bạn được mời vào nhóm Zalo riêng của đoàn. Leader cập nhật biển số xe, số tài xế, thời tiết và trang phục ở đó.</li>
       </ul></div>
             </details>
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
                 <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-forest"></i>Số khách tối thiểu để khởi hành</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed">
-      <p><strong>Từ 5 khách</strong> là đoàn chắc chắn khởi hành. Lịch chạy: Thứ 7 - Chủ Nhật hàng tuần.</p>
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed">
+      <p><strong class="text-ink">Từ 5 khách</strong> là đoàn chắc chắn khởi hành. Lịch chạy: Thứ 7 - Chủ Nhật hàng tuần.</p>
       <p class="mt-2">Lịch trình có thể thay đổi khi thời tiết xấu, vì lý do an toàn hoặc theo thể lực thực tế của đoàn.</p></div>
             </details>
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
                 <span class="flex items-center gap-2.5"><i data-lucide="rotate-ccw" class="w-4 h-4 text-forest"></i>Hoàn và huỷ tour</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed">
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed">
       <ul class="space-y-2">
-        <li><strong>Huỷ trước 10 ngày:</strong> hoàn 100% chi phí đã thanh toán hoặc đặt cọc.</li>
-        <li><strong>Huỷ từ 5 – 10 ngày:</strong> bảo lưu suất đi sang tour khác trong vòng 45 ngày.</li>
-        <li><strong>Huỷ dưới 5 ngày:</strong> không hoàn, không bảo lưu (xe, porter, lán nghỉ và thực phẩm đã thanh toán cố định).</li>
-        <li class="text-gray-500 italic">Tour mùa vụ ngắn ngày (như Cúc Phương mùa bướm): huỷ trước 15 ngày hoàn 100%, 5 – 10 ngày bảo lưu 45 ngày, dưới 5 ngày không hoàn.</li>
+        <li><strong class="text-ink">Huỷ trước 10 ngày:</strong> hoàn 100% chi phí đã thanh toán hoặc đặt cọc.</li>
+        <li><strong class="text-ink">Huỷ từ 5 – 10 ngày:</strong> bảo lưu suất đi sang tour khác trong vòng 45 ngày.</li>
+        <li><strong class="text-ink">Huỷ dưới 5 ngày:</strong> không hoàn, không bảo lưu (xe, porter, lán nghỉ và thực phẩm đã thanh toán cố định).</li>
+        <li class="text-ink-secondary">Tour mùa vụ ngắn ngày (như Cúc Phương mùa bướm): huỷ trước 15 ngày hoàn 100%, 5 – 10 ngày bảo lưu 45 ngày, dưới 5 ngày không hoàn.</li>
       </ul></div>
             </details>
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
-                <span class="flex items-center gap-2.5"><i data-lucide="baby" class="w-4 h-4 text-forest"></i>Giá trẻ em và phụ thu</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
+                <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-forest"></i>Giá trẻ em và phụ thu</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed">
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed">
       <ul class="space-y-2">
-        <li><strong>Trẻ em 5 – 9 tuổi:</strong> 75% giá tour người lớn (suất ăn và chỗ ngồi riêng).</li>
-        <li><strong>Khách quốc tịch nước ngoài:</strong> phụ thu 200.000đ/khách (khai báo an ninh, giấy phép biên phòng vùng cao).</li>
+        <li><strong class="text-ink">Trẻ em 5 – 9 tuổi:</strong> 75% giá tour người lớn (suất ăn và chỗ ngồi riêng).</li>
+        <li><strong class="text-ink">Khách quốc tịch nước ngoài:</strong> phụ thu 200.000đ/khách (khai báo an ninh, giấy phép biên phòng vùng cao).</li>
       </ul></div>
             </details>
-            <details class="group border-b border-gray-100 last:border-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-gray-900 hover:text-forest">
+            <details class="group border-b border-hairline">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink hover:text-forest">
                 <span class="flex items-center gap-2.5"><i data-lucide="heart-pulse" class="w-4 h-4 text-forest"></i>Sức khoẻ và trách nhiệm cá nhân</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-ink-secondary transition-transform group-open:rotate-180"></i>
               </summary>
-              <div class="pb-5 pl-6 text-gray-600 leading-relaxed">
+              <div class="pb-5 pl-6 text-sm text-ink-secondary leading-relaxed">
       <ul class="space-y-2">
         <li>Mang theo CCCD/Hộ chiếu bản gốc khi tham gia tour.</li>
         <li>Bạn tự chịu trách nhiệm về thể lực và sức khoẻ (tim mạch, huyết áp, tiền sử bệnh…). Có bệnh nền, hãy báo trước để leader sắp xếp.</li>
@@ -254,170 +261,146 @@
       </div>
 
       <aside id="booking" aria-label="Đăng ký tour" class="scroll-mt-24 pb-12 lg:sticky lg:top-24 lg:self-start">
-        <div class="rounded-3xl bg-white border border-hairline shadow-sm overflow-hidden">
-          <div class="bg-pine text-white p-6">
-            <p class="text-sm text-white/75">Giá tour</p>
-            <p class="font-mono-tech text-3xl font-extrabold">399.000đ<span class="font-sans text-sm font-medium text-emerald-200/85"> / người</span></p>
-            <p class="mt-1 text-sm text-emerald-100">Từ 5 khách • Thứ 7 - Chủ Nhật hàng tuần</p>
+        <div class="rounded-xl bg-white border border-hairline overflow-hidden">
+          <div class="px-6 py-5 border-b border-hairline">
+            <p class="text-xs font-semibold text-ink-secondary">Giá trọn gói</p>
+            <p class="mt-1 text-3xl font-extrabold text-forest tabular-nums">399.000đ<span class="text-sm font-medium text-ink-secondary"> / người</span></p>
+            <p class="mt-1 text-xs text-ink-secondary">Từ 5 khách · Thứ 7 - Chủ Nhật hàng tuần</p>
           </div>
-          <form id="booking-form" class="p-5 space-y-4" novalidate data-tour="Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)" data-price="399000" data-dates='{&quot;departureFrequency&quot;: &quot;Thứ 7 - Chủ Nhật hàng tuần&quot;, &quot;departureDates&quot;: [&quot;01/11/2026&quot;, &quot;08/11/2026&quot;, &quot;15/11/2026&quot;, &quot;22/11/2026&quot;]}'>
-            <h2 class="font-extrabold text-gray-900 text-lg">Để lại số, leader gọi tư vấn lịch đi</h2>
+          <form id="booking-form" class="p-6 space-y-4" novalidate data-tour="Trải Nghiệm Suối Cửa Tử (Đón Tại Cửa Tử Thái Nguyên)" data-price="399000" data-dates='{&quot;departureFrequency&quot;: &quot;Thứ 7 - Chủ Nhật hàng tuần&quot;, &quot;departureDates&quot;: [&quot;01/11/2026&quot;, &quot;08/11/2026&quot;, &quot;15/11/2026&quot;, &quot;22/11/2026&quot;]}'>
+            <h2 class="font-display font-bold text-ink text-base">Để lại số, leader gọi tư vấn lịch đi</h2>
             <div>
-              <label for="bk-date" class="text-sm font-semibold text-gray-700">Ngày muốn đi</label>
-              <input id="bk-date" name="date" type="date" required class="mt-1 w-full rounded-xl border-gray-200 border px-3 py-2.5 focus:border-forest focus:ring-forest"/>
+              <label for="bk-date" class="text-xs font-semibold text-ink">Ngày muốn đi</label>
+              <input id="bk-date" name="date" type="date" required class="mt-1 w-full rounded-lg border border-hairline px-3 py-2.5 text-sm text-ink focus:border-forest focus:outline-none"/>
               <div id="bk-date-chips" class="mt-2 flex flex-wrap gap-1.5"></div>
             </div>
-            <div class="grid grid-cols-[128px_1fr] gap-3">
+            <div class="grid grid-cols-[120px_1fr] gap-3.5">
               <div>
-                <label for="bk-pax" class="text-sm font-semibold text-gray-700">Số khách</label>
-                <div class="mt-1 flex items-center rounded-xl border border-hairline overflow-hidden bg-paper/50">
-                  <button type="button" data-pax-step="-1" aria-label="Giảm 1 khách" class="w-9 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 font-bold cursor-pointer">−</button>
-                  <input id="bk-pax" name="pax" type="number" min="1" max="40" value="1" required class="w-full text-center font-bold text-gray-900 border-x border-gray-200 py-2 focus:outline-none tabular-nums"/>
-                  <button type="button" data-pax-step="1" aria-label="Tăng 1 khách" class="w-9 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 font-bold cursor-pointer">+</button>
+                <label for="bk-pax" class="text-xs font-semibold text-ink">Số khách</label>
+                <div class="mt-1 flex items-center border-b border-hairline focus-within:border-forest">
+                  <button type="button" data-pax-step="-1" aria-label="Giảm 1 khách" class="w-8 h-10 flex items-center justify-center text-ink hover:text-forest font-bold cursor-pointer">−</button>
+                  <input id="bk-pax" name="pax" type="number" min="1" max="40" value="1" required class="w-full text-center text-sm font-bold text-ink bg-transparent py-2 focus:outline-none tabular-nums"/>
+                  <button type="button" data-pax-step="1" aria-label="Tăng 1 khách" class="w-8 h-10 flex items-center justify-center text-ink hover:text-forest font-bold cursor-pointer">+</button>
                 </div>
               </div>
               <div>
-                <label for="bk-phone" class="text-sm font-semibold text-gray-700">Số điện thoại (Zalo)</label>
-                <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="(\+84|0)[0-9 .]{8,12}" placeholder="09xx xxx xxx" class="mt-1 w-full rounded-xl border-gray-200 border px-3 py-2.5 placeholder:text-gray-500"/>
+                <label for="bk-phone" class="text-xs font-semibold text-ink">Số điện thoại (Zalo)</label>
+                <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="(\+84|0)[0-9 .]{8,12}" placeholder="09xx xxx xxx" class="mt-1 w-full rounded-lg border border-hairline px-3 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus:border-forest focus:outline-none"/>
               </div>
             </div>
             <div>
-              <label for="bk-name" class="text-sm font-semibold text-gray-700">Họ tên</label>
-              <input id="bk-name" name="name" type="text" autocomplete="name" required class="mt-1 w-full rounded-xl border-gray-200 border px-3 py-2.5"/>
+              <label for="bk-name" class="text-xs font-semibold text-ink">Họ tên</label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" required placeholder="Nguyễn Văn A" class="mt-1 w-full rounded-lg border border-hairline px-3 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus:border-forest focus:outline-none"/>
             </div>
-            <p class="flex justify-between text-sm"><span class="text-gray-500">Tạm tính</span><strong id="bk-total" class="text-forest tabular-nums">399.000đ</strong></p>
-            <p id="bk-error" class="hidden text-sm text-rose-600" role="alert"></p>
-            <button type="submit" class="w-full rounded-full bg-forest py-3.5 font-bold text-white hover:bg-forest-dark">Gửi yêu cầu tư vấn</button>
-            <p class="text-xs text-gray-500 flex gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-forest"></i>Chưa mất phí khi gửi. Leader gọi lại xác nhận lịch và chi phí trước khi bạn thanh toán.</p>
+            <p class="pt-2 border-t border-hairline flex justify-between text-sm"><span class="text-ink-secondary">Tạm tính</span><strong id="bk-total" class="text-forest font-extrabold tabular-nums">399.000đ</strong></p>
+            <p id="bk-error" class="hidden text-xs font-semibold text-rose-700" role="alert"></p>
+            <button type="submit" class="w-full rounded-lg bg-forest py-3 font-bold text-sm text-white hover:bg-forest-dark transition-colors cursor-pointer">Gửi yêu cầu tư vấn</button>
+            <p class="text-xs text-ink-secondary leading-relaxed">Chưa mất phí khi gửi. Leader gọi lại xác nhận lịch và chi phí trước khi bạn thanh toán.</p>
           </form>
-          <div id="booking-done" class="hidden p-5 space-y-3" aria-live="polite"></div>
-          <div class="grid grid-cols-2 border-t border-gray-100">
-            <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="py-3 text-center text-sm font-bold text-[#0068FF] hover:bg-blue-50">Nhắn Zalo</a>
-            <a href="tel:0965983302" class="py-3 text-center text-sm font-bold text-forest border-l border-gray-100 hover:bg-mint-soft">0965 983 302</a>
+          <div id="booking-done" class="hidden p-6 space-y-3" aria-live="polite"></div>
+          <div class="grid grid-cols-2 border-t border-hairline text-sm">
+            <a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="py-3 text-center font-bold text-forest hover:bg-paper transition-colors">Nhắn Zalo</a>
+            <a href="tel:0965983302" class="py-3 text-center font-bold text-ink border-l border-hairline hover:bg-paper hover:text-forest transition-colors tabular-nums">0965 983 302</a>
           </div>
         </div>
       </aside>
     </div>
 
-    <section id="related" class="scroll-mt-28 bg-paper border-t border-hairline py-16 sm:py-20">
+    <section id="related" class="scroll-mt-24 bg-paper border-t border-hairline py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">Các cung đường tương tự</h2>
-        <div class="mt-6 flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2">
-        <a href="ba-vi.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/tour-ba-vi.jpg" alt="Trekking Vườn Quốc Gia Ba Vì – Rừng &amp; Suối" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">BV01</span><span class="text-white/40">·</span><span>VQG Ba Vì</span>
-            </span>
+        <div class="mt-8 flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2">
+        <a href="ba-vi.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/tour-ba-vi.jpg" alt="Trekking Vườn Quốc Gia Ba Vì – Rừng &amp; Suối" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Ba Vì, Hà Nội · 8 km · Độ khó 2/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Vườn Quốc Gia Ba Vì – Rừng &amp; Suối</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Ba Vì, Hà Nội · VQG Ba Vì · 8 km</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Vườn Quốc Gia Ba Vì – Rừng &amp; Suối</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Trekking đường mòn rừng Vườn quốc gia Ba Vì, ăn trưa bên suối dưới tán cây, cung đường mát mẻ gần Hà Nội.</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">750.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">750.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
           </div>
         </a>
-        <a href="ham-lon.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/tour-ham-lon.jpg" alt="Chinh phục Đỉnh Hàm Lợn – Nóc nhà Thủ Đô (462m)" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">HL01</span><span class="text-white/40">·</span><span>462m</span>
-            </span>
+        <a href="ham-lon.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/tour-ham-lon.jpg" alt="Chinh phục Đỉnh Hàm Lợn – Nóc nhà Thủ Đô (462m)" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Sóc Sơn, Hà Nội · 6 km · Độ khó 1/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Chinh phục Đỉnh Hàm Lợn – Nóc nhà Thủ Đô (462m)</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Sóc Sơn, Hà Nội · 462m · 6 km</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Chinh phục Đỉnh Hàm Lợn – Nóc nhà Thủ Đô (462m)</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Cung trekking dễ khoảng 6 km theo đường đất, dốc và rừng thông lên đỉnh Hàm Lợn – nóc nhà Thủ đô.</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">300.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">300.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
           </div>
         </a>
-        <a href="yen-tu-chua-dong.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/tour-yen-tu.jpg" alt="Trekking Yên Tử – Chùa Đồng" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">YT01</span><span class="text-white/40">·</span><span>1.068m</span>
-            </span>
+        <a href="yen-tu-chua-dong.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/tour-yen-tu.jpg" alt="Trekking Yên Tử – Chùa Đồng" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Uông Bí, Quảng Ninh · 6 km · Độ khó 2/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Yên Tử – Chùa Đồng</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Uông Bí, Quảng Ninh · 1.068m · 6 km</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Yên Tử – Chùa Đồng</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Leo đêm hơn 6.000 bậc đá non thiêng Yên Tử, đón bình minh trên đỉnh Chùa Đồng (1.068m).</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">550.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">550.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
           </div>
         </a>
-        <a href="lao-than.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/tour-y-ty.jpg" alt="Lảo Thẩn – Nóc nhà Y Tý (2.860m)" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">LT01</span><span class="text-white/40">·</span><span>2.860m</span>
-            </span>
+        <a href="lao-than.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/tour-y-ty.jpg" alt="Lảo Thẩn – Nóc nhà Y Tý (2.860m)" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Bát Xát, Lào Cai · 16 km · Độ khó 2/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Lảo Thẩn – Nóc nhà Y Tý (2.860m)</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Bát Xát, Lào Cai · 2.860m · 16 km</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Lảo Thẩn – Nóc nhà Y Tý (2.860m)</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Cung trekking dễ – trung bình lên Lảo Thẩn, ngủ lán ngắm hoàng hôn, sao đêm và đón bình minh biển mây trên &quot;nóc nhà Y Tý&quot;.</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">3.000.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">3.000.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
           </div>
         </a>
-        <a href="suoi-cua-tu.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/tour-nhiu-co-san.jpg" alt="Trekking Suối Cửa Tử – Thái Nguyên (Khứ Hồi Hà Nội)" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">CT01</span><span class="text-white/40">·</span><span>Chân núi Tam Đảo</span>
-            </span>
+        <a href="suoi-cua-tu.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/tour-nhiu-co-san.jpg" alt="Trekking Suối Cửa Tử – Thái Nguyên (Khứ Hồi Hà Nội)" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Đại Từ, Thái Nguyên · 8 – 10 km lội suối · Độ khó 2/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Suối Cửa Tử – Thái Nguyên (Khứ Hồi Hà Nội)</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Đại Từ, Thái Nguyên · Chân núi Tam Đảo · 8 – 10 km lội suối</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Trekking Suối Cửa Tử – Thái Nguyên (Khứ Hồi Hà Nội)</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Trek xuyên rừng nguyên sinh Đại Từ theo suối đá, nghỉ chân ăn trưa bên thác lớn rồi quay lại đường cũ.</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">850.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">850.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
           </div>
         </a>
-        <a href="ngoa-van.html" class="expedition-card group snap-start shrink-0 w-[82%] sm:w-auto bg-white rounded-2xl overflow-hidden border border-hairline flex flex-col">
-          <div class="relative aspect-[4/3] overflow-hidden bg-pine">
-            <img src="../assets/images/yen-tu-1.jpg" alt="Ngọa Vân – Thánh địa Trúc Lâm Yên Tử" loading="lazy" class="expedition-card-img w-full h-full object-cover"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pine/85 backdrop-blur-md text-white font-mono-tech text-xs font-semibold px-3 py-1">
-              <span class="text-amber-300">NV01</span><span class="text-white/40">·</span><span>800m</span>
-            </span>
+        <a href="ngoa-van.html" class="expedition-entry group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col">
+          <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-pine">
+            <img src="../assets/images/yen-tu-1.jpg" alt="Ngọa Vân – Thánh địa Trúc Lâm Yên Tử" loading="lazy" class="expedition-entry-img w-full h-full object-cover"/>
           </div>
-          <div class="p-5 flex flex-col flex-1">
-            <p class="font-mono-tech text-xs text-ink-secondary truncate">Đông Triều, Quảng Ninh · 8 km · Độ khó 2/5</p>
-            <h3 class="font-display text-lg font-extrabold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Ngọa Vân – Thánh địa Trúc Lâm Yên Tử</h3>
+          <div class="pt-4 flex flex-col flex-1">
+            <p class="text-xs text-ink-secondary truncate tabular-nums">Đông Triều, Quảng Ninh · 800m · 8 km</p>
+            <h3 class="font-display text-lg font-bold text-ink leading-snug mt-1.5 line-clamp-2 group-hover:text-forest transition-colors">Ngọa Vân – Thánh địa Trúc Lâm Yên Tử</h3>
             <p class="mt-2 text-sm text-ink-secondary line-clamp-2 leading-relaxed">Hành hương về am thiêng Ngọa Vân – nơi Phật hoàng Trần Nhân Tông hóa Phật và nhập Niết bàn.</p>
             <div class="mt-auto pt-4">
               <div class="border-t border-hairline pt-3.5 flex items-center justify-between">
-                <span class="font-mono-tech font-extrabold text-forest">650.000đ</span>
+                <span class="font-extrabold text-forest tabular-nums">650.000đ</span>
                 <span class="text-sm font-bold text-forest group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Chi tiết →</span>
               </div>
             </div>
@@ -431,14 +414,14 @@
   <footer class="dark-surface bg-pine-deep text-stone-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-8 text-sm">
       <div>
-        <p class="text-lg font-extrabold text-white">Trekking Đi Cùng Gió</p>
+        <p class="font-display text-lg font-extrabold text-white">Trekking Đi Cùng Gió</p>
         <p class="mt-2">Khám phá thiên nhiên, chinh phục mọi giới hạn.</p>
       </div>
       <div>
         <h2 class="font-bold text-white">Liên hệ</h2>
         <ul class="mt-2 space-y-1.5">
-          <li><a href="tel:0965983302" class="hover:text-white">Hotline 0965 983 302</a></li>
-          <li><a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="hover:text-white">Zalo 0965 983 302</a></li>
+          <li><a href="tel:0965983302" class="hover:text-white tabular-nums">Hotline 0965 983 302</a></li>
+          <li><a href="https://zalo.me/0965983302" target="_blank" rel="noopener" class="hover:text-white tabular-nums">Zalo 0965 983 302</a></li>
           <li>126 Trần Tử Bình, Cầu Giấy, Hà Nội</li>
         </ul>
       </div>
@@ -453,17 +436,17 @@
     </div>
   </footer>
 
-  <div class="fixed inset-x-0 bottom-0 z-40 bg-white/95 border-t border-hairline px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(16,40,32,0.2)] backdrop-blur-md lg:hidden">
+  <div class="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-hairline px-4 py-3 lg:hidden">
     <div class="mx-auto flex max-w-xl items-center gap-4">
       <div class="min-w-0">
-        <p class="text-xs text-gray-500">Giá tour</p>
+        <p class="text-xs text-ink-secondary">Giá trọn gói</p>
         <p class="font-extrabold text-forest text-lg leading-tight tabular-nums">399.000đ</p>
       </div>
-      <a href="#booking" class="ml-auto rounded-full bg-forest px-6 py-3 font-bold text-white">Đăng ký giữ chỗ</a>
+      <a href="#booking" class="ml-auto rounded-lg bg-forest px-5 py-2.5 text-sm font-bold text-white">Đăng ký giữ chỗ</a>
     </div>
   </div>
 
-  <button id="tour-back-to-top" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="fixed right-5 bottom-24 lg:bottom-8 z-40 w-11 h-11 rounded-full bg-forest text-white shadow-xl flex items-center justify-center hover:bg-forest-dark cursor-pointer">
+  <button id="tour-back-to-top" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="fixed right-4 bottom-24 lg:bottom-6 z-40 w-10 h-10 rounded-lg bg-white text-ink border border-hairline shadow-md flex items-center justify-center hover:border-forest hover:text-forest cursor-pointer">
     <i data-lucide="chevron-up" class="w-5 h-5"></i>
   </button>
 
