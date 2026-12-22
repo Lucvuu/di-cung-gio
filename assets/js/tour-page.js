@@ -4,6 +4,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOTLINE = '0965983302';
+  const WISHLIST_KEY = 'dicunggio_wishlist';
   const fmt = (n) => n.toLocaleString('vi-VN') + 'đ';
 
   if (window.lucide) lucide.createIcons();
@@ -32,16 +33,171 @@
   }
   $('[data-replay]')?.addEventListener('click', play);
 
-  // Gallery lightbox (native <dialog>).
+  // Two-way interactive waypoint highlight between chart pins and waypoint list.
+  if (chart) {
+    const svgWrap = $('.relative', chart);
+    let readout = null;
+    if (svgWrap) {
+      readout = document.createElement('div');
+      readout.setAttribute('aria-live', 'polite');
+      readout.className = 'opacity-0 pointer-events-none transition-opacity duration-200 absolute top-2 left-2 z-20 rounded-full bg-gray-900/85 text-white px-3 py-1 text-xs font-semibold shadow-md backdrop-blur-sm tabular-nums';
+      svgWrap.prepend(readout);
+    }
+
+    const marks = $$('.route-mark[data-wp]', chart);
+    const items = $$('.route-wp-item[data-wp]', chart);
+    items.forEach((it) => { if (!it.hasAttribute('tabindex')) it.setAttribute('tabindex', '0'); });
+    let lockedWp = null;
+
+    const setActiveWp = (wp) => {
+      marks.forEach((m) => m.classList.toggle('is-active', m.dataset.wp === wp));
+      items.forEach((it) => it.classList.toggle('is-active', it.dataset.wp === wp));
+      if (!readout) return;
+      if (wp) {
+        const mark = marks.find((m) => m.dataset.wp === wp);
+        const name = mark?.dataset.wpName || '';
+        const alt = mark?.dataset.wpAlt || '';
+        readout.textContent = name ? `Mốc ${wp}: ${name}${alt ? ` · ${alt}` : ''}` : `Mốc ${wp}`;
+        readout.classList.remove('opacity-0');
+      } else {
+        readout.classList.add('opacity-0');
+      }
+    };
+
+    const bindWp = (el) => {
+      const wp = el.dataset.wp;
+      el.addEventListener('mouseenter', () => { if (!lockedWp) setActiveWp(wp); });
+      el.addEventListener('mouseleave', () => { if (!lockedWp) setActiveWp(null); });
+      el.addEventListener('focus', () => setActiveWp(wp));
+      el.addEventListener('blur', () => { if (!lockedWp) setActiveWp(null); });
+      el.addEventListener('click', () => {
+        lockedWp = lockedWp === wp ? null : wp;
+        setActiveWp(lockedWp);
+      });
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          lockedWp = lockedWp === wp ? null : wp;
+          setActiveWp(lockedWp);
+        }
+      });
+    };
+
+    marks.forEach(bindWp);
+    items.forEach(bindWp);
+  }
+
+  // Wishlist sync with homepage localStorage.
+  const wishBtn = $('[data-wishlist-id]');
+  if (wishBtn) {
+    const tourId = Number(wishBtn.dataset.wishlistId);
+    const readWishlist = () => {
+      try { return new Set(JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]')); }
+      catch (_) { return new Set(); }
+    };
+    const renderWishState = () => {
+      const saved = readWishlist().has(tourId);
+      wishBtn.setAttribute('aria-pressed', String(saved));
+      wishBtn.title = saved ? 'Bỏ lưu tour quan tâm' : 'Lưu tour quan tâm';
+      wishBtn.classList.toggle('border-rose-300', saved);
+      wishBtn.classList.toggle('bg-rose-50', saved);
+      wishBtn.classList.toggle('text-rose-600', saved);
+      const svg = $('svg', wishBtn);
+      if (svg) {
+        svg.classList.toggle('fill-rose-500', saved);
+        svg.classList.toggle('text-rose-500', saved);
+      }
+    };
+    wishBtn.addEventListener('click', () => {
+      const list = readWishlist();
+      if (list.has(tourId)) list.delete(tourId); else list.add(tourId);
+      try { localStorage.setItem(WISHLIST_KEY, JSON.stringify([...list])); } catch (_) {}
+      renderWishState();
+    });
+    renderWishState();
+  }
+
+  // Share link button (Web Share API with clipboard fallback + visual toast).
+  const shareBtn = $('[data-share]');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url: location.href });
+          return;
+        }
+        await navigator.clipboard.writeText(location.href);
+        const prevTitle = shareBtn.title;
+        shareBtn.title = 'Đã sao chép đường dẫn!';
+        shareBtn.classList.add('bg-mint-soft', 'border-forest', 'text-forest');
+        const tip = document.createElement('div');
+        tip.setAttribute('role', 'status');
+        tip.className = 'fixed top-20 right-4 z-50 rounded-full bg-forest text-white px-4 py-2 text-xs font-bold shadow-lg';
+        tip.textContent = 'Đã sao chép liên kết cung đường';
+        document.body.appendChild(tip);
+        setTimeout(() => {
+          tip.remove();
+          shareBtn.title = prevTitle;
+          shareBtn.classList.remove('bg-mint-soft', 'border-forest', 'text-forest');
+        }, 2200);
+      } catch (_) {}
+    });
+  }
+
+  // Back to Top button.
+  const btt = $('#tour-back-to-top');
+  if (btt) {
+    let ticking = false;
+    const syncBtt = () => {
+      btt.classList.toggle('visible', window.scrollY > 420);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(syncBtt);
+        ticking = true;
+      }
+    }, { passive: true });
+    btt.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    syncBtt();
+  }
+
+  // Gallery lightbox (native <dialog>) with Prev/Next and keyboard navigation.
   const box = $('#lightbox');
-  if (box) {
-    $$('[data-lightbox]').forEach((b) => b.addEventListener('click', () => {
-      $('img', box).src = b.dataset.lightbox;
-      $('img', box).alt = b.dataset.caption;
-      $('p', box).textContent = b.dataset.caption;
+  const triggers = $$('[data-lightbox]');
+  if (box && triggers.length) {
+    let currentIdx = 0;
+    const imgEl = $('img', box);
+    const captionEl = $('p', box);
+    const counterEl = $('[data-lb-count]', box);
+    const prevBtn = $('[data-lb-prev]', box);
+    const nextBtn = $('[data-lb-next]', box);
+
+    const showIndex = (idx) => {
+      currentIdx = (idx + triggers.length) % triggers.length;
+      const b = triggers[currentIdx];
+      if (imgEl) {
+        imgEl.src = b.dataset.lightbox;
+        imgEl.alt = b.dataset.caption || '';
+      }
+      if (captionEl) captionEl.textContent = b.dataset.caption || '';
+      if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${triggers.length}`;
+    };
+
+    triggers.forEach((b, i) => b.addEventListener('click', () => {
+      showIndex(i);
       box.showModal();
     }));
+
+    prevBtn?.addEventListener('click', (ev) => { ev.stopPropagation(); showIndex(currentIdx - 1); });
+    nextBtn?.addEventListener('click', (ev) => { ev.stopPropagation(); showIndex(currentIdx + 1); });
     box.addEventListener('click', (ev) => { if (ev.target === box) box.close(); });
+    box.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); showIndex(currentIdx - 1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); showIndex(currentIdx + 1); }
+    });
   }
 
   // Booking lead form. There is no backend: the request is handed to Zalo / phone.
@@ -56,22 +212,54 @@
   const upcoming = upcomingDepartures(JSON.parse(form.dataset.dates || '{}'))
     .map((s) => s.split('/').reverse().join('-'));
   const chips = $('#bk-date-chips');
+
+  const syncChipActive = (val) => {
+    $$('button[data-iso]', chips).forEach((b) => {
+      const on = b.dataset.iso === val;
+      b.classList.toggle('bg-forest', on);
+      b.classList.toggle('text-white', on);
+      b.classList.toggle('border-forest', on);
+      b.classList.toggle('text-gray-700', !on);
+      b.classList.toggle('border-gray-200', !on);
+    });
+  };
+
   if (upcoming.length) {
     chips.insertAdjacentHTML('beforebegin', '<p class="mt-2 text-xs text-gray-500">Lịch khởi hành sắp tới:</p>');
     upcoming.forEach((d) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'rounded-full border border-gray-200 px-3 py-1 text-xs font-semibold text-gray-700 hover:border-forest hover:text-forest';
+      b.dataset.iso = d;
+      b.className = 'rounded-full border border-gray-200 px-3 py-1 text-xs font-semibold text-gray-700 hover:border-forest hover:text-forest transition-colors cursor-pointer tabular-nums';
       b.textContent = d.split('-').reverse().join('/');
-      b.addEventListener('click', () => { date.value = d; });
+      b.addEventListener('click', () => {
+        date.value = d;
+        syncChipActive(d);
+      });
       chips.appendChild(b);
     });
   } else {
     chips.innerHTML = '<p class="text-xs text-gray-500">Lịch mới đang được cập nhật, bạn chọn ngày mong muốn để leader xếp đoàn.</p>';
   }
 
+  // Pre-fill date from URL (?date=YYYY-MM-DD) when coming from homepage schedule.
+  const queryDate = new URLSearchParams(location.search).get('date');
+  if (queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate) && queryDate >= today) {
+    date.value = queryDate;
+    syncChipActive(queryDate);
+  }
+  date.addEventListener('change', () => syncChipActive(date.value));
+
   const paxCount = () => Math.min(40, Math.max(1, parseInt(pax.value, 10) || 1));
-  pax.addEventListener('input', () => { total.textContent = fmt(price * paxCount()); });
+  const updateTotal = () => { total.textContent = fmt(price * paxCount()); };
+  pax.addEventListener('input', updateTotal);
+  $$('[data-pax-step]', form).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.paxStep) || 0;
+      pax.value = String(Math.min(40, Math.max(1, paxCount() + delta)));
+      updateTotal();
+    });
+  });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -102,9 +290,9 @@
       <p class="font-extrabold text-gray-900 text-lg">Còn một bước nữa</p>
       <p class="text-sm text-gray-600">${copied ? 'Nội dung đăng ký đã được sao chép. ' : ''}Gửi nội dung dưới đây qua Zalo hoặc gọi hotline để leader giữ chỗ cho bạn.</p>
       <pre class="whitespace-pre-wrap rounded-xl bg-gray-50 p-3 text-xs text-gray-700 font-sans"></pre>
-      <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-full bg-[#0068FF] py-3 text-center font-bold text-white">Gửi qua Zalo</a>
-      <a href="tel:${HOTLINE}" class="block rounded-full border border-forest py-3 text-center font-bold text-forest">Gọi 0965 983 302</a>
-      <button type="button" class="w-full text-sm text-gray-500 underline">Sửa thông tin</button>`;
+      <a href="https://zalo.me/${HOTLINE}" target="_blank" rel="noopener" class="block rounded-full bg-[#0068FF] py-3 text-center font-bold text-white hover:bg-[#0055D4] transition-colors">Gửi qua Zalo</a>
+      <a href="tel:${HOTLINE}" class="block rounded-full border border-forest py-3 text-center font-bold text-forest hover:bg-mint-soft transition-colors">Gọi 0965 983 302</a>
+      <button type="button" class="w-full text-sm text-gray-500 underline cursor-pointer">Sửa thông tin</button>`;
     $('pre', done).textContent = msg;
     $('button', done).addEventListener('click', () => { done.classList.add('hidden'); form.classList.remove('hidden'); });
     form.classList.add('hidden');
