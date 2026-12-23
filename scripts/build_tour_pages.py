@@ -319,6 +319,30 @@ def mark_times(text):
     return re.sub(r'\b(\d{1,2}[:h]\d{2})\b', r'<strong class="text-forest tabular-nums">\1</strong>', e(text))
 
 
+def split_duration(text):
+    """Split 'Trong ngày (đi đêm)' -> ('Trong ngày', 'Đi đêm')."""
+    m = re.match(r'^(.+?)\s*\((.+?)\)\s*$', (text or '').strip())
+    if m:
+        sub = m.group(2).strip()
+        return m.group(1).strip(), sub[0].upper() + sub[1:] if sub else ''
+    return (text or '').strip(), ''
+
+
+def split_distance(text):
+    """Split distance into a crisp primary measure + optional secondary terrain note."""
+    s = re.sub(r'^Khoảng\s*', '', (text or '').strip(), flags=re.I)
+    m = re.match(r'^(.+?)\s*\((.+?)\)\s*$', s)
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    m = re.match(r'^(\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*km)\s+(.+)$', s, re.I)
+    if m:
+        main = m.group(1).strip()
+        rest = re.sub(r'^trek\s*\+\s*', 'Trek & ', m.group(2).strip(), flags=re.I)
+        rest = rest[0].upper() + rest[1:] if rest else ''
+        return main, rest
+    return s, ''
+
+
 def build_page(tour, tours):
     slug = tour['slug']
     url = f'{SITE}tours/{slug}.html'
@@ -332,19 +356,22 @@ def build_page(tour, tours):
     meta_desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '…'
     upcoming = json.dumps({'departureFrequency': tour['departureFrequency'], 'departureDates': tour['departureDates']}, ensure_ascii=False)
 
-    # Clean hairline-topped specification strip directly on hero scrim (zero frosted glass boxes)
+    # Clean hairline-topped specification strip directly on hero scrim (zero awkward mid-phrase wraps)
+    dur_main, dur_sub = split_duration(tour['duration'])
+    dist_main, dist_sub = split_distance(tour['trekDistance'])
     stats = [
-        ('Độ cao', e(tour['altitude'])),
-        ('Thời gian', e(tour['duration'])),
-        ('Quãng đường', e(re.sub(r'^Khoảng\s*', '', tour['trekDistance']))),
-        ('Độ khó', f"{difficulty_bars(tour['difficultyLevel'], light=True)} <span class=\"ml-1.5\">{tour['difficultyLevel']}/5</span>"),
-        ('Giá / người', price),
+        ('Độ cao', e(tour['altitude']), ''),
+        ('Thời gian', e(dur_main), e(dur_sub)),
+        ('Quãng đường', e(dist_main), e(dist_sub)),
+        ('Độ khó', f"{difficulty_bars(tour['difficultyLevel'], light=True)} <span class=\"ml-1.5\">{tour['difficultyLevel']}/5</span>", ''),
+        ('Giá / người', price, ''),
     ]
     stats_html = ''.join(f'''
             <div class="{'col-span-2 sm:col-span-1 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/15' if idx == 4 else ''}">
               <dt class="text-xs font-medium text-white/75">{lb}</dt>
-              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center tabular-nums">{val}</dd>
-            </div>''' for idx, (lb, val) in enumerate(stats))
+              <dd class="mt-1 text-base sm:text-lg font-bold text-white flex items-center whitespace-nowrap tabular-nums leading-snug">{val}</dd>
+              {f'<dd class="mt-0.5 text-xs text-white/75 leading-snug">{sub}</dd>' if sub else ''}
+            </div>''' for idx, (lb, val, sub) in enumerate(stats))
 
     replay = ''
     if r:
@@ -511,7 +538,7 @@ def build_page(tour, tours):
         <p class="mt-2.5 flex items-center gap-1.5 text-sm text-emerald-200"><i data-lucide="map-pin" class="w-4 h-4"></i>{e(tour['location'])}</p>
 
         <!-- Clean Hairline Specification Strip (zero frosted glass boxes) -->
-        <dl class="mt-7 pt-5 border-t border-white/25 grid grid-cols-2 sm:grid-cols-5 gap-x-6 gap-y-4 max-w-4xl">{stats_html}
+        <dl class="mt-7 pt-5 border-t border-white/25 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4 max-w-5xl">{stats_html}
         </dl>
 
         <div class="mt-7 flex flex-col sm:flex-row gap-3">
